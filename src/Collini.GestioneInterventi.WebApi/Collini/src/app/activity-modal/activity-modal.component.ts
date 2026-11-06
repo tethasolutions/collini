@@ -23,6 +23,10 @@ import { QuotationDetailModel } from '../shared/models/quotation-detail.model';
 import { QuotationsService } from '../services/quotations.service';
 import { QuotationModalComponent } from '../quotation-modal/quotation-modal.component';
 import { Router } from '@angular/router';
+import { SecurityService } from '../services/security/security.service';
+import { UserService } from '../services/security/user.service';
+import { JobDetailModel } from '../shared/models/job-detail.model';
+import { CreateJobFromActivityModel } from '../shared/models/create-job-from-activity.model';
 
 @Component({
   selector: 'app-activity-modal',
@@ -52,7 +56,9 @@ export class ActivityModalComponent extends ModalComponent<ActivityModel> {
     private readonly _notesService: NotesService,
     private readonly _quotationsService: QuotationsService,
     private readonly _activityService: ActivitiesService,
-    private readonly _router: Router
+    private readonly _router: Router,
+    private readonly _securityService: SecurityService,
+    private readonly _userService: UserService
   ) {
     super();
   }
@@ -200,6 +206,60 @@ export class ActivityModalComponent extends ModalComponent<ActivityModel> {
           switchMap(e => this._notesService.updateNote(e, e.id)),
           map(() => this.noteModal.options),
           tap(e => this._messageBox.success(`Nota aggiornata`)),
+        )
+        .subscribe()
+    );
+  }
+
+  /** Pulsante "Nuova segnalazione": operatore assegnatario dell'intervento oppure amministratore. */
+  get canCreateReport(): boolean {
+    if (this.options == null || this.options.id == null || this.options.jobId == null) {
+      return false;
+    }
+    const user = this._userService.getUser();
+    return this._securityService.isAuthorized(Role.Administrator) ||
+      (user != null && this.options.operatorId === user.id);
+  }
+
+  createReport() {
+    const activityId = this.options.id;
+    const originJobCode = this.options.jobCode;
+    const user = this._userService.getUser();
+
+    this._subscriptions.push(
+      this._jobsService.getJobDetail(this.options.jobId)
+        .pipe(
+          map(origin => {
+            // Cliente, indirizzo, fonte e categoria copiati dalla richiesta di origine
+            const request = new JobDetailModel();
+            request.customerId = origin.customerId;
+            request.customer = origin.customer ?? request.customer;
+            request.customerAddressId = origin.customerAddressId;
+            request.sourceId = origin.sourceId;
+            request.productTypeId = origin.productTypeId;
+            request.operatorId = user != null ? user.id : null;
+            return request;
+          }),
+          switchMap(request => this.jobModal.openFromActivity(request, originJobCode)),
+          filter(e => e),
+          map(() => {
+            const o = this.jobModal.options;
+            const dto = new CreateJobFromActivityModel();
+            dto.sourceActivityId = activityId;
+            dto.description = o.description;
+            dto.operatorId = o.operatorId;
+            dto.jobDate = o.jobDate;
+            dto.expirationDate = o.expirationDate;
+            dto.sourceId = o.sourceId;
+            dto.productTypeId = o.productTypeId;
+            dto.attachments = this.jobModal.attachmentsUploads.map(a => ({
+              fileName: a.fileName,
+              displayName: a.originalFileName
+            }));
+            return dto;
+          }),
+          switchMap(dto => this._jobsService.createJobFromActivity(dto)),
+          tap(() => this._messageBox.success(`Nuova segnalazione creata`))
         )
         .subscribe()
     );

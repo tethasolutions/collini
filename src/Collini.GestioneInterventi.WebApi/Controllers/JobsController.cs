@@ -159,6 +159,18 @@ public class JobsController : ColliniApiController
         return Ok(job);
     }
 
+    [HttpPost("create-job-from-activity")]
+    public async Task<IActionResult> CreateJobFromActivity([FromBody] CreateJobFromActivityDto dto)
+    {
+        if (!ModelState.IsValid)
+        {
+            return BadRequest(ModelState);
+        }
+
+        var job = await jobsService.CreateJobFromActivity(dto);
+        return Ok(job);
+    }
+
     [HttpPut("update-job/{id}")]
     public async Task<IActionResult> UpdateJob(long id, [FromBody] JobDetailDto jobDto)
     {

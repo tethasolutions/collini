@@ -110,6 +110,9 @@
                 <button *ngIf="options.id != null" type="button" class="btn btn-danger me-2" title="Elimina" (click)="deleteActivity()">
                     <i class="fas fa-trash"></i>
                 </button>
+                <button *ngIf="canCreateReport" type="button" class="btn btn-info me-2" title="Nuova segnalazione" (click)="createReport()">
+                    <i class="fa fa-plus"></i> Nuova segnalazione
+                </button>
                 <button *ngIf="options.id != null" type="button" class="btn btn-primary me-2" title="Copia" (click)="copyActivity()">
                     <i class="fa fa-copy"></i> Duplica
                 </button>

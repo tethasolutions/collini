@@ -14,6 +14,7 @@ using Collini.GestioneInterventi.Domain.Registry;
 using Collini.GestioneInterventi.Domain.Security;
 using Collini.GestioneInterventi.Framework.Exceptions;
 using Collini.GestioneInterventi.Framework.Extensions;
+using Collini.GestioneInterventi.Framework.Session;
 using Microsoft.EntityFrameworkCore;
 
 namespace Collini.GestioneInterventi.Application.Jobs.Services
@@ -23,6 +24,7 @@ namespace Collini.GestioneInterventi.Application.Jobs.Services
         Task<IEnumerable<JobReadModel>> GetAllJobs();
         Task<JobDetailDto> UpdateJob(long id, JobDetailDto jobDto);
         Task<JobDetailDto> CreateJob(JobDetailDto jobDto);
+        Task<JobDetailDto> CreateJobFromActivity(CreateJobFromActivityDto dto);
         Task DeleteJob(long id);
         Task<JobDetailReadModel> GetJobDetail(long id);
         Task<IEnumerable<ProductTypeDto>> GetJobProductTypes();
@@ -55,6 +57,8 @@ namespace Collini.GestioneInterventi.Application.Jobs.Services
         private readonly IRepository<Activity> activityRepository;
         private readonly IRepository<User> userRepository;
         private readonly IRepository<Note> noteRepository;
+        private readonly IRepository<NoteAttachment> noteAttachmentRepository;
+        private readonly IColliniSession session;
 
         private readonly IColliniDbContext dbContext;
 
@@ -64,7 +68,8 @@ namespace Collini.GestioneInterventi.Application.Jobs.Services
             IRepository<ProductType> productTypeRepository,
             IColliniDbContext dbContext, IRepository<JobSource> jobSourceRepository, IRepository<User> userRepository,
             IRepository<Quotation> quotationRepository, IRepository<Order> orderRepository,
-            IRepository<Activity> activityRepository, IRepository<Contact> contactRepository, IRepository<Note> noteRepository)
+            IRepository<Activity> activityRepository, IRepository<Contact> contactRepository, IRepository<Note> noteRepository,
+            IRepository<NoteAttachment> noteAttachmentRepository, IColliniSession session)
         {
             this.productTypeRepository = productTypeRepository;
             this.mapper = mapper;
@@ -77,6 +82,8 @@ namespace Collini.GestioneInterventi.Application.Jobs.Services
             this.activityRepository = activityRepository;
             this.contactRepository = contactRepository;
             this.noteRepository = noteRepository;
+            this.noteAttachmentRepository = noteAttachmentRepository;
+            this.session = session;
         }
 
         public async Task<IEnumerable<JobReadModel>> GetAllJobs()
@@ -166,6 +173,70 @@ namespace Collini.GestioneInterventi.Application.Jobs.Services
             
 
             return job.MapTo<JobDetailDto>(mapper);
+        }
+
+        public async Task<JobDetailDto> CreateJobFromActivity(CreateJobFromActivityDto dto)
+        {
+            var activity = await activityRepository
+                .Query()
+                .AsNoTracking()
+                .Include(x => x.Job)
+                .Where(x => x.Id == dto.SourceActivityId)
+                .SingleOrDefaultAsync();
+
+            if (activity?.Job == null)
+                throw new NotFoundException($"Impossibile trovare l'intervento con id {dto.SourceActivityId}");
+
+            // Permessi verificati lato backend: operatore assegnatario dell'intervento oppure amministratore
+            var user = session.CurrentUser;
+            if (user == null || (user.Role != Role.Administrator && user.UserId != activity.OperatorId))
+                throw new UnauthorizedException();
+
+            if (string.IsNullOrWhiteSpace(dto.Description))
+                throw new ColliniException("Descrizione obbligatoria");
+
+            var origin = activity.Job;
+
+            var jobDto = new JobDetailDto
+            {
+                // Riferimento all'intervento di origine sempre presente nel testo salvato
+                Description = $"<p>Segnalazione generata dall'intervento n. {origin.Number}/{origin.Year}.</p>" +
+                              $"<p>Descrizione:</p>{dto.Description}",
+                OperatorId = dto.OperatorId,
+                JobDate = dto.JobDate,
+                ExpirationDate = dto.ExpirationDate,
+                // Cliente e indirizzo sempre dalla richiesta di origine: nessuna anagrafica duplicata
+                CustomerId = origin.CustomerId,
+                CustomerAddressId = origin.CustomerAddressId,
+                SourceId = dto.SourceId,
+                ProductTypeId = dto.ProductTypeId,
+                Status = JobStatus.Pending
+            };
+
+            var created = await CreateJob(jobDto);
+
+            var attachments = dto.Attachments?.Where(x => !string.IsNullOrWhiteSpace(x.FileName)).ToList();
+            if (attachments is { Count: > 0 })
+            {
+                var note = await noteRepository
+                    .Query()
+                    .Where(x => x.JobId == created.Id)
+                    .OrderBy(x => x.Id)
+                    .FirstOrDefaultAsync();
+
+                if (note != null)
+                {
+                    await noteAttachmentRepository.Insert(attachments.Select(x => new NoteAttachment
+                    {
+                        NoteId = note.Id,
+                        FileName = x.FileName,
+                        DisplayName = x.DisplayName
+                    }));
+                    await dbContext.SaveChanges();
+                }
+            }
+
+            return created;
         }
 
         public async Task<Job> GetJob(long id)

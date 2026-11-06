@@ -40,14 +40,15 @@
                         <label>Cliente</label>
                         <kendo-combobox [data]="customersFiltered" [(ngModel)]="options.customerId" name="customerId"
                             suggest="true" class="customer-combobox" textField="customerDescriptionWithAddress"
+                            [disabled]="fromActivity"
                             [valuePrimitive]="true" valueField="id" (valueChange)="customerChanged($event)"
                             [filterable]="true" (filterChange)="handleFilter($event)" required>
                         </kendo-combobox>
-                        <button [disabled]="options.customerId == null" (click)="editCustomer()" type="button"
+                        <button *ngIf="!fromActivity" [disabled]="options.customerId == null" (click)="editCustomer()" type="button"
                             class="btn btn-primary add-address-button" title="Modifica cliente">
                             <i class="fa fa-edit"></i>
                         </button>
-                        <button (click)="createCustomer()" type="button" class="btn btn-primary add-customer-button"
+                        <button *ngIf="!fromActivity" (click)="createCustomer()" type="button" class="btn btn-primary add-customer-button"
                             title="Nuovo cliente">
                             <i class="fa fa-plus"></i>
                         </button>
@@ -60,13 +61,13 @@
                         <kendo-combobox [data]="options.customer.addresses" class="address-combobox"
                             [(ngModel)]="options.customerAddressId" name="customerAddressId" suggest="true"
                             class="address-combobox" textField="fullAddress" [valuePrimitive]="true"
-                            [disabled]="options.customerId == null" valueField="id">
+                            [disabled]="options.customerId == null || fromActivity" valueField="id">
                         </kendo-combobox>
-                        <button [disabled]="options.customerAddressId == null" (click)="editAddress()" type="button"
+                        <button *ngIf="!fromActivity" [disabled]="options.customerAddressId == null" (click)="editAddress()" type="button"
                             class="btn btn-primary add-address-button" title="Modifica indirizzo">
                             <i class="fa fa-edit"></i>
                         </button>
-                        <button [disabled]="options.customerId == null" (click)="createAddress()" type="button"
+                        <button *ngIf="!fromActivity" [disabled]="options.customerId == null" (click)="createAddress()" type="button"
                             class="btn btn-primary add-address-button" title="Nuovo indirizzo">
                             <i class="fa fa-plus"></i>
                         </button>
@@ -104,7 +105,7 @@
                     <kendo-formfield class="form-group">
                         <label>Stato</label>
                         <kendo-dropdownlist [data]="states" [(ngModel)]="options.status" name="status"
-                            [valuePrimitive]="true" required>
+                            [valuePrimitive]="true" [disabled]="fromActivity" required>
                             <ng-template kendoDropDownListItemTemplate let-dataItem>
                                 {{dataItem | jobStatus}}
                             </ng-template>
@@ -120,6 +121,9 @@
                 <div class="col-md-12">
                     <!-- <kendo-formfield class="form-group"> -->
                     <label>Descrizione richiesta</label>
+                    <p *ngIf="fromActivity" class="text-muted mb-1">
+                        <i class="fa fa-link"></i> Segnalazione generata dall'intervento n. {{originJobCode}}.
+                    </p>
                     <kendo-editor name="description" [(ngModel)]="options.description" required>
                         <kendo-toolbar>
                             <kendo-toolbar-button kendoEditorSelectAllButton></kendo-toolbar-button>
@@ -153,6 +157,15 @@
                     <!-- <kendo-formerror>Descrizione richiesta è un campo obbligatorio</kendo-formerror> -->
                     <!-- </kendo-formfield> -->
                 </div>
+                <div *ngIf="fromActivity" class="col-md-12 mt-3">
+                    <kendo-formfield class="form-group">
+                        <label>Allegati</label>
+                        <kendo-upload [(ngModel)]="attachmentsFileInfo" (select)="AttachmentSelect($event)"
+                            (success)="AttachmentExecutionSuccess($event)" [saveUrl]="uploadSaveUrl"
+                            [removeUrl]="uploadRemoveUrl" name="myUpload">
+                        </kendo-upload>
+                    </kendo-formfield>
+                </div>
                 <div *ngIf="options.id != null" class="col-md-4">
                     <label>&nbsp;</label>
                     <div class="form-group">
@@ -163,7 +176,7 @@
                 </div>
             </div>
 
-            <div class="row" *ngIf="isVisibleResultNote()">
+            <div class="row" *ngIf="isVisibleResultNote() && !fromActivity">
                 <div class="col-md-10">
                     <kendo-formfield class="form-group">
                         <label>Descrizione interventi</label> <label> - Ultimo intervento: {{options.activityStart |
@@ -185,7 +198,7 @@
                 <button type="button" (click)="dismiss()" class="btn btn-secondary me-2">
                     ANNULLA
                 </button>
-                <button type="button" class="btn btn-primary me-2" title="Visualizza Interventi" (click)="viewJobActivities(options.id)">
+                <button *ngIf="!fromActivity" type="button" class="btn btn-primary me-2" title="Visualizza Interventi" (click)="viewJobActivities(options.id)">
                     <i class="fas fa-calendar-days"></i>
                 </button>
                 <button type="submit" class="btn btn-primary">

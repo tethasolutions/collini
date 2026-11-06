@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { map, tap } from 'rxjs/operators';
 import { ApiUrls } from './common/api-urls';
+import { CreateJobFromActivityModel } from '../shared/models/create-job-from-activity.model';
 import { GridDataResult } from '@progress/kendo-angular-grid';
 import { State, toDataSourceRequestString, translateDataSourceResultGroups } from '@progress/kendo-data-query';
 import { ContactAddressModel } from '../shared/models/contact-address.model';
@@ -223,6 +224,13 @@ export class JobsService {
 
     createJob(request: JobDetailModel) {
         return this._http.post<CustomerModel>(`${this._baseUrl}/create-job`, request)
+            .pipe(
+                tap(() => this._bus.jobUpdated())
+            );
+    }
+
+    createJobFromActivity(request: CreateJobFromActivityModel) {
+        return this._http.post<JobDetailModel>(`${this._baseUrl}/create-job-from-activity`, request)
             .pipe(
                 tap(() => this._bus.jobUpdated())
             );

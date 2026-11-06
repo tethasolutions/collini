@@ -24,6 +24,9 @@ import { Observable } from 'rxjs';
 import { ComboBoxComponent } from '@progress/kendo-angular-dropdowns';
 import { NoteModalComponent } from '../note-modal/note-modal.component';
 import { JobActivitiesModalComponent } from '../job-activities-modal/job-activities-modal.component';
+import { ApiUrls } from '../services/common/api-urls';
+import { FileInfo, SelectEvent, SuccessEvent } from '@progress/kendo-angular-upload';
+import { NoteAttachmentUploadFileModel } from '../shared/models/note-attachment-upload-file.model';
 
 @Component({
   selector: 'app-job-modal',
@@ -58,6 +61,15 @@ export class JobModalComponent extends ModalComponent<JobDetailModel> {
   addressCombo: ComboBoxComponent;
   customerSelezionato = new CustomerModel();
 
+  // Modalità "nuova segnalazione da intervento": cliente/indirizzo bloccati, riferimento
+  // all'intervento di origine e upload allegati (associati alla nota della nuova richiesta).
+  fromActivity = false;
+  originJobCode: string = null;
+  attachmentsFileInfo: Array<FileInfo> = [];
+  attachmentsUploads: Array<NoteAttachmentUploadFileModel> = [];
+  readonly uploadSaveUrl = `${ApiUrls.baseApiUrl}/notes/note-attachment/upload-file`;
+  readonly uploadRemoveUrl = `${ApiUrls.baseApiUrl}/notes/note-attachment/remove-file`;
+
   constructor(private readonly _messageBox: MessageBoxService,
     private readonly _jobsService: JobsService,
     private readonly _addressesService: AddressesService,
@@ -68,10 +80,43 @@ export class JobModalComponent extends ModalComponent<JobDetailModel> {
   }
 
   override open(options: JobDetailModel): Observable<boolean> {
+    return this._openInternal(options, false, null);
+  }
+
+  openFromActivity(options: JobDetailModel, originJobCode: string): Observable<boolean> {
+    return this._openInternal(options, true, originJobCode);
+  }
+
+  private _openInternal(options: JobDetailModel, fromActivity: boolean, originJobCode: string): Observable<boolean> {
+    this.fromActivity = fromActivity;
+    this.originJobCode = originJobCode;
+    this.attachmentsFileInfo = [];
+    this.attachmentsUploads = [];
+
     const result = super.open(options);
 
     this.loadData()
     return result;
+  }
+
+  public AttachmentExecutionSuccess(e: SuccessEvent): void {
+    const body: any = e.response.body;
+    if (body != null) {
+      this.attachmentsUploads.push(new NoteAttachmentUploadFileModel(body.fileName, body.originalFileName));
+    } else {
+      const index = this.attachmentsUploads.findIndex(x => x.originalFileName == e.files[0].name);
+      if (index > -1) {
+        this.attachmentsUploads.splice(index, 1);
+      }
+    }
+  }
+
+  public AttachmentSelect(e: SelectEvent): void {
+    const duplicated = e.files.filter(f => this.attachmentsUploads.some(x => x.originalFileName == f.name));
+    if (duplicated.length > 0) {
+      e.files = e.files.filter(f => !duplicated.includes(f));
+      this._messageBox.alert(`Sono presenti tra i file caricati alcuni file con lo stesso nome di quelli che si vogliono caricare`);
+    }
   }
 
   protected _canClose() {
@@ -104,6 +149,13 @@ export class JobModalComponent extends ModalComponent<JobDetailModel> {
             this.customers = e;
             if (creatoNuovoCustomer) {
               this.customerChanged(this.options.customerId);
+            }
+            else if (this.fromActivity) {
+              // Cliente precompilato: allineo il cliente completo senza toccare l'indirizzo selezionato
+              const origin = this.customers.find(x => x.id === this.options.customerId);
+              if (origin != undefined) {
+                this.options.customer = origin;
+              }
             }
             this._filterCustomers(null);
           })
