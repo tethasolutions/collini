@@ -85,7 +85,7 @@ namespace Collini.GestioneInterventi.Application.Activities.Services
  
             activity.Job = await jobService.GetJob(activityDto.JobId);
 
-            await SendNotificationEmail(activity.Id, true);
+            if (activity.Status.IsNotifiable()) await SendNotificationEmail(activity.Id, true);
 
             return activity.MapTo<ActivityDto>(mapper);
         }
@@ -165,7 +165,7 @@ namespace Collini.GestioneInterventi.Application.Activities.Services
             await activityRepository.Insert(activity);
 
             await dbContext.SaveChanges();
-            await SendNotificationEmail(activity.Id, true);
+            if (activity.Status.IsNotifiable()) await SendNotificationEmail(activity.Id, true);
         }
 
         public async Task<ActivityViewModel> GetActivity(long id)
@@ -363,6 +363,13 @@ namespace Collini.GestioneInterventi.Application.Activities.Services
             if (activity == null)
             {
                 throw new ColliniException("L'attività non è stata trovata.");
+            }
+
+            // Difesa in profondità: nessuna mail di pianificazione per stati non notificanti
+            // (completati, annullato, da terminare...).
+            if (!activity.Status.IsNotifiable())
+            {
+                return;
             }
 
             if (string.IsNullOrEmpty(activity.Operator?.EmailAddress))
