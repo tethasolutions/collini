@@ -10,6 +10,7 @@ using Collini.GestioneInterventi.Domain.Registry;
 using Collini.GestioneInterventi.Framework.Extensions;
 using Collini.GestioneInterventi.WebApi.Auth;
 using Collini.GestioneInterventi.WebApi.Models.Security;
+using Kendo.Mvc;
 using Kendo.Mvc.Extensions;
 using Kendo.Mvc.UI;
 using Microsoft.AspNetCore.Authorization;
@@ -31,16 +32,22 @@ public class JobsController : ColliniApiController
     [HttpGet("jobs-search")]
     public async Task<DataSourceResult> GetJobsSearch([DataSourceRequest] DataSourceRequest request)
     {
-        var jobs = await jobsService.GetJobsSearch();
-        return await jobs.ToDataSourceResultAsync(request);
+        // con un ordinamento scelto dall'utente serve un criterio finale per avere pagine stabili
+        if (request.Sorts is { Count: > 0 })
+        {
+            // a parità di valore si mantiene l'ordinamento di default della ricerca
+            request.Sorts.Add(new SortDescriptor("JobDate", ListSortDirection.Descending));
+            request.Sorts.Add(new SortDescriptor("Customer.CompanyName", ListSortDirection.Ascending));
+            request.Sorts.Add(new SortDescriptor("Customer.Surname", ListSortDirection.Ascending));
+            AddIdSort(request);
+        }
+        return await jobsService.GetJobsSearch().ToDataSourceResultAsync(request);
     }
 
     [HttpGet("jobs-acceptance")]
-    public async Task<DataSourceResult> GetJobsAcceptance([DataSourceRequest] DataSourceRequest request)
+    public Task<DataSourceResult> GetJobsAcceptance([DataSourceRequest] DataSourceRequest request)
     {
-        var jobs = await jobsService.GetJobsAcceptance();
-        DataSourceResult dsr = await jobs.ToDataSourceResultAsync(request);
-        return dsr;
+        return ReadJobGrid(JobGrid.Acceptance, request);
     }
 
     [HttpGet("job-activities/{id}")]
@@ -51,51 +58,39 @@ public class JobsController : ColliniApiController
     }
 
     [HttpGet("jobs-active")]
-    public async Task<DataSourceResult> GetJobsActive([DataSourceRequest] DataSourceRequest request)
+    public Task<DataSourceResult> GetJobsActive([DataSourceRequest] DataSourceRequest request)
     {
-        var jobs = await jobsService.GetJobsActive();
-        //DataSourceResult dsr = await jobs.ToDataSourceResultAsync(request);
-        return await jobs.ToDataSourceResultAsync(request);
+        return ReadJobGrid(JobGrid.Active, request);
     }
 
     [HttpGet("jobs-desk")]
-    public async Task<DataSourceResult> GetJobsDesk([DataSourceRequest] DataSourceRequest request)
+    public Task<DataSourceResult> GetJobsDesk([DataSourceRequest] DataSourceRequest request)
     {
-        var jobs = await jobsService.GetJobsDesk();
-        DataSourceResult dsr = await jobs.ToDataSourceResultAsync(request);
-        return dsr;
+        return ReadJobGrid(JobGrid.Desk, request);
     }
 
     [HttpGet("jobs-completed")]
-    public async Task<DataSourceResult> GetJobsCompleted([DataSourceRequest] DataSourceRequest request)
+    public Task<DataSourceResult> GetJobsCompleted([DataSourceRequest] DataSourceRequest request)
     {
-        var jobs = await jobsService.GetJobsCompleted();
-        DataSourceResult dsr = await jobs.ToDataSourceResultAsync(request);
-        return dsr;
+        return ReadJobGrid(JobGrid.Completed, request);
     }
 
     [HttpGet("jobs-billing")]
-    public async Task<DataSourceResult> GetJobsBilling([DataSourceRequest] DataSourceRequest request)
+    public Task<DataSourceResult> GetJobsBilling([DataSourceRequest] DataSourceRequest request)
     {
-        var jobs = await jobsService.GetJobsBilling();
-        DataSourceResult dsr = await jobs.ToDataSourceResultAsync(request);
-        return dsr;
+        return ReadJobGrid(JobGrid.Billing, request);
     }
 
     [HttpGet("jobs-paid")]
-    public async Task<DataSourceResult> GetJobsPaid([DataSourceRequest] DataSourceRequest request)
+    public Task<DataSourceResult> GetJobsPaid([DataSourceRequest] DataSourceRequest request)
     {
-        var jobs = await jobsService.GetJobsPaid();
-        DataSourceResult dsr = await jobs.ToDataSourceResultAsync(request);
-        return dsr;
+        return ReadJobGrid(JobGrid.Paid, request);
     }
 
     [HttpGet("jobs-suspended")]
-    public async Task<DataSourceResult> GetJobsSuspendedd([DataSourceRequest] DataSourceRequest request)
+    public Task<DataSourceResult> GetJobsSuspendedd([DataSourceRequest] DataSourceRequest request)
     {
-        var jobs = await jobsService.GetJobsSuspended();
-        DataSourceResult dsr = await jobs.ToDataSourceResultAsync(request);
-        return dsr;
+        return ReadJobGrid(JobGrid.Suspended, request);
     }
 
     [HttpGet("job-counters")]
@@ -194,5 +189,21 @@ public class JobsController : ColliniApiController
     {
         await jobsService.DeleteJob(id);
         return Ok();
+    }
+
+    // Filtro, ordinamento e paginazione sul database; il dettaglio viene caricato solo per la pagina richiesta
+    private async Task<DataSourceResult> ReadJobGrid(JobGrid grid, DataSourceRequest request)
+    {
+        AddIdSort(request);
+        var result = await jobsService.QueryJobGrid(grid).ToDataSourceResultAsync(request);
+        var ids = result.Data.Cast<JobGridRow>().Select(x => x.Id).ToList();
+        result.Data = await jobsService.GetJobGridItems(grid, ids);
+        return result;
+    }
+
+    private static void AddIdSort(DataSourceRequest request)
+    {
+        request.Sorts ??= new List<SortDescriptor>();
+        request.Sorts.Add(new SortDescriptor(nameof(JobGridRow.Id), ListSortDirection.Ascending));
     }
 }

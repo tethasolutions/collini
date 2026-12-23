@@ -34,14 +34,9 @@ namespace Collini.GestioneInterventi.Application.Jobs.Services
         Task<IEnumerable<ContactReadModel>> GetJobSuppliers();        
         Task<IEnumerable<JobOperatorDto>> GetOperators();
         Task<JobCountersDto> GetJobCounters();
-        Task<IEnumerable<JobDetailReadModel>> GetJobsAcceptance();
-        Task<IEnumerable<JobDetailReadModel>> GetJobsActive();
-        Task<IEnumerable<JobDetailReadModel>> GetJobsDesk();
-        Task<IEnumerable<JobDetailReadModel>> GetJobsCompleted();
-        Task<IEnumerable<JobDetailReadModel>> GetJobsBilling();
-        Task<IEnumerable<JobDetailReadModel>> GetJobsPaid();
-        Task<IEnumerable<JobDetailReadModel>> GetJobsSuspended();
-        Task<IEnumerable<JobSearchReadModel>> GetJobsSearch();
+        IQueryable<JobGridRow> QueryJobGrid(JobGrid grid);
+        Task<IReadOnlyCollection<JobDetailReadModel>> GetJobGridItems(JobGrid grid, IReadOnlyList<long> ids);
+        IQueryable<JobSearchReadModel> GetJobsSearch();
         Task<JobActivitiesDto> GetJobActivities(long id);
         Task<Job>  GetJob(long id);
     }
@@ -428,128 +423,91 @@ namespace Collini.GestioneInterventi.Application.Jobs.Services
 
 
 
-        public async Task<IEnumerable<JobDetailReadModel>> GetJobsPaid()
+        public IQueryable<JobGridRow> QueryJobGrid(JobGrid grid)
         {
-            var paidJobs = await jobRepository
+            // La colonna "Intervento" non è valorizzata per le commesse in lavorazione
+            var includeActivities = grid != JobGrid.Active;
+
+            return jobRepository
+                .Query()
+                .AsNoTracking()
+                .Where(GridCondition(grid))
+                // stesso effetto dell'Include del cliente: esclude le commesse con cliente eliminato
+                .Where(x => !x.Customer.IsDeleted)
+                .Select(x => new JobGridRow
+                {
+                    Id = x.Id,
+                    JobDate = x.JobDate,
+                    ExpirationDate = x.ExpirationDate,
+                    Code = x.Number.ToString() + "/" + x.Year.ToString(),
+                    CustomerName = x.Customer.CompanyName + " " + x.Customer.Surname + " " + x.Customer.Name,
+                    Customer = new JobGridCustomer { Telephone = x.Customer.Telephone },
+                    CustomerFullAddress = x.CustomerAddress.StreetAddress + " - " + x.CustomerAddress.City,
+                    ProductType = new JobGridProductType { Name = x.ProductType.Name },
+                    Description = x.Description,
+                    ActivityStart = includeActivities
+                        ? x.Activities.OrderByDescending(a => a.Start).Select(a => (DateTimeOffset?)a.Start).FirstOrDefault()
+                        : null,
+                    Status = x.Status
+                });
+        }
+
+        public async Task<IReadOnlyCollection<JobDetailReadModel>> GetJobGridItems(JobGrid grid, IReadOnlyList<long> ids)
+        {
+            IQueryable<Job> query = jobRepository
                 .Query()
                 .AsNoTracking()
                 .Include(x => x.Customer)
                 .ThenInclude(x => x.Addresses)
                 .Include(x => x.CustomerAddress)
-                .Include(x => x.ProductType)
-                .Include(x => x.Activities)
-                .ThenInclude(x => x.Operator)
-                .Where(x => (x.Status == JobStatus.Billed || x.Status == JobStatus.Paid || x.Status == JobStatus.Warranty) && x.Number != 0)
+                .Include(x => x.ProductType);
+
+            if (grid != JobGrid.Active)
+            {
+                query = query
+                    .Include(x => x.Activities)
+                    .ThenInclude(x => x.Operator);
+            }
+
+            var jobs = await query
+                .Where(x => ids.Contains(x.Id))
                 .ToArrayAsync();
-            return paidJobs.MapTo<IEnumerable<JobDetailReadModel>>(mapper);
+
+            // riporto le righe nell'ordine calcolato dalla query della griglia
+            var jobsById = jobs.ToDictionary(x => x.Id);
+
+            return ids
+                .Where(jobsById.ContainsKey)
+                .Select(id => jobsById[id].MapTo<JobDetailReadModel>(mapper))
+                .ToArray();
         }
 
-        public async Task<IEnumerable<JobDetailReadModel>> GetJobsSuspended()
+        private static Expression<Func<Job, bool>> GridCondition(JobGrid grid)
         {
-            var paidJobs = await jobRepository
-                .Query()
-                .AsNoTracking()
-                .Include(x => x.Customer)
-                .ThenInclude(x => x.Addresses)
-                .Include(x=>x.CustomerAddress)
-                .Include(x => x.ProductType)
-                .Include(x => x.Activities)
-                .ThenInclude(x => x.Operator)
-                .Where(x => (x.Status == JobStatus.Suspended) && x.Number != 0)
-                .ToArrayAsync();
-            return paidJobs.MapTo<IEnumerable<JobDetailReadModel>>(mapper);
+            return grid switch
+            {
+                JobGrid.Acceptance => x => x.Status == JobStatus.Pending && x.Number != 0,
+                JobGrid.Active => IsActiveJob,
+                JobGrid.Desk => x => x.Status == JobStatus.Desk && x.Number != 0,
+                JobGrid.Completed => x => (x.Status == JobStatus.Completed || x.Status == JobStatus.Canceled) && x.Number != 0,
+                JobGrid.Billing => x => x.Status == JobStatus.Billing && x.Number != 0,
+                JobGrid.Paid => x => (x.Status == JobStatus.Billed || x.Status == JobStatus.Paid || x.Status == JobStatus.Warranty) && x.Number != 0,
+                JobGrid.Suspended => x => x.Status == JobStatus.Suspended && x.Number != 0,
+                _ => throw new ArgumentOutOfRangeException(nameof(grid))
+            };
         }
 
-        public async Task<IEnumerable<JobDetailReadModel>> GetJobsActive()
+        public IQueryable<JobSearchReadModel> GetJobsSearch()
         {
-            var activesJobs = await jobRepository
-                .Query()
-                .AsNoTracking()
-                .Include(x=>x.Customer)
-                .ThenInclude(x=>x.Addresses)
-                .Include(x=>x.CustomerAddress)
-                .Include(x=>x.ProductType)
-                .Where(IsActiveJob)
-                .ToArrayAsync();
-            return activesJobs.MapTo<IEnumerable<JobDetailReadModel>>(mapper);
-        }
-
-        public async Task<IEnumerable<JobDetailReadModel>> GetJobsDesk()
-        {
-            var completedJobs = await jobRepository
-                .Query()
-                .AsNoTracking()
-                .Include(x => x.Customer)
-                .ThenInclude(x => x.Addresses)
-                .Include(x => x.CustomerAddress)
-                .Include(x => x.ProductType)
-                .Include(x => x.Activities)
-                .ThenInclude(x => x.Operator)
-                .Where(x => x.Status == JobStatus.Desk && x.Number != 0)
-                .ToArrayAsync();
-            return completedJobs.MapTo<IEnumerable<JobDetailReadModel>>(mapper);
-        }
-
-        public async Task<IEnumerable<JobDetailReadModel>> GetJobsCompleted()
-        {
-            var completedJobs = await jobRepository
-                .Query()
-                .AsNoTracking()
-                .Include(x => x.Customer)
-                .ThenInclude(x => x.Addresses)
-                .Include(x=>x.CustomerAddress)
-                .Include(x => x.ProductType)
-                .Include(x => x.Activities)
-                .ThenInclude(x => x.Operator)
-                .Where(x => (x.Status == JobStatus.Completed || x.Status == JobStatus.Canceled) && x.Number != 0)
-                .ToArrayAsync();
-            return completedJobs.MapTo<IEnumerable<JobDetailReadModel>>(mapper);
-        }
-
-        public async Task<IEnumerable<JobDetailReadModel>> GetJobsBilling()
-        {
-            var billingJobs = await jobRepository
-                .Query()
-                .AsNoTracking()
-                .Include(x=>x.Customer)
-                .ThenInclude(x=>x.Addresses)
-                .Include(x=>x.CustomerAddress)
-                .Include(x=>x.ProductType)
-                .Include(x => x.Activities)
-                .ThenInclude(x => x.Operator)
-                .Where(x => x.Status == JobStatus.Billing && x.Number != 0)
-                .ToArrayAsync();
-            return  billingJobs.MapTo<IEnumerable<JobDetailReadModel>>(mapper);
-        }
-
-        public async Task<IEnumerable<JobDetailReadModel>> GetJobsAcceptance()
-        {
-            var acceptancedJobs = await jobRepository
-                .Query()
-                .AsNoTracking()
-                .Include(x=>x.Customer)
-                .ThenInclude(x=>x.Addresses)
-                .Include(x=>x.CustomerAddress)
-                .Include(x=>x.ProductType)
-                .Include(x => x.Activities)
-                .ThenInclude(x => x.Operator)
-                .Where(x => x.Status == JobStatus.Pending && x.Number != 0)
-                .ToArrayAsync();
-            return acceptancedJobs.MapTo<IEnumerable<JobDetailReadModel>>(mapper);
-        }
-
-        public async Task<IEnumerable<JobSearchReadModel>> GetJobsSearch()
-        {
-            var searchedJobs = await jobRepository
+            return jobRepository
                 .Query()
                 .AsNoTracking()
                 .Where(x => (x.Number != 0))
                 .OrderByDescending(x => x.JobDate)
                 .ThenBy(x => x.Customer.CompanyName)
                 .ThenBy(x => x.Customer.Surname)
-                .Project<JobSearchReadModel>(mapper)
-                .ToArrayAsync();
-            return searchedJobs;
+                .ThenBy(x => x.Id)
+                .Project<JobSearchReadModel>(mapper);
         }
 
         public async Task DeleteJob(long id)
