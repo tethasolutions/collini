@@ -39,7 +39,6 @@ export class JobActivitiesModalComponent extends ModalComponent<JobActivitiesMod
   }
   
   editActivity(activity: ActivityModel) {
-    this.activityModal.loadData();
     this._subscriptions.push(
       this._activitiesService.getActivity(activity.id)
         .pipe(

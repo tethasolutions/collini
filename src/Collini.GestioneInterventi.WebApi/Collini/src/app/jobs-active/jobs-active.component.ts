@@ -213,7 +213,6 @@ export class JobsActiveComponent extends BaseComponent implements OnInit {
         request.customerName = job.customer.customerDescription;
         request.description = (job.resultNote != null ? job.resultNote : "");
 
-        this.activityModal.loadData();
 
         this._subscriptions.push(
             this.activityModal.open(request)

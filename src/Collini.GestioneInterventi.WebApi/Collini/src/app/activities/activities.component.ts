@@ -75,7 +75,6 @@ export class ActivitiesComponent extends BaseComponent implements OnInit {
 
   createActivity() {
     const request = new ActivityModel();
-    this.activityModal.loadData();
     this._subscriptions.push(
       this.activityModal.open(request)
           .pipe(
@@ -91,7 +90,6 @@ export class ActivitiesComponent extends BaseComponent implements OnInit {
   }
 
   editActivity(activity: ActivityModel) {
-    this.activityModal.loadData();
     this._subscriptions.push(
       this._activitiesService.getActivity(activity.id)
         .pipe(

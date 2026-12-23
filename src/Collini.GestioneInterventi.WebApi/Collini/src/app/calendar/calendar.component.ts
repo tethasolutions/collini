@@ -60,7 +60,6 @@ export class CalendarComponent extends BaseComponent implements OnInit {
             return;
         }
 
-        this.activityModal.loadData();
         this._subscriptions.push(
             this._activitiesService.getActivity(event.event.id)
                 .pipe(
@@ -79,7 +78,6 @@ export class CalendarComponent extends BaseComponent implements OnInit {
 
     aggiungiNuovoIntervento() {
         const request = new ActivityModel();
-        this.activityModal.loadData();
         this._subscriptions.push(
             this.activityModal.open(request)
                 .pipe(

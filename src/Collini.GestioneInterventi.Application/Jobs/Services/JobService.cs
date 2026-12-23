@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading.Tasks;
@@ -352,134 +353,77 @@ namespace Collini.GestioneInterventi.Application.Jobs.Services
             return customers.MapTo<IEnumerable<JobOperatorDto>>(mapper);
         }
 
+        // Commesse "in lavorazione": nessun preventivo, intervento o ordine ancora aperto.
+        // Le condizioni sono valutate interamente sul database.
+        private static readonly Expression<Func<Job, bool>> IsActiveJob = x =>
+            x.Status == JobStatus.Working
+            && !x.Quotations.Any(q => q.Status == QuotationStatus.Pending || q.Status == QuotationStatus.Sent)
+            && !x.Activities.Any(a => a.Status == ActivityStatus.Planned || a.Status == ActivityStatus.MaterialReady)
+            && !x.Orders.Any(o => o.Status == OrderStatus.Pending || o.Status == OrderStatus.Sent)
+            && x.Number != 0;
+
         public async Task<JobCountersDto> GetJobCounters()
         {
-            var idJobActivities = await activityRepository
-                .Query()
-                .AsNoTracking()
-                .Where(x => x.Status == ActivityStatus.Planned || x.Status == ActivityStatus.MaterialReady)
-                .Select(x => x.JobId)
-                .Distinct()
-                .ToArrayAsync();
-
-            var idJobOrders = await orderRepository
-                .Query()
-                .AsNoTracking()
-                .Where(x => x.Status == OrderStatus.Pending || x.Status == OrderStatus.Sent)
-                .Select(x => x.JobId)
-                .Distinct()
-                .ToArrayAsync();
-
-            var idJobQuotation = await quotationRepository
-                .Query()
-                .AsNoTracking()
-                .Where(x => x.Status == QuotationStatus.Pending || x.Status == QuotationStatus.Sent)
-                .Select(x => x.JobId)
-                .Distinct()
-                .ToArrayAsync();
-
+            var now = DateTimeOffset.Now;
 
             var jobs = jobRepository
                 .Query()
                 .AsNoTracking();
 
-          
-            var Acceptance = jobs.Where(x => x.Status == JobStatus.Pending && x.Number != 0);
-            var AcceptanceActive = Acceptance.Count(x => x.ExpirationDate >= DateTimeOffset.Now);
-            var AcceptanceExpired = Acceptance.Count(x => x.ExpirationDate < DateTimeOffset.Now);
-
-            var Actives = jobs.Where(x => x.Status == JobStatus.Working && (!idJobQuotation.Contains(x.Id) && !idJobActivities.Contains(x.Id) && !idJobOrders.Contains(x.Id)) && x.Number != 0);
-            var ActivesActive = Actives.Count(x => x.ExpirationDate >= DateTimeOffset.Now);
-            var ActivesExpired = Actives.Count(x => x.ExpirationDate < DateTimeOffset.Now);
-
-            var Desks = jobs.Where(x => x.Status == JobStatus.Desk && x.Number != 0);
-            var DesksActive = Desks.Count(x => x.ExpirationDate >= DateTimeOffset.Now);
-            var DesksExpired = Desks.Count(x => x.ExpirationDate < DateTimeOffset.Now);
-
-            var Suspendeds = jobs.Where(x => x.Status == JobStatus.Suspended && x.Number != 0);
-            var SuspendedsActive = Suspendeds.Count();
-            var SuspendedsExpired = Suspendeds.Count(x => x.ExpirationDate < DateTimeOffset.Now);
-
-            var Preventives = quotationRepository
-                .Query()
-                .AsNoTracking()
-                .Where(x => x.Status == QuotationStatus.Pending ).ToList();
-            var PreventivesActive = Preventives.Count(x => x.ExpirationDate >= DateTimeOffset.Now);
-            var PreventivesExpired = Preventives.Count(x => x.ExpirationDate < DateTimeOffset.Now);
-
-            var SupplierOrders = orderRepository
-                .Query()
-                .AsNoTracking()
-                .Where(x => x.Status == OrderStatus.Pending).ToList();
-            var SupplierOrdersActive = SupplierOrders.Count(x => x.ExpirationDate >= DateTimeOffset.Now);
-            var SupplierOrdersExpired = SupplierOrders.Count(x => x.ExpirationDate < DateTimeOffset.Now);
-
-            var Interventions = activityRepository
-                .Query()
-                .AsNoTracking()
-                .Where(x => x.Status == ActivityStatus.Planned || x.Status == ActivityStatus.MaterialReady).ToList();
-            var InterventionsActive = Interventions.Count(x => x.End >= DateTimeOffset.Now);
-            var InterventionsExpired = Interventions.Count(x => x.End < DateTimeOffset.Now);
-
-            var Completed = jobs.Where(x =>
+            var acceptance = jobs.Where(x => x.Status == JobStatus.Pending && x.Number != 0);
+            var actives = jobs.Where(IsActiveJob);
+            var desks = jobs.Where(x => x.Status == JobStatus.Desk && x.Number != 0);
+            var suspended = jobs.Where(x => x.Status == JobStatus.Suspended && x.Number != 0);
+            var completed = jobs.Where(x =>
                 (x.Status == JobStatus.Completed || x.Status == JobStatus.Canceled) && x.Number != 0);
-            var CompletedActive = Completed.Count(x => x.ExpirationDate >= DateTimeOffset.Now);
-            var CompletedExpired = Completed.Count(x => x.ExpirationDate < DateTimeOffset.Now);
+            var billing = jobs.Where(x => x.Status == JobStatus.Billing && x.Number != 0);
 
-            var Billing = jobs.Where(x => x.Status == JobStatus.Billing && x.Number != 0);
-            var BillingActive = Billing.Count(x => x.ExpirationDate >= DateTimeOffset.Now);
-            var BillingExpired = Billing.Count(x => x.ExpirationDate < DateTimeOffset.Now);
+            var preventives = quotationRepository
+                .Query()
+                .AsNoTracking()
+                .Where(x => x.Status == QuotationStatus.Pending);
 
-            var ret = new JobCountersDto
+            var supplierOrders = orderRepository
+                .Query()
+                .AsNoTracking()
+                .Where(x => x.Status == OrderStatus.Pending);
+
+            var interventions = activityRepository
+                .Query()
+                .AsNoTracking()
+                .Where(x => x.Status == ActivityStatus.Planned || x.Status == ActivityStatus.MaterialReady);
+
+            async Task<JobCounterDto> Count<T>(IQueryable<T> active, IQueryable<T> expired)
             {
-                Acceptance = new JobCounterDto()
+                return new JobCounterDto
                 {
-                    Active = AcceptanceActive,
-                    Expired = AcceptanceExpired
-                },
-                Actives = new JobCounterDto()
-                {
-                    Active = ActivesActive,
-                    Expired = ActivesExpired
-                },
-                Desks = new JobCounterDto()
-                {
-                    Active = DesksActive,
-                    Expired = DesksExpired
-                },
-                Preventives = new JobCounterDto()
-                {
-                    Active = PreventivesActive,
-                    Expired = PreventivesExpired
-                },
-                SupplierOrders = new JobCounterDto()
-                {
-                    Active = SupplierOrdersActive,
-                    Expired = SupplierOrdersExpired
-                },
-                Interventions = new JobCounterDto()
-                {
-                    Active = InterventionsActive,
-                    Expired = InterventionsExpired
-                },
-                Completed = new JobCounterDto()
-                {
-                    Active = CompletedActive,
-                    Expired = CompletedExpired
-                },
-                Billing = new JobCounterDto()
-                {
-                    Active = BillingActive,
-                    Expired = BillingExpired
-                },
-                Suspended = new JobCounterDto()
-                {
-                    Active = SuspendedsActive,
-                    Expired = SuspendedsExpired
-                }
-            };
+                    Active = await active.CountAsync(),
+                    Expired = await expired.CountAsync()
+                };
+            }
 
-            return ret;
+            Task<JobCounterDto> CountJobs(IQueryable<Job> query) =>
+                Count(query.Where(x => x.ExpirationDate >= now), query.Where(x => x.ExpirationDate < now));
+
+            return new JobCountersDto
+            {
+                Acceptance = await CountJobs(acceptance),
+                Actives = await CountJobs(actives),
+                Desks = await CountJobs(desks),
+                Preventives = await Count(
+                    preventives.Where(x => x.ExpirationDate >= now),
+                    preventives.Where(x => x.ExpirationDate < now)),
+                SupplierOrders = await Count(
+                    supplierOrders.Where(x => x.ExpirationDate >= now),
+                    supplierOrders.Where(x => x.ExpirationDate < now)),
+                Interventions = await Count(
+                    interventions.Where(x => x.End >= now),
+                    interventions.Where(x => x.End < now)),
+                Completed = await CountJobs(completed),
+                Billing = await CountJobs(billing),
+                // per i sospesi il primo contatore comprende anche quelli scaduti
+                Suspended = await Count(suspended, suspended.Where(x => x.ExpirationDate < now))
+            };
         }
 
 
@@ -518,30 +462,6 @@ namespace Collini.GestioneInterventi.Application.Jobs.Services
 
         public async Task<IEnumerable<JobDetailReadModel>> GetJobsActive()
         {
-            var idJobActivities = await activityRepository
-                .Query()
-                .AsNoTracking()
-                .Where(x => x.Status == ActivityStatus.Planned || x.Status == ActivityStatus.MaterialReady)
-                .Select(x => x.JobId)
-                .Distinct()
-                .ToArrayAsync();
-
-            var idJobOrders = await orderRepository
-                .Query()
-                .AsNoTracking()
-                .Where(x => x.Status == OrderStatus.Pending || x.Status == OrderStatus.Sent)
-                .Select(x => x.JobId)
-                .Distinct()
-                .ToArrayAsync();
-
-            var idJobQuotation = await quotationRepository
-                .Query()
-                .AsNoTracking()
-                .Where(x => x.Status == QuotationStatus.Pending || x.Status == QuotationStatus.Sent)
-                .Select(x => x.JobId)
-                .Distinct()
-                .ToArrayAsync();
-
             var activesJobs = await jobRepository
                 .Query()
                 .AsNoTracking()
@@ -549,7 +469,7 @@ namespace Collini.GestioneInterventi.Application.Jobs.Services
                 .ThenInclude(x=>x.Addresses)
                 .Include(x=>x.CustomerAddress)
                 .Include(x=>x.ProductType)
-                .Where(x => x.Status == JobStatus.Working && (!idJobQuotation.Contains(x.Id) && !idJobActivities.Contains(x.Id) && !idJobOrders.Contains(x.Id)) && x.Number != 0)
+                .Where(IsActiveJob)
                 .ToArrayAsync();
             return activesJobs.MapTo<IEnumerable<JobDetailReadModel>>(mapper);
         }
