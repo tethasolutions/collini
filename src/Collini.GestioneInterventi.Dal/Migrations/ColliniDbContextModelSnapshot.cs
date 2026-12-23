@@ -94,6 +94,14 @@ namespace Collini.GestioneInterventi.Dal.Migrations
 
                     b.HasIndex("OperatorId");
 
+                    b.HasIndex("Status");
+
+                    SqlServerIndexBuilderExtensions.IncludeProperties(b.HasIndex("Status"), new[] { "JobId", "End", "IsDeleted" });
+
+                    b.HasIndex("End", "Start");
+
+                    SqlServerIndexBuilderExtensions.IncludeProperties(b.HasIndex("End", "Start"), new[] { "OperatorId", "IsDeleted" });
+
                     b.ToTable("Activities", "Docs");
                 });
 
@@ -190,6 +198,10 @@ namespace Collini.GestioneInterventi.Dal.Migrations
                     b.HasIndex("ProductTypeId");
 
                     b.HasIndex("SourceId");
+
+                    b.HasIndex("Status");
+
+                    SqlServerIndexBuilderExtensions.IncludeProperties(b.HasIndex("Status"), new[] { "Number", "ExpirationDate", "IsDeleted" });
 
                     b.ToTable("Jobs", "Docs");
                 });
@@ -394,6 +406,10 @@ namespace Collini.GestioneInterventi.Dal.Migrations
 
                     b.HasIndex("JobId");
 
+                    b.HasIndex("Status");
+
+                    SqlServerIndexBuilderExtensions.IncludeProperties(b.HasIndex("Status"), new[] { "JobId", "ExpirationDate", "IsDeleted" });
+
                     b.HasIndex("SupplierId");
 
                     b.ToTable("Orders", "Docs");
@@ -461,6 +477,10 @@ namespace Collini.GestioneInterventi.Dal.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("JobId");
+
+                    b.HasIndex("Status");
+
+                    SqlServerIndexBuilderExtensions.IncludeProperties(b.HasIndex("Status"), new[] { "JobId", "ExpirationDate", "IsDeleted" });
 
                     b.ToTable("Quotations", "Docs");
                 });

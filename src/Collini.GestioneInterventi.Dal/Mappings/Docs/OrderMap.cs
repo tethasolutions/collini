@@ -12,6 +12,10 @@ public class OrderMap : BaseEntityMapping<Order>
 
         builder.ToTable("Orders", "Docs");
 
+        // contatori e commesse in lavorazione
+        builder.HasIndex(e => e.Status)
+            .IncludeProperties(e => new { e.JobId, e.ExpirationDate, e.IsDeleted });
+
         builder.Property(e => e.Code)
             .HasMaxLength(16);
 

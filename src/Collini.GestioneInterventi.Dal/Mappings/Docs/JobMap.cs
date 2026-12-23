@@ -12,6 +12,10 @@ public class JobMap : BaseEntityMapping<Job>
 
         builder.ToTable("Jobs", "Docs");
 
+        // contatori e griglie per stato
+        builder.HasIndex(e => e.Status)
+            .IncludeProperties(e => new { e.Number, e.ExpirationDate, e.IsDeleted });
+
         builder.Property(e => e.Description)
             .IsRequired();
 

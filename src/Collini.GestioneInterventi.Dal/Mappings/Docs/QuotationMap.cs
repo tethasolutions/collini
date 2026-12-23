@@ -12,6 +12,10 @@ public class QuotationMap : BaseEntityMapping<Quotation>
 
         builder.ToTable("Quotations", "Docs");
 
+        // contatori e commesse in lavorazione
+        builder.HasIndex(e => e.Status)
+            .IncludeProperties(e => new { e.JobId, e.ExpirationDate, e.IsDeleted });
+
         builder.Property(e => e.Amount)
             .HasPrecision(14, 2);
 

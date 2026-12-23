@@ -12,6 +12,14 @@ public class ActivityMap : BaseEntityMapping<Activity>
 
         builder.ToTable("Activities", "Docs");
 
+        // calendario (periodo visibile)
+        builder.HasIndex(e => new { e.End, e.Start })
+            .IncludeProperties(e => new { e.OperatorId, e.IsDeleted });
+
+        // contatori e commesse in lavorazione
+        builder.HasIndex(e => e.Status)
+            .IncludeProperties(e => new { e.JobId, e.End, e.IsDeleted });
+
         builder.Property(e => e.Description)
             .IsRequired();
 
