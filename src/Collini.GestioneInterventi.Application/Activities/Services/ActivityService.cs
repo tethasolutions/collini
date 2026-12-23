@@ -28,7 +28,7 @@ namespace Collini.GestioneInterventi.Application.Activities.Services
 
         Task<ActivityViewModel> GetActivity(long id);
 
-        Task<CalendarViewModel> GetCalendar();
+        Task<CalendarViewModel> GetCalendar(DateTimeOffset? from = null, DateTimeOffset? to = null);
         Task PayJob(long id);
         Task DeleteActivity(long id);
 
@@ -193,7 +193,7 @@ namespace Collini.GestioneInterventi.Application.Activities.Services
            
         }
 
-        public async Task<CalendarViewModel> GetCalendar()
+        public async Task<CalendarViewModel> GetCalendar(DateTimeOffset? from = null, DateTimeOffset? to = null)
         {
             CalendarViewModel calendar = new CalendarViewModel();
             var user = session.CurrentUser;
@@ -206,6 +206,17 @@ namespace Collini.GestioneInterventi.Application.Activities.Services
             {
                 activitiesQuery = activitiesQuery
                     .Where(x => x.OperatorId == session.CurrentUser.UserId);
+            }
+
+            // solo gli interventi che si sovrappongono al periodo richiesto
+            if (from != null)
+            {
+                activitiesQuery = activitiesQuery.Where(x => x.End >= from);
+            }
+
+            if (to != null)
+            {
+                activitiesQuery = activitiesQuery.Where(x => x.Start < to);
             }
 
             var activities = await activitiesQuery

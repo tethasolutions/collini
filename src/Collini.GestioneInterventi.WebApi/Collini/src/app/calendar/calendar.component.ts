@@ -1,9 +1,11 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { EventClickEvent, SchedulerEvent } from '@progress/kendo-angular-scheduler';
+import { DateChangeEvent, EventClickEvent, SchedulerEvent } from '@progress/kendo-angular-scheduler';
+import { addDays } from '@progress/kendo-date-math';
+import { EMPTY, Subject } from 'rxjs';
 import { ActivityModel } from '../shared/models/activity.model';
 import { BaseComponent } from '../shared/base.component';
 import { ActivityModalComponent } from '../activity-modal/activity-modal.component';
-import { filter, map, switchMap, tap } from 'rxjs/operators';
+import { catchError, filter, map, switchMap, tap } from 'rxjs/operators';
 import { MessageBoxService } from '../services/common/message-box.service';
 import { ActivitiesService } from '../services/activities.service';
 import { CalendarModel } from '../shared/models/calendar.model';
@@ -22,6 +24,10 @@ export class CalendarComponent extends BaseComponent implements OnInit {
     toolbarWidth: number;
 
     readonly status = ActivityStatusEnum;
+
+    // periodo visibile nello scheduler, con un margine di qualche giorno
+    private _range: { from: Date, to: Date } = null;
+    private readonly _loadRange$ = new Subject<{ from: Date, to: Date }>();
 
     // public selectedDate: Date = displayDate;
     public selectedDate: Date = new Date();
@@ -98,21 +104,36 @@ export class CalendarComponent extends BaseComponent implements OnInit {
         this.toolbarWidth = width;
     }
 
+    onDateChange(event: DateChangeEvent) {
+        const from = addDays(event.dateRange.start, -7);
+        const to = addDays(event.dateRange.end, 8);
+
+        // lo scheduler può ripetere l'evento senza che il periodo sia cambiato
+        if (this._range?.from.getTime() === from.getTime() && this._range?.to.getTime() === to.getTime()) {
+            return;
+        }
+
+        this._range = { from, to };
+        this._getCalendar();
+    }
+
     protected _getCalendar() {
-        this._subscriptions.push(
-            this._activitiesService.getCalendar()
-                .pipe(
-                    tap(e => {
-                        console.log(e);
-                        this.calendar = e;
-                    })
-                )
-                .subscribe()
-        );
+        if (this._range) {
+            this._loadRange$.next(this._range);
+        }
     }
 
     ngOnInit() {
-        this._getCalendar();
+        // switchMap scarta le risposte di periodi non più visibili
+        this._subscriptions.push(
+            this._loadRange$
+                .pipe(
+                    switchMap(range => this._activitiesService.getCalendar(range.from, range.to)
+                        .pipe(catchError(() => EMPTY))),
+                    tap(e => this.calendar = e)
+                )
+                .subscribe()
+        );
     }
 }
 

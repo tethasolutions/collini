@@ -77,9 +77,9 @@ public class ActivitiesController : ColliniApiController
     }
 
     [HttpGet("calendar")]
-    public async Task<CalendarViewModel> GetCalendar()
+    public async Task<CalendarViewModel> GetCalendar([FromQuery] DateTimeOffset? from = null, [FromQuery] DateTimeOffset? to = null)
     {
-        var calendar = await activityService.GetCalendar();
+        var calendar = await activityService.GetCalendar(from, to);
         return calendar;
     }
 

@@ -60,8 +60,10 @@ export class ActivitiesService {
             );
     }
 
-    getCalendar() {
-        return this._http.get<CalendarModel>(`${this._baseUrl}/calendar`)
+    getCalendar(from: Date, to: Date) {
+        const params = { from: from.toISOString(), to: to.toISOString() };
+
+        return this._http.get<CalendarModel>(`${this._baseUrl}/calendar`, { params })
             .pipe(
                 map((e: any) => {
                     const calendar = new CalendarModel();
