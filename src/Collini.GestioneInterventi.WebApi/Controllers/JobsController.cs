@@ -114,6 +114,20 @@ public class JobsController : ColliniApiController
        return jobCustomers.ToList();
     }
 
+    [HttpGet("job-customers-lookup")]
+    public async Task<List<ContactReadModel>> LookupJobCustomers([FromQuery] string? text = null, [FromQuery] long? id = null)
+    {
+        var customers = await jobsService.LookupJobCustomers(text, id);
+        return customers.ToList();
+    }
+
+    [HttpGet("jobs-lookup")]
+    public async Task<List<JobReadModel>> LookupJobs([FromQuery] string? text = null, [FromQuery] long? id = null)
+    {
+        var jobs = await jobsService.LookupJobs(text, id);
+        return jobs.ToList();
+    }
+
     [HttpGet("job-suppliers")]
     public async Task<List<ContactReadModel>> GetJobSuppliers()
     {

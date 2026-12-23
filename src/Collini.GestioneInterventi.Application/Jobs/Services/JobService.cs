@@ -31,6 +31,8 @@ namespace Collini.GestioneInterventi.Application.Jobs.Services
         Task<IEnumerable<ProductTypeDto>> GetJobProductTypes();
         Task<IEnumerable<JobSourceDto>> GetJobSources();
         Task<IEnumerable<ContactReadModel>> GetJobCustomers();
+        Task<IEnumerable<ContactReadModel>> LookupJobCustomers(string? text, long? id);
+        Task<IEnumerable<JobReadModel>> LookupJobs(string? text, long? id);
         Task<IEnumerable<ContactReadModel>> GetJobSuppliers();        
         Task<IEnumerable<JobOperatorDto>> GetOperators();
         Task<JobCountersDto> GetJobCounters();
@@ -319,6 +321,50 @@ namespace Collini.GestioneInterventi.Application.Jobs.Services
                 .ToArrayAsync();
 
             return customers.MapTo<IEnumerable<ContactReadModel>>(mapper);
+        }
+
+        // Ricerca per le combo: con un testo restituisce le corrispondenze, altrimenti il solo elemento "id".
+        // La stringa cercata è la stessa mostrata (e filtrata in precedenza) dal client.
+        public async Task<IEnumerable<ContactReadModel>> LookupJobCustomers(string? text, long? id)
+        {
+            var query = contactRepository
+                .Query()
+                .AsNoTracking()
+                .AsSplitQuery()
+                .Include(x => x.Addresses)
+                .Where(x => x.Type == ContactType.Customer);
+
+            query = string.IsNullOrEmpty(text)
+                ? query.Where(x => x.Id == id)
+                : query.Where(x => ((x.CompanyName != null ? x.CompanyName + " " : "") +
+                                    (x.Surname != null ? x.Surname + " " : "") +
+                                    (x.Name ?? "")).Contains(text));
+
+            var customers = await query
+                .OrderBy(x => x.CompanyName ?? x.Surname)
+                .ToArrayAsync();
+
+            return customers.MapTo<IEnumerable<ContactReadModel>>(mapper);
+        }
+
+        public async Task<IEnumerable<JobReadModel>> LookupJobs(string? text, long? id)
+        {
+            var query = jobRepository
+                .Query()
+                .AsNoTracking()
+                .Include(x => x.Customer)
+                .AsQueryable();
+
+            query = string.IsNullOrEmpty(text)
+                ? query.Where(x => x.Id == id)
+                : query.Where(x => (x.Number.ToString() + "/" + x.Year.ToString() + " - " +
+                                    (x.Customer.CompanyName != null ? x.Customer.CompanyName + " " : "") +
+                                    (x.Customer.Surname != null ? x.Customer.Surname + " " : "") +
+                                    (x.Customer.Name ?? "")).Contains(text));
+
+            var jobs = await query.ToArrayAsync();
+
+            return jobs.MapTo<IEnumerable<JobReadModel>>(mapper);
         }
 
         public async Task<IEnumerable<ContactReadModel>> GetJobSuppliers()

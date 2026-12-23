@@ -7,14 +7,14 @@ import { MessageBoxService } from '../services/common/message-box.service';
 import { listEnum, markAsDirty } from '../services/common/functions';
 import { JobOperatorModel } from '../shared/models/job-operator.model';
 import { JobsService } from '../services/jobs.service';
-import { filter, map, switchMap, tap } from 'rxjs/operators';
+import { catchError, debounce, filter, map, switchMap, tap } from 'rxjs/operators';
 import { ActivityStatusEnum } from '../shared/enums/activity-status.enum';
 import { SimpleLookupModel } from '../shared/models/simple-lookup.model';
 import { JobModel } from '../shared/models/job.model';
 import { ActivitiesService } from '../services/activities.service';
 import { NoteModel } from '../shared/models/note.model';
 import { NotesModalComponent } from '../notes-modal/notes-modal.component';
-import { Observable } from 'rxjs';
+import { Observable, Subject, of, timer } from 'rxjs';
 import { CopyActivityModalComponent } from '../copy-activity-modal/copy-activity-modal.component';
 import { JobModalComponent } from '../job-modal/job-modal.component';
 import { NoteModalComponent } from '../note-modal/note-modal.component';
@@ -45,7 +45,8 @@ export class ActivityModalComponent extends ModalComponent<ActivityModel> {
   readonly role = Role;
 
   operators: Array<JobOperatorModel> = [];
-  jobs: Array<JobModel> = [];
+  private _selectedJobs: Array<JobModel> = [];
+  private readonly _jobFilter$ = new Subject<string>();
   jobsFiltered: Array<JobModel> = [];
   states = listEnum<ActivityStatusEnum>(ActivityStatusEnum);
   activityNotes: Array<NoteModel> = [];
@@ -61,6 +62,7 @@ export class ActivityModalComponent extends ModalComponent<ActivityModel> {
     private readonly _userService: UserService
   ) {
     super();
+    this._initJobSearch();
   }
 
   override open(options: ActivityModel): Observable<boolean> {
@@ -92,14 +94,41 @@ export class ActivityModalComponent extends ModalComponent<ActivityModel> {
     );
   }
 
-  protected _readjobs() {
+  // ricerca sul server, da 3 caratteri; sotto la soglia resta la sola richiesta selezionata
+  private _initJobSearch() {
     this._subscriptions.push(
-      this._jobsService.getAllJobs()
+      this._jobFilter$
+        .pipe(
+          debounce(value => timer(this._isSearchable(value) ? 300 : 0)),
+          switchMap(value => this._isSearchable(value)
+            ? this._jobsService.lookupJobs(value, null).pipe(catchError(() => of([])))
+            : of(this._selectedJobs)),
+          tap(e => this.jobsFiltered = e)
+        )
+        .subscribe()
+    );
+  }
+
+  private _isSearchable(value: string): boolean {
+    return value != null && value.length >= 3;
+  }
+
+  protected _readSelectedJob() {
+    this._selectedJobs = [];
+    this.jobsFiltered = [];
+    this._jobFilter$.next(null);
+
+    if (this.options == null || this.options.jobId == null) {
+      return;
+    }
+
+    this._subscriptions.push(
+      this._jobsService.lookupJobs(null, this.options.jobId)
         .pipe(
           tap(e => {
-            this.jobs = e;
-          }),
-          tap(() => this._filterJobs(null))
+            this._selectedJobs = e;
+            this.jobsFiltered = e;
+          })
         )
         .subscribe()
     );
@@ -151,7 +180,6 @@ export class ActivityModalComponent extends ModalComponent<ActivityModel> {
           this._activityService.deleteActivity(this.options.id)
             .pipe(
               tap(e => this._messageBox.success(`Intervento cancellato con successo`)),
-              tap(() => this._readjobs()),
               tap(() => this.dismiss())
             )
             .subscribe()
@@ -266,32 +294,14 @@ export class ActivityModalComponent extends ModalComponent<ActivityModel> {
   }
 
   handleFilter(value: string) {
-    this._filterJobs(value);
+    this._jobFilter$.next(value);
   }
 
 
   public loadData() {
-    this._readjobs();
+    this._readSelectedJob();
 
     this._readOperators();
-
-  }
-
-  private _filterJobs(value: string) {
-
-    if (value == null || value.length < 3) {
-      if (this.options != null && this.options.jobId != null) {
-        this.jobsFiltered = this.jobs.filter((s) => s.id == this.options.jobId)
-      }
-      else {
-        this.jobsFiltered = [];
-      }
-    }
-    else {
-      value = value.toLowerCase();
-      //TODO Ottimizzare filtro
-      this.jobsFiltered = this.jobs.filter((s) => s.fullDescription.toLowerCase().indexOf(value) !== -1);
-    }
 
   }
 

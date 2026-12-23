@@ -11,7 +11,7 @@ import { CustomerModel } from '../shared/models/customer.model';
 import { JobSourceModel } from '../shared/models/job-source.model';
 import { ProductTypeModel } from '../shared/models/product-type.model';
 import { JobOperatorModel } from '../shared/models/job-operator.model';
-import { filter, map, switchMap, tap } from 'rxjs/operators';
+import { catchError, debounce, filter, map, switchMap, tap } from 'rxjs/operators';
 import { JobStatusEnum } from '../shared/enums/job-status.enum';
 import { AddressModalComponent } from '../address-modal/address-modal.component';
 import { CustomerModalComponent } from '../customer-modal/customer-modal.component';
@@ -20,7 +20,7 @@ import { AddressesService } from '../services/addresses.service';
 import { NotesModalComponent } from '../notes-modal/notes-modal.component';
 import { NoteModel } from '../shared/models/note.model';
 import { NotesService } from '../services/notes.service';
-import { Observable } from 'rxjs';
+import { Observable, Subject, of, timer } from 'rxjs';
 import { ComboBoxComponent } from '@progress/kendo-angular-dropdowns';
 import { NoteModalComponent } from '../note-modal/note-modal.component';
 import { JobActivitiesModalComponent } from '../job-activities-modal/job-activities-modal.component';
@@ -48,6 +48,7 @@ export class JobModalComponent extends ModalComponent<JobDetailModel> {
 
   customers: Array<CustomerModel> = [];
   customersFiltered: Array<CustomerModel> = [];
+  private readonly _customerFilter$ = new Subject<string>();
   customerAddresses: Array<AddressModel> = [];
 
   sources: Array<JobSourceModel> = [];
@@ -77,6 +78,7 @@ export class JobModalComponent extends ModalComponent<JobDetailModel> {
     private readonly _notesService: NotesService) {
     super();
     this.options = new JobDetailModel();
+    this._initCustomerSearch();
   }
 
   override open(options: JobDetailModel): Observable<boolean> {
@@ -92,6 +94,8 @@ export class JobModalComponent extends ModalComponent<JobDetailModel> {
     this.originJobCode = originJobCode;
     this.attachmentsFileInfo = [];
     this.attachmentsUploads = [];
+    this.customers = [];
+    this.customersFiltered = [];
 
     const result = super.open(options);
 
@@ -141,9 +145,16 @@ export class JobModalComponent extends ModalComponent<JobDetailModel> {
     );
   }
 
+  // carica il solo cliente selezionato; gli altri arrivano dalla ricerca
   protected _readJobCustomers(creatoNuovoCustomer = false) {
+    this._customerFilter$.next(null);
+
+    if (this.options.customerId == null) {
+      return;
+    }
+
     this._subscriptions.push(
-      this._jobsService.getJobCustomers()
+      this._jobsService.lookupJobCustomers(null, this.options.customerId)
         .pipe(
           tap(e => {
             this.customers = e;
@@ -157,7 +168,7 @@ export class JobModalComponent extends ModalComponent<JobDetailModel> {
                 this.options.customer = origin;
               }
             }
-            this._filterCustomers(null);
+            this._showSelectedCustomer();
           })
 
         )
@@ -381,7 +392,7 @@ export class JobModalComponent extends ModalComponent<JobDetailModel> {
   }
 
   handleFilter(value: string) {
-    this._filterCustomers(value);
+    this._customerFilter$.next(value);
   }
 
   public loadData() {
@@ -408,21 +419,33 @@ export class JobModalComponent extends ModalComponent<JobDetailModel> {
     );
   }
 
-  private _filterCustomers(value: string) {
-    // this.customersFiltered = this.customers;
-    if (value == null || value.length < 3) {
-      if (this.options.customerId != null) {
-        this.customersFiltered = this.customers.filter((s) => s.id == this.options.customerId)
-      }
-      else {
-        this.customersFiltered = [];
-      }
-    }
-    else {
-      value = value.toLowerCase();
-      //TODO Ottimizzare filtro
-      this.customersFiltered = this.customers.filter((s) => s.customerDescription.toLowerCase().indexOf(value) !== -1);
-    }
+  // ricerca sul server, da 3 caratteri; sotto la soglia resta il solo cliente selezionato
+  private _initCustomerSearch() {
+    this._subscriptions.push(
+      this._customerFilter$
+        .pipe(
+          debounce(value => timer(this._isSearchable(value) ? 300 : 0)),
+          switchMap(value => this._isSearchable(value)
+            ? this._jobsService.lookupJobCustomers(value, null).pipe(catchError(() => of([] as Array<CustomerModel>)))
+            : of(null as Array<CustomerModel>)),
+          tap(e => e == null ? this._showSelectedCustomer() : this._showFoundCustomers(e))
+        )
+        .subscribe()
+    );
+  }
 
+  private _isSearchable(value: string): boolean {
+    return value != null && value.length >= 3;
+  }
+
+  private _showSelectedCustomer() {
+    this.customersFiltered = this.customers.filter(s => s.id == this.options.customerId);
+  }
+
+  private _showFoundCustomers(found: Array<CustomerModel>) {
+    // il cliente selezionato resta disponibile anche se non rientra nella ricerca
+    const selected = this.customers.filter(s => s.id == this.options.customerId && !found.some(x => x.id === s.id));
+    this.customers = [...selected, ...found];
+    this.customersFiltered = found;
   }
 }

@@ -90,31 +90,44 @@ export class JobsService {
             );
     }
 
+    private _toCustomers(response: Array<CustomerModel>): Array<CustomerModel> {
+        const customers: Array<CustomerModel> = [];
+
+        response.forEach(item => {
+            const customer: CustomerModel = Object.assign(new CustomerModel(), item);
+
+            const addresses: Array<AddressModel> = [];
+            customer.addresses.forEach(addressItem => {
+                const address: AddressModel = Object.assign(new AddressModel(), addressItem);
+                addresses.push(address);
+            });
+            customer.addresses = addresses;
+
+            let mainAddress = addresses.find(x => x.isMainAddress);
+            if (mainAddress == undefined) { mainAddress = new AddressModel(); }
+            customer.mainAddress = mainAddress;
+
+            customers.push(customer);
+        });
+
+        return customers;
+    }
+
     getJobCustomers() {
         return this._http.get<Array<CustomerModel>>(`${this._baseUrl}/job-customers`)
             .pipe(
-                map(response => {
-                    const customers: Array<CustomerModel> = [];
+                map(response => this._toCustomers(response))
+            );
+    }
 
-                    response.forEach(item => {
-                        const customer: CustomerModel = Object.assign(new CustomerModel(), item);
+    lookupJobCustomers(text: string, id: number) {
+        const params: { [key: string]: string } = {};
+        if (text) { params['text'] = text; }
+        if (id != null) { params['id'] = id.toString(); }
 
-                        const addresses: Array<AddressModel> = [];
-                        customer.addresses.forEach(addressItem => {
-                            const address: AddressModel = Object.assign(new AddressModel(), addressItem);
-                            addresses.push(address);
-                        });
-                        customer.addresses = addresses;
-
-                        let mainAddress = addresses.find(x => x.isMainAddress);
-                        if (mainAddress == undefined) { mainAddress = new AddressModel(); }
-                        customer.mainAddress = mainAddress;
-
-                        customers.push(customer);
-                    });
-
-                    return customers;
-                })
+        return this._http.get<Array<CustomerModel>>(`${this._baseUrl}/job-customers-lookup`, { params })
+            .pipe(
+                map(response => this._toCustomers(response))
             );
     }
 
@@ -251,35 +264,46 @@ export class JobsService {
             );
     }
 
+    private _toJobs(response: Array<JobModel>): Array<JobModel> {
+        const jobs: Array<JobModel> = [];
+        response.forEach(item => {
+            const job: JobModel = Object.assign(new JobModel(), item);
+            job.expirationDate = new Date(job.expirationDate);
+            job.jobDate = new Date(job.jobDate);
+            job.customer = Object.assign(new CustomerModel(), job.customer);
+
+            const addresses: Array<AddressModel> = [];
+            job.customer.addresses.forEach(addressItem => {
+                const address: AddressModel = Object.assign(new AddressModel(), addressItem);
+                addresses.push(address);
+            });
+            job.customer.addresses = addresses;
+
+            const mainAddress = addresses.find(x => x.isMainAddress == true);
+            if (mainAddress != undefined) {
+                job.customerAddress = mainAddress;
+            }
+
+            jobs.push(job);
+        });
+        return jobs;
+    }
+
     getAllJobs() {
         return this._http.get<Array<JobModel>>(`${this._baseUrl}/all-jobs`)
             .pipe(
-                map(result =>
-                    {
-                        const jobs: Array<JobModel> = [];
-                        result.forEach(item => {
-                            const job: JobModel = Object.assign(new JobModel(), item);
-                            job.expirationDate = new Date(job.expirationDate);
-                            job.jobDate = new Date(job.jobDate);
-                            job.customer = Object.assign(new CustomerModel(), job.customer);
+                map(response => this._toJobs(response))
+            );
+    }
 
-                            const addresses: Array<AddressModel> = [];
-                            job.customer.addresses.forEach(addressItem => {
-                                const address: AddressModel = Object.assign(new AddressModel(), addressItem);
-                                addresses.push(address);
-                            });
-                            job.customer.addresses = addresses;
+    lookupJobs(text: string, id: number) {
+        const params: { [key: string]: string } = {};
+        if (text) { params['text'] = text; }
+        if (id != null) { params['id'] = id.toString(); }
 
-                            const mainAddress = addresses.find(x => x.isMainAddress == true);
-                            if (mainAddress != undefined) {
-                                job.customerAddress = mainAddress;
-                            }
-
-                            jobs.push(job);
-                        });
-                        return jobs;
-                    }
-                )
+        return this._http.get<Array<JobModel>>(`${this._baseUrl}/jobs-lookup`, { params })
+            .pipe(
+                map(response => this._toJobs(response))
             );
     }
 }
