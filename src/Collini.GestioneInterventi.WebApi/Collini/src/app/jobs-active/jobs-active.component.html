@@ -55,7 +55,7 @@
                 <ng-container *ngIf="jobType == 'active'; else lastActivity">
                     <div *ngIf="dataItem.quotationDate">Prev. {{dataItem.quotationDate | date : "dd/MM/yyyy"}}</div>
                     <div *ngIf="!dataItem.quotationDate && dataItem.toCompleteDate">
-                        Da completare {{dataItem.toCompleteDate | date : "dd/MM/yyyy"}}
+                        Da terminare {{dataItem.toCompleteDate | date : "dd/MM/yyyy"}}
                     </div>
                 </ng-container>
                 <ng-template #lastActivity>
