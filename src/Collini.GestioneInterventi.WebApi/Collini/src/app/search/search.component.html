@@ -32,6 +32,12 @@
     <kendo-grid-column field="customerFullAddress" title="Indirizzo"></kendo-grid-column>
     <kendo-grid-column field="productType.name" title="Categoria"></kendo-grid-column>
     <kendo-grid-column field="status" title="Stato">
+        <ng-template kendoGridFilterMenuTemplate let-column="column" let-filter="filter"
+            let-filterService="filterService">
+            <app-multiselect-grid-column-filter [column]="column" [filter]="filter" [filterService]="filterService"
+                [data]="jobStatusNames">
+            </app-multiselect-grid-column-filter>
+        </ng-template>
         <ng-template kendoGridCellTemplate let-dataItem>
             {{dataItem.status | jobStatus}}
         </ng-template>

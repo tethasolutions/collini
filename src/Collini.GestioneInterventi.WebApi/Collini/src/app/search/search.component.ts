@@ -18,12 +18,18 @@ import { JobsService } from '../services/jobs.service';
 import { JobModalComponent } from '../job-modal/job-modal.component';
 import { JobActivitiesModalComponent } from '../job-activities-modal/job-activities-modal.component';
 
+import { enumNames } from '../shared/enum-names';
+import { JobStatusPipe } from '../pipes/job-status.pipe';
+import { JobStatusEnum } from '../shared/enums/job-status.enum';
+
 @Component({
   selector: 'app-search',
   templateUrl: './search.component.html',
   styleUrls: ['./search.component.scss']
 })
 export class SearchComponent extends BaseComponent implements OnInit {
+
+    readonly jobStatusNames = enumNames(JobStatusEnum, new JobStatusPipe());
 
   @ViewChild('jobModal', { static: true }) jobModal: JobModalComponent;
   @ViewChild('notesModal', { static: true }) notesModal: NotesModalComponent;

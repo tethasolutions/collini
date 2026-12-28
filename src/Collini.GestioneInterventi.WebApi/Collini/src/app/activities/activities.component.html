@@ -26,6 +26,12 @@
     <kendo-grid-column field="operator" title="Operatore"></kendo-grid-column>
     <kendo-grid-column field="description" title="Descrizione"></kendo-grid-column>
     <kendo-grid-column field="status" title="Stato">
+        <ng-template kendoGridFilterMenuTemplate let-column="column" let-filter="filter"
+            let-filterService="filterService">
+            <app-multiselect-grid-column-filter [column]="column" [filter]="filter" [filterService]="filterService"
+                [data]="activityStatusNames">
+            </app-multiselect-grid-column-filter>
+        </ng-template>
         <ng-template kendoGridCellTemplate let-dataItem>
             {{dataItem.status | activityStatus}}
         </ng-template>

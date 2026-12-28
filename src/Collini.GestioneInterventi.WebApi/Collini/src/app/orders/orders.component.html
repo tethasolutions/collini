@@ -34,6 +34,12 @@
         </ng-template>
     </kendo-grid-column>
     <kendo-grid-column field="status" title="Stato">
+        <ng-template kendoGridFilterMenuTemplate let-column="column" let-filter="filter"
+            let-filterService="filterService">
+            <app-multiselect-grid-column-filter [column]="column" [filter]="filter" [filterService]="filterService"
+                [data]="orderStatusNames">
+            </app-multiselect-grid-column-filter>
+        </ng-template>
         <ng-template kendoGridCellTemplate let-dataItem>
             {{dataItem.status | orderStatus}}
         </ng-template>

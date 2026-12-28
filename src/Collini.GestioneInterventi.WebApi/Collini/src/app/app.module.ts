@@ -79,6 +79,7 @@ import { SearchService } from './services/search.service';
 import { UploadInterceptor } from './services/interceptors/upload.iterceptor';
 import { EditorModule } from '@progress/kendo-angular-editor';
 import { SearchComponent } from './search/search.component';
+import { MultiselectGridColumnFilterComponent } from './shared/multiselect-grid-column-filter.component';
 import { JobActivitiesModalComponent } from './job-activities-modal/job-activities-modal.component';
 
 
@@ -123,7 +124,8 @@ registerLocaleData(localeIt, 'it', localeExtraIt);
         QuotationStatusPipe,
         OrderStatusPipe,
         ActivityStatusPipe,
-        RolePipe
+        RolePipe,
+        MultiselectGridColumnFilterComponent
     ],
     imports: [
         BrowserModule,

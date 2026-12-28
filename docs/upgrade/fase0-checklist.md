@@ -27,7 +27,7 @@ Vecchio e nuovo vanno fotografati nello stesso momento: contatori e scadenze dip
 
 ## Difetti già presenti (non causati dall'aggiornamento)
 - [x] Filtro per data nelle griglie: errore 500 risolto (`ModelBinders/DataSourceDateFilter.cs`, 168 prove con `scripts/datefilters.js`).
-- [ ] Colonna "Stato" nelle griglie commesse: il filtro testuale dà errore 500.
+- [x] Filtro "Stato": risolto con `shared/multiselect-grid-column-filter.component.ts` (mancava anche nei preventivi). Prova: `scripts/gridfilters-ui.js`.
 - [ ] Ricerca: ordinamento o filtro su campi che il modello non ha danno 500 (provati `description` e `activityStart`; da verificare se la maschera li offre).
 
 ## Non coperto dalla fotografia

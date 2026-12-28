@@ -16,12 +16,17 @@ import { ActivitiesService } from '../services/activities.service';
 import { ActivityModel } from '../shared/models/activity.model';
 import { NoteModalComponent } from '../note-modal/note-modal.component';
 
+import { enumNames } from '../shared/enum-names';
+import { ActivityStatusPipe } from '../pipes/activity-status.pipe';
+
 @Component({
   selector: 'app-activities',
   templateUrl: './activities.component.html',
   styleUrls: ['./activities.component.scss']
 })
 export class ActivitiesComponent extends BaseComponent implements OnInit {
+
+    readonly activityStatusNames = enumNames(ActivityStatusEnum, new ActivityStatusPipe());
 
   @ViewChild('activityModal', { static: true }) activityModal: ActivityModalComponent;
   @ViewChild('notesModal', { static: true }) notesModal: NotesModalComponent;

@@ -28,12 +28,17 @@ import { ActivityModel } from '../shared/models/activity.model';
 import { ActivityStatusEnum } from '../shared/enums/activity-status.enum';
 import { NoteModalComponent } from '../note-modal/note-modal.component';
 
+import { enumNames } from '../shared/enum-names';
+import { JobStatusPipe } from '../pipes/job-status.pipe';
+
 @Component({
     selector: 'app-jobs-active',
     templateUrl: './jobs-active.component.html',
     styleUrls: ['./jobs-active.component.scss']
 })
 export class JobsActiveComponent extends BaseComponent implements OnInit {
+
+    readonly jobStatusNames = enumNames(JobStatusEnum, new JobStatusPipe());
 
     @ViewChild('jobModal', { static: true }) jobModal: JobModalComponent;
     @ViewChild('notesModal', { static: true }) notesModal: NotesModalComponent;

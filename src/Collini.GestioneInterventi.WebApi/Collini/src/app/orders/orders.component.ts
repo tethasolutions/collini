@@ -15,12 +15,17 @@ import { OrderModalComponent } from '../order-modal/order-modal.component';
 import { OrderDetailModel } from '../shared/models/order-detail.model';
 import { NoteModalComponent } from '../note-modal/note-modal.component';
 
+import { enumNames } from '../shared/enum-names';
+import { OrderStatusPipe } from '../pipes/order-status.pipe';
+
 @Component({
   selector: 'app-orders',
   templateUrl: './orders.component.html',
   styleUrls: ['./orders.component.scss']
 })
 export class OrdersComponent extends BaseComponent implements OnInit {
+
+    readonly orderStatusNames = enumNames(OrderStatusEnum, new OrderStatusPipe());
 
   @ViewChild('orderModal', { static: true }) orderModal: OrderModalComponent;
   @ViewChild('notesModal', { static: true }) notesModal: NotesModalComponent;
