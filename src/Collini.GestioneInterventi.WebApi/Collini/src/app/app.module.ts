@@ -26,7 +26,7 @@ import { SchedulerModule } from '@progress/kendo-angular-scheduler';
 import { NotificationModule } from '@progress/kendo-angular-notification';
 import { IntlModule } from '@progress/kendo-angular-intl';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { TooltipsModule } from "@progress/kendo-angular-tooltip";
 import { StorageService } from './services/common/storage.service';
 import { UserService } from './services/security/user.service';
@@ -130,7 +130,6 @@ registerLocaleData(localeIt, 'it', localeExtraIt);
     imports: [
         BrowserModule,
         BrowserAnimationsModule,
-        HttpClientModule,
         FormsModule,
         ReactiveFormsModule,
         ButtonsModule,
@@ -154,6 +153,7 @@ registerLocaleData(localeIt, 'it', localeExtraIt);
         EditorModule
     ],
     providers: [
+        provideHttpClient(withInterceptorsFromDi()),
         {
             provide: LOCALE_ID, useValue: 'it'
         },

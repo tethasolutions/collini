@@ -66,3 +66,11 @@ Vecchio e nuovo vanno fotografati nello stesso momento: contatori e scadenze dip
 - Kendo va aggiornato disinstallando e reinstallando tutti i pacchetti insieme, altrimenti npm segnala ERESOLVE.
 - Build produzione e sviluppo ok; 38 schermate su 40 identiche ad Angular 16 (`scripts/pixeldiff.js`); filtri provati (`scripts/gridfilters-ui.js`); 0 errori console.
 - Da provare a mano: salvataggi, allegati, editor, trascinamento nel calendario, `npm start`.
+
+### 17 → 18 (fatto)
+- Angular 18.2.14, Kendo 18.5.2, tema Bootstrap 10.6.0, drawing 1.21.0; TypeScript e zone.js invariati; builder invariato.
+- `app.module.ts`: `HttpClientModule` → `provideHttpClient(withInterceptorsFromDi())`.
+- Aggiunte 33 traduzioni. Due (`kendo.timeline`) servono solo alla build di sviluppo: verificare sempre anche quella.
+- `ng update` va eseguito con `NG_DISABLE_VERSION_CHECK=1`, altrimenti scarica la CLI 22 che richiede Node 24.15.
+- Differenze visive: larghezze colonne griglie, grigio sui giorni del mese precedente in calendario, grigi del tema. Filtri ok, 0 errori console.
+- Obiettivo finale: Angular 21.
