@@ -4582,6 +4582,161 @@
         <note priority="1" from="description">Sets the external drop-zone hint</note>
         <note priority="1" from="meaning">kendo.uploaddropzone.externalDropFilesHere</note>
       </trans-unit>
+      <trans-unit id="1286749804636170741" datatype="html">
+        <source>Load more...</source>
+        <target>Carica altri...</target>
+        <note priority="1" from="meaning">kendo.treeview.loadMore</note>
+      </trans-unit>
+      <trans-unit id="6275944032047713540" datatype="html">
+        <source>Sorted Ascending</source>
+        <target>Ordine crescente</target>
+        <note priority="1" from="meaning">kendo.grid.sortedAscending</note>
+      </trans-unit>
+      <trans-unit id="8155280769473236383" datatype="html">
+        <source>Sorted Descending</source>
+        <target>Ordine decrescente</target>
+        <note priority="1" from="meaning">kendo.grid.sortedDescending</note>
+      </trans-unit>
+      <trans-unit id="7803781628640422435" datatype="html">
+        <source>Move as previous</source>
+        <target>Sposta prima</target>
+        <note priority="1" from="meaning">kendo.grid.groupChipMenuPrevious</note>
+      </trans-unit>
+      <trans-unit id="5526717298092763486" datatype="html">
+        <source>Move as next</source>
+        <target>Sposta dopo</target>
+        <note priority="1" from="meaning">kendo.grid.groupChipMenuNext</note>
+      </trans-unit>
+      <trans-unit id="4401534689722149778" datatype="html">
+        <source>Create a {rows} {x} {columns} table</source>
+        <target>Crea una tabella {rows} {x} {columns}</target>
+        <note priority="1" from="meaning">kendo.editor.insertTableHint</note>
+      </trans-unit>
+      <trans-unit id="179950021776214044" datatype="html">
+        <source>Increase value</source>
+        <target>Aumenta valore</target>
+        <note priority="1" from="meaning">kendo.recurrenceeditor.numericIncrement</note>
+      </trans-unit>
+      <trans-unit id="3160029467063761777" datatype="html">
+        <source>Decrease value</source>
+        <target>Diminuisci valore</target>
+        <note priority="1" from="meaning">kendo.recurrenceeditor.numericDecrement</note>
+      </trans-unit>
+      <trans-unit id="4086682186821155233" datatype="html">
+        <source>Today</source>
+        <target>Oggi</target>
+        <note priority="1" from="meaning">kendo.recurrenceeditor.dateInputsToday</note>
+      </trans-unit>
+      <trans-unit id="134151708303156754" datatype="html">
+        <source>Toggle calendar</source>
+        <target>Mostra o nascondi il calendario</target>
+        <note priority="1" from="meaning">kendo.recurrenceeditor.dateInputsToggle</note>
+      </trans-unit>
+      <trans-unit id="3500894784191455004" datatype="html">
+        <source>Navigate to parent view</source>
+        <target>Vai alla vista superiore</target>
+        <note priority="1" from="meaning">kendo.recurrenceeditor.dateInputsParentViewButton</note>
+      </trans-unit>
+      <trans-unit id="1429061964565824829" datatype="html">
+        <source>Year</source>
+        <target>Anno</target>
+        <note priority="1" from="meaning">kendo.scheduler.yearViewTitle</note>
+      </trans-unit>
+      <trans-unit id="2708996815197772148" datatype="html">
+        <source>No events on this date.</source>
+        <target>Nessun evento in questa data.</target>
+        <note priority="1" from="meaning">kendo.scheduler.yearViewNoEvents</note>
+      </trans-unit>
+      <trans-unit id="7690160190490429180" datatype="html">
+        <source>Today</source>
+        <target>Oggi</target>
+        <note priority="1" from="meaning">kendo.scheduler.editorDateInputsToday</note>
+      </trans-unit>
+      <trans-unit id="3198597106742858500" datatype="html">
+        <source>Toggle calendar</source>
+        <target>Mostra o nascondi il calendario</target>
+        <note priority="1" from="meaning">kendo.scheduler.editorDateInputsToggle</note>
+      </trans-unit>
+      <trans-unit id="684196974578232365" datatype="html">
+        <source>Navigate to parent view</source>
+        <target>Vai alla vista superiore</target>
+        <note priority="1" from="meaning">kendo.scheduler.editorDateInputsParentViewButton</note>
+      </trans-unit>
+      <trans-unit id="7154986339905223455" datatype="html">
+        <source>Now</source>
+        <target>Adesso</target>
+        <note priority="1" from="meaning">kendo.scheduler.editorDateInputsAccept</note>
+      </trans-unit>
+      <trans-unit id="2960273555563994650" datatype="html">
+        <source>Select now</source>
+        <target>Seleziona adesso</target>
+        <note priority="1" from="meaning">kendo.scheduler.editorDateInputsAcceptLabel</note>
+      </trans-unit>
+      <trans-unit id="8626440556377046173" datatype="html">
+        <source>Set</source>
+        <target>Imposta</target>
+        <note priority="1" from="meaning">kendo.scheduler.editorDateInputsAccept</note>
+      </trans-unit>
+      <trans-unit id="5662518465460617912" datatype="html">
+        <source>Set</source>
+        <target>Imposta</target>
+        <note priority="1" from="meaning">kendo.scheduler.editorDateInputsAcceptLabel</note>
+      </trans-unit>
+      <trans-unit id="859017428204398978" datatype="html">
+        <source>Cancel</source>
+        <target>Annulla</target>
+        <note priority="1" from="meaning">kendo.scheduler.editorDateInputsCancel</note>
+      </trans-unit>
+      <trans-unit id="5037581932090449685" datatype="html">
+        <source>Cancel</source>
+        <target>Annulla</target>
+        <note priority="1" from="meaning">kendo.scheduler.editorDateInputsCancelLabel</note>
+      </trans-unit>
+      <trans-unit id="6384148230175998093" datatype="html">
+        <source>Date</source>
+        <target>Data</target>
+        <note priority="1" from="meaning">kendo.scheduler.editorDateInputsDateTab</note>
+      </trans-unit>
+      <trans-unit id="2126860985497897071" datatype="html">
+        <source>Date tab</source>
+        <target>Scheda data</target>
+        <note priority="1" from="meaning">kendo.scheduler.editorDateInputsDateTabLabel</note>
+      </trans-unit>
+      <trans-unit id="1641265731048944006" datatype="html">
+        <source>Time</source>
+        <target>Ora</target>
+        <note priority="1" from="meaning">kendo.scheduler.editorDateInputsTimeTab</note>
+      </trans-unit>
+      <trans-unit id="6221357239945971234" datatype="html">
+        <source>Time tab</source>
+        <target>Scheda ora</target>
+        <note priority="1" from="meaning">kendo.scheduler.editorDateInputsTimeTabLabel</note>
+      </trans-unit>
+      <trans-unit id="2114097178081468749" datatype="html">
+        <source>Today</source>
+        <target>Oggi</target>
+        <note priority="1" from="meaning">kendo.scheduler.recurrenceEditorDateInputsToday</note>
+      </trans-unit>
+      <trans-unit id="4044550397609784078" datatype="html">
+        <source>Toggle calendar</source>
+        <target>Mostra o nascondi il calendario</target>
+        <note priority="1" from="meaning">kendo.scheduler.recurrenceEditorDateInputsToggle</note>
+      </trans-unit>
+      <trans-unit id="8848099458321669317" datatype="html">
+        <source>Navigate to parent view</source>
+        <target>Vai alla vista superiore</target>
+        <note priority="1" from="meaning">kendo.scheduler.recurrenceEditorDateInputsParentViewButton</note>
+      </trans-unit>
+      <trans-unit id="4729976797368139776" datatype="html">
+        <source>Increase value</source>
+        <target>Aumenta valore</target>
+        <note priority="1" from="meaning">kendo.scheduler.recurrenceEditorNumericIncrement</note>
+      </trans-unit>
+      <trans-unit id="1903761381751830333" datatype="html">
+        <source>Decrease value</source>
+        <target>Diminuisci valore</target>
+        <note priority="1" from="meaning">kendo.scheduler.recurrenceEditorNumericDecrement</note>
+      </trans-unit>
     </body>
   </file>
 </xliff>

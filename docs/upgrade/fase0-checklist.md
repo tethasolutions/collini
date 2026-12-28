@@ -57,3 +57,12 @@ Vecchio e nuovo vanno fotografati nello stesso momento: contatori e scadenze dip
 - Confronto con .NET 7 sulle 528 GET: tutte identiche. Nessuna migrazione EF richiesta.
 - Il feed privato Telerik risponde 401. I pacchetti sono anche su nuget.org: `dotnet restore "src/Collini - GestioneInterventi.sln" --source https://api.nuget.org/v3/index.json`.
 - Da fare: salvataggi a mano (elenco sopra), prova su IIS con Hosting Bundle .NET 10.
+
+## Fase 2: frontend (un salto di versione alla volta)
+
+### 16 → 17 (fatto)
+- Angular 17.3.12, TypeScript 5.4.5, zone.js 0.14.10, Kendo 15.5.0, tema Bootstrap 7.2.1; builder invariato.
+- Aggiunte 31 traduzioni italiane Kendo in `messages.it.xlf`.
+- Kendo va aggiornato disinstallando e reinstallando tutti i pacchetti insieme, altrimenti npm segnala ERESOLVE.
+- Build produzione e sviluppo ok; 38 schermate su 40 identiche ad Angular 16 (`scripts/pixeldiff.js`); filtri provati (`scripts/gridfilters-ui.js`); 0 errori console.
+- Da provare a mano: salvataggi, allegati, editor, trascinamento nel calendario, `npm start`.
