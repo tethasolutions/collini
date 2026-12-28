@@ -50,7 +50,7 @@
                 <div [innerHTML]="dataItem.description"></div>
             </ng-template>
         </kendo-grid-column>
-        <kendo-grid-column field="activityStart" title="Intervento" [filter]="jobType == 'active' ? 'date' : 'text'">
+        <kendo-grid-column field="activityStart" title="Intervento" filter="date">
             <ng-template kendoGridCellTemplate let-dataItem>
                 <ng-container *ngIf="jobType == 'active'; else lastActivity">
                     <div *ngIf="dataItem.quotationDate">Prev. {{dataItem.quotationDate | date : "dd/MM/yyyy"}}</div>

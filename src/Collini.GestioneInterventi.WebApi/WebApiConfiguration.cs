@@ -23,6 +23,7 @@ public static class WebApiConfiguration
             .AddControllers(e =>
             {
                 e.Filters.Add<AuthorizeFilter>();
+                e.Filters.Add<DataSourceDateFilter>();
                 e.ModelBinderProviders.Insert(0, new DateTimeOffsetModelBinderProvider());
             })
             .ConfigureApiBehaviorOptions(e => e.SuppressModelStateInvalidFilter = true)

@@ -1,0 +1,59 @@
+# Aggiornamento framework: fase 0 (stato di partenza)
+
+Riferimento: .NET 7 + Angular 16, branch `upgrade_framework`.
+
+La fotografia contiene dati dei clienti, quindi sta **fuori dal repository**, in `..\Collini-baseline` (accanto alla cartella del progetto):
+
+| Cartella | Contenuto |
+|---|---|
+| `app-net7`, `spa` | copia pubblicata dell'applicazione attuale, per confrontare vecchio e nuovo sugli stessi dati |
+| `json-net7` | 528 risposte GET |
+| `shots-net7` | schermate delle maschere |
+| `host` | avvio in sola lettura di una versione pubblicata |
+| `scripts` | `snapshot.js`, `compare.js`, `shots.js` |
+
+Attenzione: due GET scrivono sul database (`activities/payjob/{id}`, `notes/last-job-note/{id}`). L'host le blocca.
+
+## Confronto dopo un aggiornamento
+```
+cd ..\Collini-baseline\host
+dotnet build -c Release -p:Tfm=net7.0 -p:AppDir=<percorso completo di app-net7>
+# avviare host.exe <spa> <cartella WebApi> <porta>, una volta per il vecchio e una per il nuovo
+node ..\scripts\snapshot.js http://localhost:5201 ..\json-vecchio
+node ..\scripts\snapshot.js http://localhost:5202 ..\json-nuovo
+node ..\scripts\compare.js ..\json-vecchio ..\json-nuovo
+```
+Vecchio e nuovo vanno fotografati nello stesso momento: contatori e scadenze dipendono dall'ora.
+
+## Difetti già presenti (non causati dall'aggiornamento)
+- [x] Filtro per data nelle griglie: errore 500 risolto (`ModelBinders/DataSourceDateFilter.cs`, 168 prove con `scripts/datefilters.js`).
+- [ ] Colonna "Stato" nelle griglie commesse: il filtro testuale dà errore 500.
+- [ ] Ricerca: ordinamento o filtro su campi che il modello non ha danno 500 (provati `description` e `activityStart`; da verificare se la maschera li offre).
+
+## Non coperto dalla fotografia
+- Allegati: la cartella `wwwroot\attachments` non esiste in locale, quindi i download danno errore. Da provare dove ci sono i file.
+- Utente con ruolo operatore (le prove usano un amministratore).
+- Login e logout reali.
+- Menu "Note" e tutte le scritture: vedi sotto.
+
+## Salvataggi da provare a mano (copia del DB, invio email disattivato)
+- [ ] Login, logout, cambio password
+- [ ] Utente: nuovo, modifica
+- [ ] Cliente e fornitore: nuovo, modifica, elimina
+- [ ] Indirizzo: nuovo, modifica, elimina, imposta principale
+- [ ] Richiesta: nuova, modifica, elimina
+- [ ] Preventivo: nuovo, modifica, allegato (carica, scarica, rimuovi)
+- [ ] Ordine fornitore: nuovo, modifica
+- [ ] Intervento: nuovo, modifica, elimina, duplica
+- [ ] Intervento: "SALVA e PREV", "SALVA e PAGATO", "Nuova segnalazione"
+- [ ] Note: nuova, modifica, allegati
+- [ ] Email all'operatore
+- [ ] Esportazioni PDF/Excel, se usate
+- [ ] Accesso come operatore: calendario e maschera intervento
+
+## Fase 1: backend .NET 10
+- Aggiornati i 5 progetti a `net10.0`; EF Core, Microsoft.Extensions e NewtonsoftJson 10.0.16; Telerik.UI.for.AspNet.Core 2026.4.1214. AutoMapper resta 12.0.1.
+- `FolderProfile.pubxml` (ignorato da git): percorso e framework `net10.0`.
+- Confronto con .NET 7 sulle 528 GET: tutte identiche. Nessuna migrazione EF richiesta.
+- Il feed privato Telerik risponde 401. I pacchetti sono anche su nuget.org: `dotnet restore "src/Collini - GestioneInterventi.sln" --source https://api.nuget.org/v3/index.json`.
+- Da fare: salvataggi a mano (elenco sopra), prova su IIS con Hosting Bundle .NET 10.

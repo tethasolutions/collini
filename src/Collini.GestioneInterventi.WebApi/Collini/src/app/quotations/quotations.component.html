@@ -27,7 +27,7 @@
     <kendo-grid-column field="createdOn" title="Data prev." filter="date" format="{0:d}"></kendo-grid-column>
     <kendo-grid-column field="customerName" title="Cliente"></kendo-grid-column>
     <kendo-grid-column field="customerContacts" title="Contatti"></kendo-grid-column>
-    <kendo-grid-column field="activityStart" title="Intervento">
+    <kendo-grid-column field="activityStart" title="Intervento" filter="date">
         <ng-template kendoGridCellTemplate let-dataItem>
             {{dataItem.activityStart | date : "dd/MM/yyyy"}}<br/>
             {{dataItem.activityStart | date : "HH:mm"}} - {{dataItem.activityEnd | date : "HH:mm"}}<br/>

@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Collini "GestioneInterventi": intervention/job management app. ASP.NET Core (net7.0) Web API + Angular 16 SPA (Kendo UI) served from the same host. Domain and UI language is Italian (Commesse = Jobs, Ordini = Orders, Preventivi = Quotations, Interventi = Activities).
+Collini "GestioneInterventi": intervention/job management app. ASP.NET Core (net10.0) Web API + Angular 16 SPA (Kendo UI) served from the same host. Domain and UI language is Italian (Commesse = Jobs, Ordini = Orders, Preventivi = Quotations, Interventi = Activities).
 
 No automated tests, no CI workflows exist.
 
