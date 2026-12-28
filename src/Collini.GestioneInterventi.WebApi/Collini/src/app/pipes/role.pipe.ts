@@ -3,7 +3,8 @@ import { BaseComponent } from '../shared/base.component';
 import { Role } from '../services/security/models';
 
 @Pipe({
-    name: 'role'
+    name: 'role',
+    standalone: false
 })
 export class RolePipe extends BaseComponent implements PipeTransform {
 

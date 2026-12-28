@@ -2,7 +2,8 @@ import { Pipe, PipeTransform } from '@angular/core';
 import { BaseComponent } from '../shared/base.component';
 
 @Pipe({
-    name: 'bool'
+    name: 'bool',
+    standalone: false
 })
 export class BooleanPipe extends BaseComponent implements PipeTransform {
 

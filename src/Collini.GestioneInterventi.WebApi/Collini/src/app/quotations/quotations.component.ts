@@ -16,9 +16,10 @@ import { QuotationDetailModel } from '../shared/models/quotation-detail.model';
 import { NoteModalComponent } from '../note-modal/note-modal.component';
 
 @Component({
-  selector: 'app-quotations',
-  templateUrl: './quotations.component.html',
-  styleUrls: ['./quotations.component.scss']
+    selector: 'app-quotations',
+    templateUrl: './quotations.component.html',
+    styleUrls: ['./quotations.component.scss'],
+    standalone: false
 })
 export class QuotationsComponent extends BaseComponent implements OnInit {
 

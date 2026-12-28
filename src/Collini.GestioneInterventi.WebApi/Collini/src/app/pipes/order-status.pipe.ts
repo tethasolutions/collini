@@ -4,7 +4,8 @@ import { OrderStatusEnum } from '../shared/enums/order-status.enum';
 import { compileClassMetadata } from '@angular/compiler';
 
 @Pipe({
-    name: 'orderStatus'
+    name: 'orderStatus',
+    standalone: false
 })
 export class OrderStatusPipe extends BaseComponent implements PipeTransform {
 

@@ -13,8 +13,9 @@ import { ActivitiesService } from '../services/activities.service';
 import { markAsDirty } from '../services/common/functions';
 
 @Component({
-  selector: 'app-copy-activity-modal',
-  templateUrl: './copy-activity-modal.component.html'
+    selector: 'app-copy-activity-modal',
+    templateUrl: './copy-activity-modal.component.html',
+    standalone: false
 })
 export class CopyActivityModalComponent extends ModalComponent<ActivityModel> {
 

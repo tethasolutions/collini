@@ -5,7 +5,8 @@ import { DatePipe, DecimalPipe } from '@angular/common';
 
 @Component({
     selector: 'collini-validation-message,[colliniValidationMessage],.validation-message',
-    templateUrl: 'validation-message.component.html'
+    templateUrl: 'validation-message.component.html',
+    standalone: false
 })
 export class ValidationMessageComponent extends BaseComponent {
 

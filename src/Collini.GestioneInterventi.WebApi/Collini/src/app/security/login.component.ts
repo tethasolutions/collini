@@ -7,7 +7,8 @@ import { tap } from 'rxjs';
 
 @Component({
     selector: 'collini-login',
-    templateUrl: 'login.component.html'
+    templateUrl: 'login.component.html',
+    standalone: false
 })
 export class LoginComponent extends BaseComponent {
 

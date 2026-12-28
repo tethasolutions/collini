@@ -9,7 +9,8 @@ import { fromEvent } from 'rxjs';
 
 @Component({
     selector: 'collini-menu',
-    templateUrl: 'menu.component.html'
+    templateUrl: 'menu.component.html',
+    standalone: false
 })
 export class MenuComponent extends BaseComponent implements OnInit {
 
@@ -54,6 +55,7 @@ export class MenuComponent extends BaseComponent implements OnInit {
     );
 
     user: User;
+    isNavOpen = false;
 
     constructor(
         private readonly _router: Router,
@@ -67,6 +69,14 @@ export class MenuComponent extends BaseComponent implements OnInit {
         this.user = this._user.getUser();
         this._subscribeRouterEvents();
         this._subscribeSecurityEvents();
+    }
+
+    toggleNav() {
+        this.isNavOpen = !this.isNavOpen;
+    }
+
+    closeNav() {
+        this.isNavOpen = false;
     }
 
     toggle(dropDown: DropDownMenuEntry) {

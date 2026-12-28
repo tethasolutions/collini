@@ -5,7 +5,8 @@ import { tap } from 'rxjs';
 
 @Component({
     selector: 'collini-loader, [colliniLoader]',
-    templateUrl: 'loader.component.html'
+    templateUrl: 'loader.component.html',
+    standalone: false
 })
 export class LoaderComponent extends BaseComponent implements OnInit {
 

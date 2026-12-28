@@ -34,7 +34,8 @@ import { JobStatusPipe } from '../pipes/job-status.pipe';
 @Component({
     selector: 'app-jobs-active',
     templateUrl: './jobs-active.component.html',
-    styleUrls: ['./jobs-active.component.scss']
+    styleUrls: ['./jobs-active.component.scss'],
+    standalone: false
 })
 export class JobsActiveComponent extends BaseComponent implements OnInit {
 

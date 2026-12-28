@@ -4,7 +4,8 @@ import { JobStatusEnum } from '../shared/enums/job-status.enum';
 import { compileClassMetadata } from '@angular/compiler';
 
 @Pipe({
-    name: 'jobStatus'
+    name: 'jobStatus',
+    standalone: false
 })
 export class JobStatusPipe extends BaseComponent implements PipeTransform {
 

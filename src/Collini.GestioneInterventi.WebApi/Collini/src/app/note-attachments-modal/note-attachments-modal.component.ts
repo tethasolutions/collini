@@ -13,9 +13,10 @@ import { NoteAttachmentModel } from '../shared/models/note-attachment.model';
 import { ApiUrls } from '../services/common/api-urls';
 
 @Component({
-  selector: 'app-note-attachments-modal',
-  templateUrl: './note-attachments-modal.component.html',
-  styleUrls: ['./note-attachments-modal.component.scss']
+    selector: 'app-note-attachments-modal',
+    templateUrl: './note-attachments-modal.component.html',
+    styleUrls: ['./note-attachments-modal.component.scss'],
+    standalone: false
 })
 export class NoteAttachmentsModalComponent extends ModalComponent<any> {
 

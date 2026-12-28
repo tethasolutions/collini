@@ -4,7 +4,8 @@ import { ActivityStatusEnum } from '../shared/enums/activity-status.enum';
 import { compileClassMetadata } from '@angular/compiler';
 
 @Pipe({
-    name: 'activityStatus'
+    name: 'activityStatus',
+    standalone: false
 })
 export class ActivityStatusPipe extends BaseComponent implements PipeTransform {
 

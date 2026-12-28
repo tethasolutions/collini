@@ -14,8 +14,9 @@ import { ActivityModel } from '../shared/models/activity.model';
 import { ActivitiesService } from '../services/activities.service';
 
 @Component({
-  selector: 'app-job-activities-modal',
-  templateUrl: './job-activities-modal.component.html'
+    selector: 'app-job-activities-modal',
+    templateUrl: './job-activities-modal.component.html',
+    standalone: false
 })
 export class JobActivitiesModalComponent extends ModalComponent<JobActivitiesModel> {
 

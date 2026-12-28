@@ -20,7 +20,8 @@ function flatten(filter: CompositeFilterDescriptor): Array<FilterDescriptor> {
                 {{option.text}}
             </label>
         </div>
-    `
+    `,
+    standalone: false
 })
 export class MultiselectGridColumnFilterComponent implements OnInit {
 

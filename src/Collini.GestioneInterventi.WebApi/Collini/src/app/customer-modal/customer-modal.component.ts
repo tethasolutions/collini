@@ -17,9 +17,10 @@ import { Observable } from 'rxjs';
 import {ComboBoxComponent} from '@progress/kendo-angular-dropdowns';
 
 @Component({
-  selector: 'app-customer-modal',
-  templateUrl: './customer-modal.component.html',
-  styleUrls: ['./customer-modal.component.scss']
+    selector: 'app-customer-modal',
+    templateUrl: './customer-modal.component.html',
+    styleUrls: ['./customer-modal.component.scss'],
+    standalone: false
 })
 
 export class CustomerModalComponent extends ModalComponent<CustomerModel> {

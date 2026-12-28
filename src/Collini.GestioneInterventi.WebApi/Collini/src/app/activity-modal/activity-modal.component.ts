@@ -29,9 +29,10 @@ import { JobDetailModel } from '../shared/models/job-detail.model';
 import { CreateJobFromActivityModel } from '../shared/models/create-job-from-activity.model';
 
 @Component({
-  selector: 'app-activity-modal',
-  templateUrl: './activity-modal.component.html',
-  styleUrls: ['./activity-modal.component.scss']
+    selector: 'app-activity-modal',
+    templateUrl: './activity-modal.component.html',
+    styleUrls: ['./activity-modal.component.scss'],
+    standalone: false
 })
 export class ActivityModalComponent extends ModalComponent<ActivityModel> {
 

@@ -16,9 +16,10 @@ import { JobCountersModel } from "../shared/models/job-counters.model";
 import { JobBusService } from '../services/job-bus.service';
 
 @Component({
-  selector: 'app-jobs',
-  templateUrl: './jobs.component.html',
-  styleUrls: ['./jobs.component.scss']
+    selector: 'app-jobs',
+    templateUrl: './jobs.component.html',
+    styleUrls: ['./jobs.component.scss'],
+    standalone: false
 })
 
 export class JobsComponent extends BaseComponent implements OnInit {

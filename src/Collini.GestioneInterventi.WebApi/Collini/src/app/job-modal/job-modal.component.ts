@@ -29,9 +29,10 @@ import { FileInfo, SelectEvent, SuccessEvent } from '@progress/kendo-angular-upl
 import { NoteAttachmentUploadFileModel } from '../shared/models/note-attachment-upload-file.model';
 
 @Component({
-  selector: 'app-job-modal',
-  templateUrl: './job-modal.component.html',
-  styleUrls: ['./job-modal.component.scss']
+    selector: 'app-job-modal',
+    templateUrl: './job-modal.component.html',
+    styleUrls: ['./job-modal.component.scss'],
+    standalone: false
 })
 export class JobModalComponent extends ModalComponent<JobDetailModel> {
 

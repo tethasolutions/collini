@@ -11,9 +11,10 @@ import { AddressesService } from '../services/addresses.service';
 import { CustomerService } from '../services/customer.service';
 
 @Component({
-  selector: 'app-addresses-modal',
-  templateUrl: './addresses-modal.component.html',
-  styleUrls: ['./addresses-modal.component.scss']
+    selector: 'app-addresses-modal',
+    templateUrl: './addresses-modal.component.html',
+    styleUrls: ['./addresses-modal.component.scss'],
+    standalone: false
 })
 
 export class AddressesModalComponent extends BaseComponent {

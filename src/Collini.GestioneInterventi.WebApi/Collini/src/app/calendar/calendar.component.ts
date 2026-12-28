@@ -14,7 +14,8 @@ import { ActivityStatusEnum } from '../shared/enums/activity-status.enum';
 @Component({
     selector: 'app-calendar',
     templateUrl: './calendar.component.html',
-    styleUrls: ['./calendar.component.scss']
+    styleUrls: ['./calendar.component.scss'],
+    standalone: false
 })
 export class CalendarComponent extends BaseComponent implements OnInit {
 

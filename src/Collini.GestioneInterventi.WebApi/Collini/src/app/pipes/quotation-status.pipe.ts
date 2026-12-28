@@ -4,7 +4,8 @@ import { QuotationStatusEnum } from '../shared/enums/quotation-status.enum';
 import { compileClassMetadata } from '@angular/compiler';
 
 @Pipe({
-    name: 'quotationStatus'
+    name: 'quotationStatus',
+    standalone: false
 })
 export class QuotationStatusPipe extends BaseComponent implements PipeTransform {
 

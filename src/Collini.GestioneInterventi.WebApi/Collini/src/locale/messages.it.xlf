@@ -4902,6 +4902,342 @@
         <target>successivo</target>
         <note priority="1" from="meaning">kendo.timeline.next</note>
       </trans-unit>
+      <trans-unit id="7460803912395701353" datatype="html">
+        <source>Type a message...</source>
+        <target>Scrivi un messaggio...</target>
+        <note priority="1" from="meaning">kendo.chat.messagePlaceholder</note>
+      </trans-unit>
+      <trans-unit id="4984081606393486044" datatype="html">
+        <source>Send...</source>
+        <target>Invia...</target>
+        <note priority="1" from="meaning">kendo.chat.send</note>
+      </trans-unit>
+      <trans-unit id="4051317763684489028" datatype="html">
+        <source>Message list</source>
+        <target>Elenco messaggi</target>
+        <note priority="1" from="meaning">kendo.chat.messageListLabel</note>
+      </trans-unit>
+      <trans-unit id="5124012996394923464" datatype="html">
+        <source>Message</source>
+        <target>Messaggio</target>
+        <note priority="1" from="meaning">kendo.chat.messageBoxInputLabel</note>
+      </trans-unit>
+      <trans-unit id="1703683678689577695" datatype="html">
+        <source>Previous item</source>
+        <target>Elemento precedente</target>
+        <note priority="1" from="meaning">kendo.chat.messageAttachmentLeftArrow</note>
+      </trans-unit>
+      <trans-unit id="1423319292771186884" datatype="html">
+        <source>Next item</source>
+        <target>Elemento successivo</target>
+        <note priority="1" from="meaning">kendo.chat.messageAttachmentRightArrow</note>
+      </trans-unit>
+      <trans-unit id="4688898868597225699" datatype="html">
+        <source>Avatar</source>
+        <target>Avatar</target>
+        <note priority="1" from="meaning">kendo.chat.messageAvatarAlt</note>
+      </trans-unit>
+      <trans-unit id="6330595822816184135" datatype="html">
+        <source>Ask AI</source>
+        <target>Chiedi all'IA</target>
+        <note priority="1" from="meaning">kendo.aiprompt.promptView</note>
+      </trans-unit>
+      <trans-unit id="2257532995513113453" datatype="html">
+        <source>Output</source>
+        <target>Risultato</target>
+        <note priority="1" from="meaning">kendo.aiprompt.outputView</note>
+      </trans-unit>
+      <trans-unit id="4630494147891806186" datatype="html">
+        <source>Generate</source>
+        <target>Genera</target>
+        <note priority="1" from="meaning">kendo.aiprompt.generateOutput</note>
+      </trans-unit>
+      <trans-unit id="3716302687351752898" datatype="html">
+        <source>Ask or generate content with AI</source>
+        <target>Chiedi o genera contenuti con l'IA</target>
+        <note priority="1" from="meaning">kendo.aiprompt.promptPlaceholder</note>
+      </trans-unit>
+      <trans-unit id="1819746369827528285" datatype="html">
+        <source>Copy</source>
+        <target>Copia</target>
+        <note priority="1" from="meaning">kendo.aiprompt.copyOutput</note>
+      </trans-unit>
+      <trans-unit id="5769611614515503582" datatype="html">
+        <source>Retry</source>
+        <target>Riprova</target>
+        <note priority="1" from="meaning">kendo.aiprompt.retryGeneration</note>
+      </trans-unit>
+      <trans-unit id="4631583161796906325" datatype="html">
+        <source>Generated with AI</source>
+        <target>Generato con IA</target>
+        <note priority="1" from="meaning">kendo.aiprompt.outputTitle</note>
+      </trans-unit>
+      <trans-unit id="1968350419886660108" datatype="html">
+        <source>Generated with AI</source>
+        <target>Generato con IA</target>
+        <note priority="1" from="meaning">kendo.aiprompt.outputRetryTitle</note>
+      </trans-unit>
+      <trans-unit id="4771558533142068310" datatype="html">
+        <source>Prompt suggestions</source>
+        <target>Suggerimenti</target>
+        <note priority="1" from="meaning">kendo.aiprompt.promptSuggestions</note>
+      </trans-unit>
+      <trans-unit id="1488634025934736132" datatype="html">
+        <source>Voice input</source>
+        <target>Inserimento vocale</target>
+        <note priority="1" from="meaning">kendo.aiprompt.speechToTextButton</note>
+      </trans-unit>
+      <trans-unit id="1010880366767571621" datatype="html">
+        <source>Command Menu</source>
+        <target>Menu comandi</target>
+        <note priority="1" from="meaning">kendo.inlineaiprompt.commandsButtonTitle</note>
+      </trans-unit>
+      <trans-unit id="9085427559188682621" datatype="html">
+        <source>Generate</source>
+        <target>Genera</target>
+        <note priority="1" from="meaning">kendo.inlineaiprompt.generateButtonTitle</note>
+      </trans-unit>
+      <trans-unit id="2590843554749918306" datatype="html">
+        <source>Speech to Text</source>
+        <target>Dettatura</target>
+        <note priority="1" from="meaning">kendo.inlineaiprompt.speechToTextButtonTitle</note>
+      </trans-unit>
+      <trans-unit id="3185339174622616854" datatype="html">
+        <source>Close</source>
+        <target>Chiudi</target>
+        <note priority="1" from="meaning">kendo.datepicker.adaptiveCloseButtonTitle</note>
+      </trans-unit>
+      <trans-unit id="8234356941603710748" datatype="html">
+        <source>Close</source>
+        <target>Chiudi</target>
+        <note priority="1" from="meaning">kendo.timepicker.adaptiveCloseButtonTitle</note>
+      </trans-unit>
+      <trans-unit id="209867771258579364" datatype="html">
+        <source>Close</source>
+        <target>Chiudi</target>
+        <note priority="1" from="meaning">kendo.datetimepicker.adaptiveCloseButtonTitle</note>
+      </trans-unit>
+      <trans-unit id="1629861989129780875" datatype="html">
+        <source>Close</source>
+        <target>Chiudi</target>
+        <note priority="1" from="meaning">kendo.daterangepopup.adaptiveCloseButtonTitle</note>
+      </trans-unit>
+      <trans-unit id="2751256307687336804" datatype="html">
+        <source>Close</source>
+        <target>Chiudi</target>
+        <note priority="1" from="meaning">kendo.autocomplete.adaptiveCloseButtonTitle</note>
+      </trans-unit>
+      <trans-unit id="4142554698931256787" datatype="html">
+        <source>Close</source>
+        <target>Chiudi</target>
+        <note priority="1" from="meaning">kendo.combobox.adaptiveCloseButtonTitle</note>
+      </trans-unit>
+      <trans-unit id="556240542262904675" datatype="html">
+        <source>Close</source>
+        <target>Chiudi</target>
+        <note priority="1" from="meaning">kendo.dropdownlist.adaptiveCloseButtonTitle</note>
+      </trans-unit>
+      <trans-unit id="2754211517825870456" datatype="html">
+        <source>Close</source>
+        <target>Chiudi</target>
+        <note priority="1" from="meaning">kendo.multiselect.adaptiveCloseButtonTitle</note>
+      </trans-unit>
+      <trans-unit id="2841843596196548164" datatype="html">
+        <source><x id="INTERPOLATION"/></source>
+        <target><x id="INTERPOLATION"/></target>
+        <note priority="1" from="meaning">kendo.multiselect.useCustomValueText</note>
+      </trans-unit>
+      <trans-unit id="7258725961071007999" datatype="html">
+        <source>Close</source>
+        <target>Chiudi</target>
+        <note priority="1" from="meaning">kendo.multicolumncombobox.adaptiveCloseButtonTitle</note>
+      </trans-unit>
+      <trans-unit id="185759744796272232" datatype="html">
+        <source>Close</source>
+        <target>Chiudi</target>
+        <note priority="1" from="meaning">kendo.dropdowntree.adaptiveCloseButtonTitle</note>
+      </trans-unit>
+      <trans-unit id="8141790304731848087" datatype="html">
+        <source>Filter</source>
+        <target>Filtro</target>
+        <note priority="1" from="meaning">kendo.dropdowntree.filterInputPlaceholder</note>
+      </trans-unit>
+      <trans-unit id="188351733542080722" datatype="html">
+        <source>Close</source>
+        <target>Chiudi</target>
+        <note priority="1" from="meaning">kendo.multiselecttree.adaptiveCloseButtonTitle</note>
+      </trans-unit>
+      <trans-unit id="4679061155177474576" datatype="html">
+        <source>Filter</source>
+        <target>Filtro</target>
+        <note priority="1" from="meaning">kendo.multiselecttree.filterInputPlaceholder</note>
+      </trans-unit>
+      <trans-unit id="3889540174598935182" datatype="html">
+        <source>Clear sorting</source>
+        <target>Rimuovi ordinamento</target>
+        <note priority="1" from="meaning">kendo.grid.sortClearButton</note>
+      </trans-unit>
+      <trans-unit id="9168588510925970759" datatype="html">
+        <source>Close</source>
+        <target>Chiudi</target>
+        <note priority="1" from="meaning">kendo.grid.adaptiveCloseButtonTitle</note>
+      </trans-unit>
+      <trans-unit id="3032947388907831165" datatype="html">
+        <source>Back</source>
+        <target>Indietro</target>
+        <note priority="1" from="meaning">kendo.grid.adaptiveBackButtonTitle</note>
+      </trans-unit>
+      <trans-unit id="2772170955056157142" datatype="html">
+        <source>Clear all filters</source>
+        <target>Rimuovi tutti i filtri</target>
+        <note priority="1" from="meaning">kendo.grid.filterClearAllButton</note>
+      </trans-unit>
+      <trans-unit id="4359654206355355642" datatype="html">
+        <source>Clear grouping</source>
+        <target>Rimuovi raggruppamento</target>
+        <note priority="1" from="meaning">kendo.grid.groupClearButton</note>
+      </trans-unit>
+      <trans-unit id="8916690492108367519" datatype="html">
+        <source>Done</source>
+        <target>Fatto</target>
+        <note priority="1" from="meaning">kendo.grid.sortDoneButton</note>
+      </trans-unit>
+      <trans-unit id="4061944289676905117" datatype="html">
+        <source>Done</source>
+        <target>Fatto</target>
+        <note priority="1" from="meaning">kendo.grid.groupDoneButton</note>
+      </trans-unit>
+      <trans-unit id="7314450869565084512" datatype="html">
+        <source>Filter</source>
+        <target>Filtro</target>
+        <note priority="1" from="meaning">kendo.grid.filterToolbarToolText</note>
+      </trans-unit>
+      <trans-unit id="184113861713836081" datatype="html">
+        <source>Selected fields are visible</source>
+        <target>I campi selezionati sono visibili</target>
+        <note priority="1" from="meaning">kendo.grid.columnsSubtitle</note>
+      </trans-unit>
+      <trans-unit id="162659422292570285" datatype="html">
+        <source>Filter by</source>
+        <target>Filtra per</target>
+        <note priority="1" from="meaning">kendo.grid.adaptiveFilterTitle</note>
+      </trans-unit>
+      <trans-unit id="2786911556833668935" datatype="html">
+        <source>Operators</source>
+        <target>Operatori</target>
+        <note priority="1" from="meaning">kendo.grid.adaptiveFilterOperatorsTitle</note>
+      </trans-unit>
+      <trans-unit id="6214318901704087018" datatype="html">
+        <source>Sort by</source>
+        <target>Ordina per</target>
+        <note priority="1" from="meaning">kendo.grid.adaptiveSortTitle</note>
+      </trans-unit>
+      <trans-unit id="2485670895063629970" datatype="html">
+        <source>Group by</source>
+        <target>Raggruppa per</target>
+        <note priority="1" from="meaning">kendo.grid.adaptiveGroupTitle</note>
+      </trans-unit>
+      <trans-unit id="8865756401306822247" datatype="html">
+        <source>Sort</source>
+        <target>Ordina</target>
+        <note priority="1" from="meaning">kendo.grid.sortToolbarToolText</note>
+      </trans-unit>
+      <trans-unit id="3045911115535127013" datatype="html">
+        <source>Edit</source>
+        <target>Modifica</target>
+        <note priority="1" from="meaning">kendo.grid.editToolbarToolText</note>
+      </trans-unit>
+      <trans-unit id="462120763635264955" datatype="html">
+        <source>Save</source>
+        <target>Salva</target>
+        <note priority="1" from="meaning">kendo.grid.saveToolbarToolText</note>
+      </trans-unit>
+      <trans-unit id="1241408156530348802" datatype="html">
+        <source>Add</source>
+        <target>Aggiungi</target>
+        <note priority="1" from="meaning">kendo.grid.addToolbarToolText</note>
+      </trans-unit>
+      <trans-unit id="5286458182109863142" datatype="html">
+        <source>Cancel</source>
+        <target>Annulla</target>
+        <note priority="1" from="meaning">kendo.grid.cancelToolbarToolText</note>
+      </trans-unit>
+      <trans-unit id="7423240346006333200" datatype="html">
+        <source>Delete</source>
+        <target>Elimina</target>
+        <note priority="1" from="meaning">kendo.grid.removeToolbarToolText</note>
+      </trans-unit>
+      <trans-unit id="7602015188657836350" datatype="html">
+        <source>Excel Export</source>
+        <target>Esporta in Excel</target>
+        <note priority="1" from="meaning">kendo.grid.excelExportToolbarToolText</note>
+      </trans-unit>
+      <trans-unit id="6782951373961596291" datatype="html">
+        <source>PDF Export</source>
+        <target>Esporta in PDF</target>
+        <note priority="1" from="meaning">kendo.grid.pdfExportToolbarToolText</note>
+      </trans-unit>
+      <trans-unit id="5621399889246683831" datatype="html">
+        <source>Group</source>
+        <target>Raggruppa</target>
+        <note priority="1" from="meaning">kendo.grid.groupToolbarToolText</note>
+      </trans-unit>
+      <trans-unit id="1116475747212994554" datatype="html">
+        <source>Add</source>
+        <target>Aggiungi</target>
+        <note priority="1" from="meaning">kendo.grid.externalEditingAddTitle</note>
+      </trans-unit>
+      <trans-unit id="8095124913691244419" datatype="html">
+        <source>AI Assistant</source>
+        <target>Assistente IA</target>
+        <note priority="1" from="meaning">kendo.grid.aiAssistantToolbarToolText</note>
+      </trans-unit>
+      <trans-unit id="3094662765227682723" datatype="html">
+        <source>AI Assistant</source>
+        <target>Assistente IA</target>
+        <note priority="1" from="meaning">kendo.grid.aiAssistantWindowTitle</note>
+      </trans-unit>
+      <trans-unit id="351447953051185244" datatype="html">
+        <source>Apply</source>
+        <target>Applica</target>
+        <note priority="1" from="meaning">kendo.grid.aiAssistantApplyButtonText</note>
+      </trans-unit>
+      <trans-unit id="4796892634271996257" datatype="html">
+        <source>Close</source>
+        <target>Chiudi</target>
+        <note priority="1" from="meaning">kendo.grid.aiAssistantWindowCloseTitle</note>
+      </trans-unit>
+      <trans-unit id="2445040415202808789" datatype="html">
+        <source>Maximize</source>
+        <target>Ingrandisci</target>
+        <note priority="1" from="meaning">kendo.grid.aiAssistantWindowMaximizeTitle</note>
+      </trans-unit>
+      <trans-unit id="112973744535430991" datatype="html">
+        <source>Minimize</source>
+        <target>Riduci a icona</target>
+        <note priority="1" from="meaning">kendo.grid.aiAssistantWindowMinimizeTitle</note>
+      </trans-unit>
+      <trans-unit id="2778700388564556938" datatype="html">
+        <source>Restore</source>
+        <target>Ripristina</target>
+        <note priority="1" from="meaning">kendo.grid.aiAssistantWindowRestoreTitle</note>
+      </trans-unit>
+      <trans-unit id="2046809137378276064" datatype="html">
+        <source>Generated with AI</source>
+        <target>Generato con IA</target>
+        <note priority="1" from="meaning">kendo.grid.aiAssistantOutputCardTitle</note>
+      </trans-unit>
+      <trans-unit id="8111711080320161076" datatype="html">
+        <source>Operation is successful. Data is:</source>
+        <target>Operazione riuscita. I dati sono:</target>
+        <note priority="1" from="meaning">kendo.grid.aiAssistantOutputCardBodyContent</note>
+      </trans-unit>
+      <trans-unit id="8217146340038112583" datatype="html">
+        <source>Close</source>
+        <target>Chiudi</target>
+        <note priority="1" from="meaning">kendo.colorpicker.adaptiveCloseButtonTitle</note>
+      </trans-unit>
+
     </body>
   </file>
 </xliff>

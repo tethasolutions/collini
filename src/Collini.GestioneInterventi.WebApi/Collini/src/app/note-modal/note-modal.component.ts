@@ -24,9 +24,10 @@ import { Observable } from 'rxjs';
 import { NoteAttachmentUploadFileModel } from '../shared/models/note-attachment-upload-file.model';
 
 @Component({
-  selector: 'app-note-modal',
-  templateUrl: './note-modal.component.html',
-  styleUrls: ['./note-modal.component.scss']
+    selector: 'app-note-modal',
+    templateUrl: './note-modal.component.html',
+    styleUrls: ['./note-modal.component.scss'],
+    standalone: false
 })
 export class NoteModalComponent extends ModalComponent<NoteModel> {
 

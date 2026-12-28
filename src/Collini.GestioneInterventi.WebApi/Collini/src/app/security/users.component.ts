@@ -11,7 +11,8 @@ import { UserModalComponent } from './user-modal.component';
 @Component({
     selector: 'collini-users',
     templateUrl: 'users.component.html',
-    styleUrls: ['./users.component.scss']
+    styleUrls: ['./users.component.scss'],
+    standalone: false
 })
 export class UsersComponent extends BaseComponent implements OnInit {
 

@@ -74,3 +74,10 @@ Vecchio e nuovo vanno fotografati nello stesso momento: contatori e scadenze dip
 - `ng update` va eseguito con `NG_DISABLE_VERSION_CHECK=1`, altrimenti scarica la CLI 22 che richiede Node 24.15.
 - Differenze visive: larghezze colonne griglie, grigio sui giorni del mese precedente in calendario, grigi del tema. Filtri ok, 0 errori console.
 - Obiettivo finale: Angular 21.
+
+### 18 → 19 (fatto)
+- Angular 19.2, TypeScript 5.8.3, zone.js 0.15.1, Kendo 19.3.0, tema Bootstrap 11.3.2.
+- Migrazione: `standalone: false` in 37 file (in 19 il default è cambiato).
+- Aggiunte 67 traduzioni.
+- `styles.scss`: ripristinata la misura degli interruttori (il tema 11 la dimezza).
+- Differenze visive residue: menu a tendina disabilitati/filtri con sfondo bianco e bordo invece che grigio pieno.

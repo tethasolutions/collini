@@ -20,7 +20,8 @@ import { HttpClient } from '@angular/common/http';
 @Component({
     selector: 'app-note-attachment-modal',
     templateUrl: './note-attachment-modal.component.html',
-    styleUrls: ['./note-attachment-modal.component.scss']
+    styleUrls: ['./note-attachment-modal.component.scss'],
+    standalone: false
 })
 export class NoteAttachmentModalComponent extends ModalComponent<NoteAttachmentModel> {
 

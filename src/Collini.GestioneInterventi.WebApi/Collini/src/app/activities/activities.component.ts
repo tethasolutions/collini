@@ -20,9 +20,10 @@ import { enumNames } from '../shared/enum-names';
 import { ActivityStatusPipe } from '../pipes/activity-status.pipe';
 
 @Component({
-  selector: 'app-activities',
-  templateUrl: './activities.component.html',
-  styleUrls: ['./activities.component.scss']
+    selector: 'app-activities',
+    templateUrl: './activities.component.html',
+    styleUrls: ['./activities.component.scss'],
+    standalone: false
 })
 export class ActivitiesComponent extends BaseComponent implements OnInit {
 

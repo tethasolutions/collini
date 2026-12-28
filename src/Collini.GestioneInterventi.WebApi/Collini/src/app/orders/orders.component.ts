@@ -19,9 +19,10 @@ import { enumNames } from '../shared/enum-names';
 import { OrderStatusPipe } from '../pipes/order-status.pipe';
 
 @Component({
-  selector: 'app-orders',
-  templateUrl: './orders.component.html',
-  styleUrls: ['./orders.component.scss']
+    selector: 'app-orders',
+    templateUrl: './orders.component.html',
+    styleUrls: ['./orders.component.scss'],
+    standalone: false
 })
 export class OrdersComponent extends BaseComponent implements OnInit {
 

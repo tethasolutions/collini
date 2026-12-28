@@ -8,9 +8,10 @@ import { Role } from '../services/security/models';
 import { CustomerModel } from '../shared/models/customer.model';
 
 @Component({
-  selector: 'app-address-modal',
-  templateUrl: './address-modal.component.html',
-  styleUrls: ['./address-modal.component.scss']
+    selector: 'app-address-modal',
+    templateUrl: './address-modal.component.html',
+    styleUrls: ['./address-modal.component.scss'],
+    standalone: false
 })
 
 export class AddressModalComponent extends ModalComponent<AddressModel> {

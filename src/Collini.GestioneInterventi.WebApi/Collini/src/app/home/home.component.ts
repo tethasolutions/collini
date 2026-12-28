@@ -8,7 +8,8 @@ import { tap } from 'rxjs/operators';
 @Component({
     selector: 'collini-home',
     templateUrl: 'home.component.html',
-    styleUrls: ['./home.component.scss']
+    styleUrls: ['./home.component.scss'],
+    standalone: false
 })
 export class HomeComponent extends BaseComponent {
 

@@ -20,7 +20,8 @@ import { JobModalComponent } from '../job-modal/job-modal.component';
 @Component({
     selector: 'app-order-modal',
     templateUrl: './order-modal.component.html',
-    styleUrls: ['./order-modal.component.scss']
+    styleUrls: ['./order-modal.component.scss'],
+    standalone: false
 })
 export class OrderModalComponent extends ModalComponent<OrderDetailModel> {
 

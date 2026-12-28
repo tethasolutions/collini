@@ -7,7 +7,8 @@ import { ModalComponent } from '../shared/modal.component';
 
 @Component({
     selector: 'collini-user-modal',
-    templateUrl: 'user-modal.component.html'
+    templateUrl: 'user-modal.component.html',
+    standalone: false
 })
 export class UserModalComponent extends ModalComponent<UpdateUserRequest> {
 

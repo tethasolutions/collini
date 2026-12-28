@@ -19,9 +19,10 @@ import { JobModalComponent } from '../job-modal/job-modal.component';
 import { JobsService } from '../services/jobs.service';
 
 @Component({
-  selector: 'app-quotation-modal',
-  templateUrl: './quotation-modal.component.html',
-  styleUrls: ['./quotation-modal.component.scss']
+    selector: 'app-quotation-modal',
+    templateUrl: './quotation-modal.component.html',
+    styleUrls: ['./quotation-modal.component.scss'],
+    standalone: false
 })
 export class QuotationModalComponent extends ModalComponent<QuotationDetailModel> {
 

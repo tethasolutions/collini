@@ -1,27 +1,31 @@
 <nav class="navbar navbar-expand-lg navbar-light bg-light mb-4">
     <div class="container">
-        <!-- <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <a class="navbar-brand d-lg-none" routerLink="home" (click)="closeNav()">
+            <img src="assets/icons/favicon-32x32.png" width="24px" alt="Home" />
+        </a>
+        <button class="navbar-toggler ms-auto" type="button" aria-controls="navbarSupportedContent"
+            [attr.aria-expanded]="isNavOpen" aria-label="Apri o chiudi il menu" (click)="toggleNav()">
             <span class="navbar-toggler-icon"></span>
-        </button> -->
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent" [class.show]="isNavOpen">
             <ul class="navbar-nav me-auto">
                 <li class="nav-item">
-                <a class="nav-link" routerLink="home">
-                    <img src="assets/icons/favicon-32x32.png" width="24px" /> Home
+                <a class="nav-link" routerLink="home" (click)="closeNav()">
+                    <img src="assets/icons/favicon-32x32.png" width="24px" class="d-none d-lg-inline" /> Home
                 </a>
                 </li>
                 <ng-container *ngFor="let entry of menu.entries">
                     <li class="nav-item" [class.dropdown]="entry.isDropDown" [class.active]="entry.active"
                         [class.show]="entry.isOpen" *ngIf="entry.enabled">
                         <a class="nav-link" [class.dropdown-toggle]="entry.isDropDown" [routerLink]="entry.urlCommands"
-                            (click)="entry.isDropDown && toggle(entry)">
+                            (click)="entry.isDropDown ? toggle(entry) : closeNav()">
                             {{entry.name}}
                         </a>
 
                         <div class="dropdown-menu" [class.show]="entry.isOpen" *ngIf="entry.isDropDown">
                             <ng-container *ngFor="let subEntry of entry.entries">
                                 <a class="dropdown-item" [routerLink]="subEntry.urlCommands" *ngIf="subEntry.enabled"
-                                    [class.active]="subEntry.active">
+                                    [class.active]="subEntry.active" (click)="closeNav()">
                                     {{subEntry.name}}
                                 </a>
                                 <div class="dropdown-divider" *ngIf="subEntry.divider"></div>

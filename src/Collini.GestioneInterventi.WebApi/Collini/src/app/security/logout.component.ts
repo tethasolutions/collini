@@ -6,7 +6,8 @@ import { tap } from 'rxjs';
 
 @Component({
     selector: 'app-logout',
-    template: ''
+    template: '',
+    standalone: false
 })
 export class LogoutComponent extends BaseComponent implements OnInit {
 

@@ -14,7 +14,8 @@ import { NoteAttachmentsModalComponent } from '../note-attachments-modal/note-at
 @Component({
     selector: 'app-notes-modal',
     templateUrl: './notes-modal.component.html',
-    styleUrls: ['./notes-modal.component.scss']
+    styleUrls: ['./notes-modal.component.scss'],
+    standalone: false
 })
 
 export class NotesModalComponent extends ModalComponent<any> {
