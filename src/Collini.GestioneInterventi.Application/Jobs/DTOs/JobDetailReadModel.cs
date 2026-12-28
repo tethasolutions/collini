@@ -34,5 +34,7 @@ namespace Collini.GestioneInterventi.Application.Jobs.DTOs
         public DateTimeOffset? ActivityEnd { get; set; }
         public string? ActivityOperator { get; set; }
         public bool? IsPaid { get; set; }
+        public DateTimeOffset? QuotationDate { get; set; }
+        public DateTimeOffset? ToCompleteDate { get; set; }
     }
 }

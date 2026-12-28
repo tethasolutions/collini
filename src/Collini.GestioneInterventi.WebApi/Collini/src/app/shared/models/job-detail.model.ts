@@ -29,6 +29,8 @@ export class JobDetailModel {
     activityEnd: Date;
     activityOperator: string;
     isPaid: boolean;
+    quotationDate: Date;
+    toCompleteDate: Date;
 
     get expired(): boolean {
         const today = new Date();

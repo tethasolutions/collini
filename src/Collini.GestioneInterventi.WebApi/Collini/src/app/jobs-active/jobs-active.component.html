@@ -50,11 +50,19 @@
                 <div [innerHTML]="dataItem.description"></div>
             </ng-template>
         </kendo-grid-column>
-        <kendo-grid-column field="activityStart" title="Intervento">
+        <kendo-grid-column field="activityStart" title="Intervento" [filter]="jobType == 'active' ? 'date' : 'text'">
             <ng-template kendoGridCellTemplate let-dataItem>
-                {{dataItem.activityStart | date : "dd/MM/yyyy"}}<br />
-                {{dataItem.activityStart | date : "HH:mm"}} - {{dataItem.activityEnd | date : "HH:mm"}}<br />
-                {{dataItem.activityOperator}}<br />
+                <ng-container *ngIf="jobType == 'active'; else lastActivity">
+                    <div *ngIf="dataItem.quotationDate">Prev. {{dataItem.quotationDate | date : "dd/MM/yyyy"}}</div>
+                    <div *ngIf="!dataItem.quotationDate && dataItem.toCompleteDate">
+                        Da completare {{dataItem.toCompleteDate | date : "dd/MM/yyyy"}}
+                    </div>
+                </ng-container>
+                <ng-template #lastActivity>
+                    {{dataItem.activityStart | date : "dd/MM/yyyy"}}<br />
+                    {{dataItem.activityStart | date : "HH:mm"}} - {{dataItem.activityEnd | date : "HH:mm"}}<br />
+                    {{dataItem.activityOperator}}<br />
+                </ng-template>
                 <p *ngIf="dataItem.isPaid"><strong>Pagato</strong></p>
             </ng-template>
         </kendo-grid-column>

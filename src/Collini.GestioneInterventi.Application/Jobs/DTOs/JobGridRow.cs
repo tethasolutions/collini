@@ -30,6 +30,8 @@ namespace Collini.GestioneInterventi.Application.Jobs.DTOs
         public string? Description { get; set; }
         public DateTimeOffset? ActivityStart { get; set; }
         public JobStatus Status { get; set; }
+        public DateTimeOffset? QuotationDate { get; set; }
+        public DateTimeOffset? ToCompleteDate { get; set; }
     }
 
     public class JobGridCustomer

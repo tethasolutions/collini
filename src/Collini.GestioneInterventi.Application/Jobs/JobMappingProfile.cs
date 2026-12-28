@@ -48,7 +48,10 @@ namespace Collini.GestioneInterventi.Application.Jobs
                 .MapMember(x => x.ActivityStart, y => y.Activities.OrderByDescending(z => z.Start).FirstOrDefault().Start)
                 .MapMember(x => x.ActivityEnd, y => y.Activities.OrderByDescending(z => z.End).FirstOrDefault().End)
                 .MapMember(x => x.ActivityOperator, y => y.Activities.OrderByDescending(z => z.End).FirstOrDefault().Operator.Name + " " + y.Activities.OrderByDescending(z => z.End).FirstOrDefault().Operator.Surname)
-                .MapMember(x => x.OperatorId, y => y.CreatedById);
+                .MapMember(x => x.OperatorId, y => y.CreatedById)
+                // valorizzati solo per la griglia delle commesse in lavorazione
+                .Ignore(x => x.QuotationDate)
+                .Ignore(x => x.ToCompleteDate);
 
             CreateMap<ProductType, ProductTypeDto>();
             CreateMap<JobSource, JobSourceDto>();

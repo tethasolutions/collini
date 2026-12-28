@@ -471,7 +471,8 @@ namespace Collini.GestioneInterventi.Application.Jobs.Services
 
         public IQueryable<JobGridRow> QueryJobGrid(JobGrid grid)
         {
-            // La colonna "Intervento" non è valorizzata per le commesse in lavorazione
+            // Per le commesse in lavorazione la colonna "Intervento" mostra la data dell'ultimo preventivo
+            // o, in mancanza, dell'ultimo intervento da completare
             var includeActivities = grid != JobGrid.Active;
 
             return jobRepository
@@ -480,21 +481,40 @@ namespace Collini.GestioneInterventi.Application.Jobs.Services
                 .Where(GridCondition(grid))
                 // stesso effetto dell'Include del cliente: esclude le commesse con cliente eliminato
                 .Where(x => !x.Customer.IsDeleted)
+                .Select(x => new
+                {
+                    Job = x,
+                    QuotationDate = includeActivities
+                        ? null
+                        : x.Quotations
+                            .OrderByDescending(q => q.EditedOn ?? q.CreatedOn)
+                            .Select(q => (DateTimeOffset?)(q.EditedOn ?? q.CreatedOn))
+                            .FirstOrDefault(),
+                    ToCompleteDate = includeActivities
+                        ? null
+                        : x.Activities
+                            .Where(a => a.Status == ActivityStatus.ToComplete)
+                            .OrderByDescending(a => a.EditedOn ?? a.CreatedOn)
+                            .Select(a => (DateTimeOffset?)(a.EditedOn ?? a.CreatedOn))
+                            .FirstOrDefault()
+                })
                 .Select(x => new JobGridRow
                 {
-                    Id = x.Id,
-                    JobDate = x.JobDate,
-                    ExpirationDate = x.ExpirationDate,
-                    Code = x.Number.ToString() + "/" + x.Year.ToString(),
-                    CustomerName = x.Customer.CompanyName + " " + x.Customer.Surname + " " + x.Customer.Name,
-                    Customer = new JobGridCustomer { Telephone = x.Customer.Telephone },
-                    CustomerFullAddress = x.CustomerAddress.StreetAddress + " - " + x.CustomerAddress.City,
-                    ProductType = new JobGridProductType { Name = x.ProductType.Name },
-                    Description = x.Description,
+                    Id = x.Job.Id,
+                    JobDate = x.Job.JobDate,
+                    ExpirationDate = x.Job.ExpirationDate,
+                    Code = x.Job.Number.ToString() + "/" + x.Job.Year.ToString(),
+                    CustomerName = x.Job.Customer.CompanyName + " " + x.Job.Customer.Surname + " " + x.Job.Customer.Name,
+                    Customer = new JobGridCustomer { Telephone = x.Job.Customer.Telephone },
+                    CustomerFullAddress = x.Job.CustomerAddress.StreetAddress + " - " + x.Job.CustomerAddress.City,
+                    ProductType = new JobGridProductType { Name = x.Job.ProductType.Name },
+                    Description = x.Job.Description,
                     ActivityStart = includeActivities
-                        ? x.Activities.OrderByDescending(a => a.Start).Select(a => (DateTimeOffset?)a.Start).FirstOrDefault()
-                        : null,
-                    Status = x.Status
+                        ? x.Job.Activities.OrderByDescending(a => a.Start).Select(a => (DateTimeOffset?)a.Start).FirstOrDefault()
+                        : x.QuotationDate ?? x.ToCompleteDate,
+                    Status = x.Job.Status,
+                    QuotationDate = x.QuotationDate,
+                    ToCompleteDate = x.ToCompleteDate
                 });
         }
 
@@ -522,10 +542,29 @@ namespace Collini.GestioneInterventi.Application.Jobs.Services
             // riporto le righe nell'ordine calcolato dalla query della griglia
             var jobsById = jobs.ToDictionary(x => x.Id);
 
-            return ids
+            var items = ids
                 .Where(jobsById.ContainsKey)
                 .Select(id => jobsById[id].MapTo<JobDetailReadModel>(mapper))
                 .ToArray();
+
+            if (grid == JobGrid.Active)
+            {
+                var dates = await QueryJobGrid(grid)
+                    .Where(x => ids.Contains(x.Id))
+                    .Select(x => new { x.Id, x.QuotationDate, x.ToCompleteDate })
+                    .ToDictionaryAsync(x => x.Id);
+
+                foreach (var item in items)
+                {
+                    if (dates.TryGetValue(item.Id!.Value, out var date))
+                    {
+                        item.QuotationDate = date.QuotationDate;
+                        item.ToCompleteDate = date.ToCompleteDate;
+                    }
+                }
+            }
+
+            return items;
         }
 
         private static Expression<Func<Job, bool>> GridCondition(JobGrid grid)
