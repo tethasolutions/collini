@@ -5319,6 +5319,37 @@
         <note priority="1" from="meaning">kendo.colorpicker.toggleButtonLabel</note>
       </trans-unit>
 
+      <trans-unit id="6568815806502808250" datatype="html">
+        <source>Scroll left</source>
+        <target>Scorri a sinistra</target>
+        <note priority="1" from="meaning">kendo.chat.previousSuggestionsButtonTitle</note>
+      </trans-unit>
+      <trans-unit id="4530365365621523240" datatype="html">
+        <source>Scroll right</source>
+        <target>Scorri a destra</target>
+        <note priority="1" from="meaning">kendo.chat.nextSuggestionsButtonTitle</note>
+      </trans-unit>
+      <trans-unit id="7220269974219329696" datatype="html">
+        <source>Selection can be applied only when the Grid selectable option is enabled.</source>
+        <target>La selezione si può applicare solo se la griglia è selezionabile.</target>
+        <note priority="1" from="meaning">kendo.grid.aiAssistantSelectionNotEnabled</note>
+      </trans-unit>
+      <trans-unit id="1984603816594926200" datatype="html">
+        <source>Selection can be applied only when row selection mode is enabled.</source>
+        <target>La selezione si può applicare solo con la selezione a righe attiva.</target>
+        <note priority="1" from="meaning">kendo.grid.aiAssistantSelectionRowModeRequired</note>
+      </trans-unit>
+      <trans-unit id="2929402065405287487" datatype="html">
+        <source>Selection can be applied only when cell selection mode is enabled.</source>
+        <target>La selezione si può applicare solo con la selezione a celle attiva.</target>
+        <note priority="1" from="meaning">kendo.grid.aiAssistantSelectionCellModeRequired</note>
+      </trans-unit>
+      <trans-unit id="1627108517713329773" datatype="html">
+        <source>Select all</source>
+        <target>Seleziona tutto</target>
+        <note priority="1" from="meaning">kendo.grid.columnChooserSelectAll</note>
+      </trans-unit>
+
     </body>
   </file>
 </xliff>

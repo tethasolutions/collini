@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Collini "GestioneInterventi": intervention/job management app. ASP.NET Core (net10.0) Web API + Angular 16 SPA (Kendo UI) served from the same host. Domain and UI language is Italian (Commesse = Jobs, Ordini = Orders, Preventivi = Quotations, Interventi = Activities).
+Collini "GestioneInterventi": intervention/job management app. ASP.NET Core (net10.0) Web API + Angular 21 SPA (Kendo UI) served from the same host. Domain and UI language is Italian (Commesse = Jobs, Ordini = Orders, Preventivi = Quotations, Interventi = Activities).
 
 No automated tests, no CI workflows exist.
 
@@ -19,7 +19,7 @@ Frontend (from `src/Collini.GestioneInterventi.WebApi/Collini`):
 - `npm start` — `ng serve` on http://localhost:4200
 - `npm run release` — production build into `../wwwroot`, which the WebApi serves (`UseDefaultFiles`/`UseStaticFiles`)
 - `npm test` — Karma (no specs currently)
-- `npm run kendo-license` / `npm run kendo-translate` — Kendo license activation / Italian translations
+- `npm run kendo-license` / `npm run kendo-translate` — Kendo license activation (key in `%AppData%\Telerik\telerik-license.txt`, never commit it) / Italian translations. Missing translations fail the build: check both production and development
 
 Config (`src/Collini.GestioneInterventi.WebApi/appsettings*.json`): `Collini` section (AllowCors, CorsOrigins, AttachmentsPath) is mandatory — startup throws if missing. `ConnectionStrings:Default` points to SQL Server.
 
@@ -38,4 +38,4 @@ Cross-cutting behavior to know:
 - Auth: global `AuthorizeFilter` plus `RequireRole` / `RequireUser` attributes (`WebApi/Auth`); tokens from `AccessTokenProvider`.
 - JSON uses Newtonsoft with `DateTimeOffset` parsing and a custom `DateTimeOffsetModelBinder`.
 
-Frontend (`WebApi/Collini/src/app`): Angular 16 + Kendo UI 13.5. Feature folders per entity (customers, jobs, orders, quotations, activities, calendar, notes…), with `*-modal` components for edit dialogs; HTTP access in `services/` (one per API area), plus `interceptors/` and `guards/`. The WebApi csproj excludes the `Collini\**` folder from .NET compilation.
+Frontend (`WebApi/Collini/src/app`): Angular 21 (NgModule, zone.js, template con `*ngIf`/`*ngFor`) + Kendo UI 21.4. Feature folders per entity (customers, jobs, orders, quotations, activities, calendar, notes…), with `*-modal` components for edit dialogs; HTTP access in `services/` (one per API area), plus `interceptors/` and `guards/`. The WebApi csproj excludes the `Collini\**` folder from .NET compilation.

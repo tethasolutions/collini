@@ -88,3 +88,10 @@ Vecchio e nuovo vanno fotografati nello stesso momento: contatori e scadenze dip
 - Aggiunte 16 traduzioni.
 - Licenza: rimosso `kendo-ui-license.txt` (scaduto il 18/10/2025, aveva la precedenza). Ora vale `%AppData%\Telerik\telerik-license.txt`; ogni PC che compila deve averlo, poi `npm run kendo-license`. Da non committare.
 - Filtri, menu telefono, build produzione e sviluppo ok, 0 errori console; schermate invariate a parte data e ora.
+
+### 20 → 21 (fatto, traguardo raggiunto)
+- Angular 21.2, TypeScript 5.9, Kendo 21.4.1, tema Bootstrap 12.3.0, drawing 1.23.1.
+- `main.ts`: `provideZoneChangeDetection()` (dalla migrazione, necessario). `tsconfig.json`: tolto `lib`.
+- La migrazione converte anche i template a `@if`/`@for`: annullata (fuori ambito; `*ngIf` funziona ancora, è deprecato).
+- Aggiunte 6 traduzioni. Build, filtri, menu telefono ok; 0 errori console.
+- Restano: prove di scrittura (salvataggi, allegati, email, editor, trascinamento in calendario), `npm run release`, IIS con Hosting Bundle .NET 10.
