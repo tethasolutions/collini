@@ -56,6 +56,7 @@ export class MenuComponent extends BaseComponent implements OnInit {
 
     user: User;
     isNavOpen = false;
+    isLoginPage = false;
 
     constructor(
         private readonly _router: Router,
@@ -104,6 +105,7 @@ export class MenuComponent extends BaseComponent implements OnInit {
             this._router.events
                 .pipe(
                     filter(e => e instanceof NavigationEnd),
+                    tap(e => this.isLoginPage = (e as NavigationEnd).urlAfterRedirects.startsWith('/login')),
                     tap(e => this.menu.refresh((e as NavigationEnd).url, this._security))
                 )
                 .subscribe()

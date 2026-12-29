@@ -95,3 +95,10 @@ Vecchio e nuovo vanno fotografati nello stesso momento: contatori e scadenze dip
 - La migrazione converte anche i template a `@if`/`@for`: annullata (fuori ambito; `*ngIf` funziona ancora, è deprecato).
 - Aggiunte 6 traduzioni. Build, filtri, menu telefono ok; 0 errori console.
 - Restano: prove di scrittura (salvataggi, allegati, email, editor, trascinamento in calendario), `npm run release`, IIS con Hosting Bundle .NET 10.
+
+## UI/UX (piano telefono)
+
+### Fase 1: base grafica e login (fatta)
+- Colori in `styles/_tokens.scss`, soglia telefono in `ViewportService` (767.98px).
+- Login ridisegnato, mostra password, pulsante bloccato durante l'accesso, `autocomplete` per i gestori password; menu nascosto nel login.
+- Prova: `scripts/login-ui.js` (risposte simulate).

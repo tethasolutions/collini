@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-light mb-4">
+<nav *ngIf="!isLoginPage" class="navbar navbar-expand-lg navbar-light bg-light mb-4">
     <div class="container">
         <a class="navbar-brand d-lg-none" routerLink="home" (click)="closeNav()">
             <img src="assets/icons/favicon-32x32.png" width="24px" alt="Home" />

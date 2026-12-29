@@ -1,0 +1,131 @@
+// A tutta pagina, sopra il contenitore dell'app ma sotto caricamento e finestre di avviso.
+.login {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(360px, 1fr);
+    overflow-y: auto;
+    background: #fff;
+    color: var(--collini-graphite);
+}
+
+// Il gancio del logo, grande e tagliato dai bordi.
+.login-mark {
+    position: relative;
+    overflow: hidden;
+    background: var(--collini-orange);
+
+    svg {
+        position: absolute;
+        width: 125%;
+        max-width: none;
+        left: -14%;
+        bottom: -16%;
+        fill: #fff;
+    }
+}
+
+.login-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.5rem;
+
+    form {
+        width: 100%;
+        max-width: 340px;
+    }
+}
+
+.login-logo {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 2.5rem;
+}
+
+h1 {
+    margin-bottom: 1.25rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+label {
+    display: block;
+    margin-bottom: .35rem;
+    font-weight: 500;
+}
+
+// 16px: sotto questa misura iPhone ingrandisce la pagina quando si tocca un campo.
+.form-control {
+    min-height: 48px;
+    font-size: 16px;
+    border-color: var(--collini-line);
+
+    &:focus {
+        border-color: var(--collini-orange-ink);
+        box-shadow: 0 0 0 .2rem rgba(238, 68, 2, .25);
+    }
+}
+
+input[name="userName"] {
+    margin-bottom: 1rem;
+}
+
+.login-reveal {
+    min-width: 48px;
+    border: 1px solid var(--collini-line);
+    color: var(--collini-graphite);
+}
+
+.login-submit {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 1.5rem;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--collini-orange-ink);
+    border-color: var(--collini-orange-ink);
+
+    &:hover {
+        color: #fff;
+        background: #962b00;
+    }
+
+    &:disabled {
+        color: #fff;
+        background: var(--collini-orange-ink);
+        border-color: var(--collini-orange-ink);
+        opacity: .65;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .login {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .login-mark {
+        flex: none;
+        height: 130px;
+
+        svg {
+            width: 260px;
+            left: -40px;
+            bottom: -90px;
+        }
+    }
+
+    .login-panel {
+        align-items: flex-start;
+        padding-top: 1.75rem;
+    }
+
+    .login-logo {
+        width: 170px;
+        margin-bottom: 1.5rem;
+    }
+}

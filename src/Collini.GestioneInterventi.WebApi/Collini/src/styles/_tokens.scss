@@ -1,0 +1,15 @@
+// Colori Collini. L'arancio guida la navigazione; blu, rosso e verde di
+// pulsanti e stati restano quelli di Bootstrap perché hanno un significato.
+:root {
+    --collini-orange: #ee4402;
+    --collini-orange-ink: #b33300;
+    --collini-graphite: #1c1a19;
+    --collini-surface: #f4f5f6;
+    --collini-line: #d9dcdf;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--collini-orange-ink);
+    outline-offset: 2px;
+}

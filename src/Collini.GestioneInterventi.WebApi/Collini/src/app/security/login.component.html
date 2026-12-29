@@ -1,26 +1,35 @@
-<form name="loginForm" #loginForm="ngForm" (ngSubmit)="loginForm.valid && login()" novalidate autocomplete="off">
+<div class="login">
+    <div class="login-mark" aria-hidden="true">
+        <svg viewBox="0 0 192 192" focusable="false">
+            <path d="M82 58 A62 62 0 0 0 82 182 L82 148 A28 28 0 0 1 82 92 Z" />
+            <path d="M82 58 A62 62 0 0 0 82 182 L82 148 A28 28 0 0 1 82 92 Z" transform="rotate(180 96 96)" />
+        </svg>
+    </div>
 
-    <h3 class="text-center">Accesso Area Riservata</h3>
-    <p class="text-muted text-center mb-4">Inserisci il tuo nome utente e password per accedere</p>
+    <main class="login-panel">
+        <form name="loginForm" #loginForm="ngForm" (ngSubmit)="loginForm.valid && login()" novalidate>
+            <img class="login-logo" src="assets/logo_collini.png" width="210" height="130" alt="Collini" />
+            <h1>Area riservata</h1>
 
-    <div class="row">
-        <div class="col-md-3">
             <label for="userName">Nome utente</label>
-            <div class="form-group">
-                <input class="form-control" type="text" [(ngModel)]="credentials.userName" name="userName" novalidate
-                    autocomplete="off" required id="userName" />
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-3">
-            <label for="password">Password</label>
-            <div class="form-group">
-                <input class="form-control" type="password" [(ngModel)]="credentials.password" name="password"
-                    novalidate autocomplete="off" required id="password" />
-            </div>
-        </div>
-    </div>
+            <input class="form-control" type="text" [(ngModel)]="credentials.userName" name="userName" required
+                id="userName" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" />
 
-    <button class="btn btn-primary" type="submit" [disabled]="loginForm.invalid">ACCEDI</button>
-</form>
+            <label for="password">Password</label>
+            <div class="input-group">
+                <input class="form-control" [type]="showPassword ? 'text' : 'password'"
+                    [(ngModel)]="credentials.password" name="password" required id="password"
+                    autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" />
+                <button type="button" class="btn login-reveal" (click)="showPassword = !showPassword"
+                    [attr.aria-pressed]="showPassword" aria-label="Mostra password"
+                    [title]="showPassword ? 'Nascondi password' : 'Mostra password'">
+                    <i class="fas" [class.fa-eye]="!showPassword" [class.fa-eye-slash]="showPassword"></i>
+                </button>
+            </div>
+
+            <button class="btn login-submit" type="submit" [disabled]="loginForm.invalid || busy">
+                {{busy ? 'Accesso in corso…' : 'Accedi'}}
+            </button>
+        </form>
+    </main>
+</div>
