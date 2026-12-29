@@ -68,6 +68,12 @@ export class ActivityModalComponent extends ModalComponent<ActivityModel> {
     this._initJobSearch();
   }
 
+  // metodo senza valore di ritorno: un gestore che restituisce false annulla il click,
+  // e con esso l'invio del modulo da SALVA
+  chiudiAltro(): void {
+    this.mostraAltro = false;
+  }
+
   override open(options: ActivityModel): Observable<boolean> {
     const result = super.open(options);
     this.mostraAltro = false;
