@@ -105,24 +105,29 @@
                     <div style="min-height: 80px;">&nbsp;</div>
                 </div>
             </div>
-            <div class="text-right mt-5" *ngIf="enableDetailRequest">
+            <div class="text-right mt-5" *ngIf="enableDetailRequest" [class.altro-aperto]="mostraAltro" (click)="mostraAltro = false">
                 <button type="button" (click)="dismiss()" class="btn btn-secondary me-2">
                     ANNULLA
                 </button>
-                <button *ngIf="options.id != null" type="button" class="btn btn-danger me-2" title="Elimina" (click)="deleteActivity()">
-                    <i class="fas fa-trash"></i>
+                <button *ngIf="options.id != null" type="button" class="btn btn-danger me-2 azione-altro" title="Elimina" (click)="deleteActivity()">
+                    <i class="fas fa-trash"></i><span class="d-md-none"> Elimina</span>
                 </button>
-                <button *ngIf="canCreateReport" type="button" class="btn btn-info me-2" title="Nuova segnalazione" (click)="createReport()">
+                <button *ngIf="canCreateReport" type="button" class="btn btn-info me-2 azione-segnala" title="Nuova segnalazione" (click)="createReport()">
                     <i class="fa fa-plus"></i> Nuova segnalazione
                 </button>
-                <button *ngIf="options.id != null" type="button" class="btn btn-primary me-2" title="Copia" (click)="copyActivity()">
+                <button *ngIf="options.id != null" type="button" class="btn btn-primary me-2 azione-altro" title="Copia" (click)="copyActivity()">
                     <i class="fa fa-copy"></i> Duplica
                 </button>
-                <button *ngIf="options.id != null" type="button" class="btn btn-warning me-2" title="Preventivo" (click)="saveAndNewQuotation(options)">
+                <button *ngIf="options.id != null" type="button" class="btn btn-warning me-2 azione-altro" title="Preventivo" (click)="saveAndNewQuotation(options)">
                     <i class="fa fa-file"></i> SALVA e PREV
                 </button>
-                <button *ngIf="options.id != null" type="button" class="btn btn-success me-2" title="Pagato" (click)="payJob()">
+                <button *ngIf="options.id != null" type="button" class="btn btn-success me-2 azione-altro" title="Pagato" (click)="payJob()">
                     <i class="fa fa-euro-sign"></i> SALVA e PAGATO
+                </button>
+                <button *ngIf="options.id != null" type="button" class="btn btn-outline-dark d-md-none" title="Altre azioni"
+                    aria-label="Altre azioni" [attr.aria-expanded]="mostraAltro"
+                    (click)="mostraAltro = !mostraAltro; $event.stopPropagation()">
+                    <i class="fas fa-ellipsis"></i>
                 </button>
                 <button type="submit" class="btn btn-primary">
                     SALVA

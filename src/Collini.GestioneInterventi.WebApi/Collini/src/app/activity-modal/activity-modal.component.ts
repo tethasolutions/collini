@@ -51,6 +51,8 @@ export class ActivityModalComponent extends ModalComponent<ActivityModel> {
   jobsFiltered: Array<JobModel> = [];
   states = listEnum<ActivityStatusEnum>(ActivityStatusEnum);
   activityNotes: Array<NoteModel> = [];
+  /** solo su telefono: azioni secondarie aperte sopra la barra dei pulsanti */
+  mostraAltro = false;
 
   constructor(
     private readonly _messageBox: MessageBoxService,
@@ -68,6 +70,7 @@ export class ActivityModalComponent extends ModalComponent<ActivityModel> {
 
   override open(options: ActivityModel): Observable<boolean> {
     const result = super.open(options);
+    this.mostraAltro = false;
     this.loadData()
     return result;
   }

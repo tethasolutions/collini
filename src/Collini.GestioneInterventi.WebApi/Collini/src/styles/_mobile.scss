@@ -34,24 +34,46 @@
             z-index: 2;
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 16px !important;
-            padding: 10px 0 calc(10px + env(safe-area-inset-bottom));
+            gap: 6px;
+            margin-top: 12px !important;
+            padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
             border-top: 1px solid var(--collini-line);
             background: #fff;
 
+            // una riga sola: il salvataggio prende lo spazio che resta
             .btn {
-                flex: 1 1 auto;
-                font-size: .85rem;
-                min-height: 44px;
+                flex: 0 1 auto;
+                min-width: 46px;
+                min-height: 48px;
                 margin: 0 !important;
+                padding: 4px 8px;
+                font-size: .85rem;
+                line-height: 1.15;
             }
 
-            // il salvataggio a tutta larghezza
             .btn[type=submit] {
-                flex-basis: 100%;
-                min-height: 52px;
+                flex: 1 0 70px;
+                font-size: 1rem;
                 font-weight: 600;
+            }
+
+            // etichetta su due righe, per restare accanto a SALVA
+            .btn.azione-segnala {
+                flex-basis: 92px;
+            }
+
+            // azioni secondarie: elenco sopra la riga, aperto da "⋯"
+            .btn.azione-altro {
+                display: none;
+                order: -1;
+                flex-basis: 100%;
+                padding-inline: 16px;
+                font-size: 1rem;
+                text-align: left;
+            }
+
+            &.altro-aperto .btn.azione-altro {
+                display: block;
             }
         }
     }

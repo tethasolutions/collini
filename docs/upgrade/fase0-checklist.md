@@ -122,3 +122,7 @@ Vecchio e nuovo vanno fotografati nello stesso momento: contatori e scadenze dip
 - Telefono e indirizzo con "Chiama" e "Mappe" (non in Interventi: stanno nel nome cliente).
 - Clienti, Fornitori, Utenti restano griglie che scorrono.
 - Prova: `scripts/fase4-ui.js`.
+
+### Pulsanti delle finestre su telefono
+- Una riga sola. Intervento: ANNULLA, Nuova segnalazione, "⋯" (Elimina, Duplica, SALVA e PREV, SALVA e PAGATO), SALVA.
+- Un pulsante nuovo nella finestra intervento da mettere sotto "⋯" va marcato `azione-altro`.
