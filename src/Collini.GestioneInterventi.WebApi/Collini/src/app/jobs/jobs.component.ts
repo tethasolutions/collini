@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { GridDataResult } from '@progress/kendo-angular-grid';
 import { JobsService } from '../services/jobs.service';
 import { AddressesService } from '../services/addresses.service';
@@ -24,6 +24,8 @@ import { JobBusService } from '../services/job-bus.service';
 
 export class JobsComponent extends BaseComponent implements OnInit {
 
+  @ViewChild('tabs', { static: true }) tabs: ElementRef<HTMLElement>;
+
   jobCounters = new JobCountersModel();
 
   constructor(private router: Router, private readonly _jobsService: JobsService, private readonly _bus:JobBusService) {
@@ -37,13 +39,35 @@ export class JobsComponent extends BaseComponent implements OnInit {
             tap(e => {
               console.log(e);
               this.jobCounters = e;
+              // i contatori allargano le schede: riporto in vista quella attiva
+              this.showActiveTab();
             })
         )
         .subscribe()
     );
   }
 
+  /** Scorre la riga delle schede (non la pagina) fino a quella aperta. */
+  private showActiveTab() {
+    setTimeout(() => {
+      const row = this.tabs.nativeElement;
+      const active = row.querySelector<HTMLElement>('.nav-link.active');
+      if (active) {
+        const offset = active.getBoundingClientRect().left - row.getBoundingClientRect().left;
+        row.scrollLeft += offset - (row.clientWidth - active.offsetWidth) / 2;
+      }
+    });
+  }
+
   ngOnInit() {
+    this._subscriptions.push(
+      this.router.events
+        .pipe(
+          filter(e => e instanceof NavigationEnd),
+          tap(() => this.showActiveTab())
+        )
+        .subscribe()
+    );
     if (this.router.routerState.snapshot.url === '/jobs') {
       this.router.navigate(['/jobs/acceptance']);
     }

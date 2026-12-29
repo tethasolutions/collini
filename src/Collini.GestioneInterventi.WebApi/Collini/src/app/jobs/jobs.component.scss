@@ -32,3 +32,40 @@
 .red-number {
     background-color: #dc3545;
 }
+
+// Sempre su una riga: se non ci stanno, si scorre di lato.
+.job-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+
+    .nav-item {
+        flex: none;
+    }
+
+    .nav-link {
+        display: flex;
+        align-items: center;
+        min-height: 46px;
+        padding: .4rem .65rem;
+        color: var(--collini-graphite);
+        white-space: nowrap;
+
+        &.active {
+            color: var(--collini-orange-ink);
+            font-weight: 600;
+            box-shadow: inset 0 -3px 0 var(--collini-orange);
+        }
+    }
+
+    .bage-number {
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+
+// senza questo la riga delle schede allarga tutta la pagina
+.job-tabs-col {
+    min-width: 0;
+}

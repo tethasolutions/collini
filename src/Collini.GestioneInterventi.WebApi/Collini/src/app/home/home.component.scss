@@ -1,16 +1,33 @@
+// riquadri della stessa riga alti uguali
+[class*="col-md-4"] {
+    display: flex;
+    flex-direction: column;
+}
 
 .dashboardBtn {
-    text-align: left;
-    min-width: 250px;
+    flex: 1 0 auto;
+    // contiene i contatori affiancati (float)
+    display: flow-root;
     width: 100%;
+    margin: 12px 0;
     padding: 25px;
-    margin: 25px;
+    text-align: left;
+    background: var(--collini-surface);
+
+    &:hover {
+        border-color: var(--collini-orange);
+    }
 }
 
 .dashboardBtn .title {
     font-weight: bold;
     font-size: 1.2em;
     padding-bottom: 20px;
+}
+
+.home-logo img {
+    max-width: 100%;
+    height: auto;
 }
 
 .bage-number {
@@ -20,6 +37,7 @@
     margin: 0 1px;
     color: white;
     font-weight: bold;
+    font-variant-numeric: tabular-nums;
 }
 
 .blue-number {
@@ -28,4 +46,21 @@
 
 .red-number {
     background-color: #dc3545;
+}
+
+@media (max-width: 767.98px) {
+    .home-logo img {
+        width: 140px;
+    }
+
+    .dashboardBtn {
+        margin: 6px 0;
+        padding: 14px;
+        white-space: normal;
+    }
+
+    .dashboardBtn .title {
+        font-size: 1rem;
+        padding-bottom: 10px;
+    }
 }

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { BaseComponent } from '../shared/base.component';
 import { Router, NavigationEnd } from '@angular/router';
 import { filter, tap, take } from 'rxjs/operators';
@@ -10,6 +10,7 @@ import { fromEvent } from 'rxjs';
 @Component({
     selector: 'collini-menu',
     templateUrl: 'menu.component.html',
+    styleUrls: ['./menu.component.scss'],
     standalone: false
 })
 export class MenuComponent extends BaseComponent implements OnInit {
@@ -55,7 +56,7 @@ export class MenuComponent extends BaseComponent implements OnInit {
     );
 
     user: User;
-    isNavOpen = false;
+    isMoreOpen = false;
     isLoginPage = false;
 
     constructor(
@@ -72,12 +73,29 @@ export class MenuComponent extends BaseComponent implements OnInit {
         this._subscribeSecurityEvents();
     }
 
-    toggleNav() {
-        this.isNavOpen = !this.isNavOpen;
+    /** Voci sempre visibili nella barra in basso su telefono. */
+    get barEntries(): MenuEntry[] {
+        return this.menu.entries.filter(e => e.enabled && BAR_ROUTES.includes(e.urlCommands[0]));
     }
 
-    closeNav() {
-        this.isNavOpen = false;
+    /** Tutto il resto, comprese le voci dei menu a tendina: finisce in "Altro". */
+    get moreEntries(): MenuEntry[] {
+        return this.menu.entries
+            .filter(e => e.enabled && !BAR_ROUTES.includes(e.urlCommands[0]))
+            .reduce((all, e) => all.concat(e instanceof DropDownMenuEntry ? e.entries.filter(s => s.enabled) : [e]), [] as MenuEntry[]);
+    }
+
+    icon(entry: MenuEntry) {
+        return ICONS[entry.urlCommands[0]];
+    }
+
+    shortName(entry: MenuEntry) {
+        return entry.urlCommands[0] === '/jobs' ? 'Richieste' : entry.name;
+    }
+
+    @HostListener('document:keydown.escape')
+    closeMore() {
+        this.isMoreOpen = false;
     }
 
     toggle(dropDown: DropDownMenuEntry) {
@@ -106,7 +124,8 @@ export class MenuComponent extends BaseComponent implements OnInit {
                 .pipe(
                     filter(e => e instanceof NavigationEnd),
                     tap(e => this.isLoginPage = (e as NavigationEnd).urlAfterRedirects.startsWith('/login')),
-                    tap(e => this.menu.refresh((e as NavigationEnd).url, this._security))
+                    tap(e => this.menu.refresh((e as NavigationEnd).url, this._security)),
+                    tap(() => this.closeMore())
                 )
                 .subscribe()
         );
@@ -124,6 +143,19 @@ export class MenuComponent extends BaseComponent implements OnInit {
     }
 
 }
+
+const BAR_ROUTES = ['/jobs', '/calendar', '/search', '/login'];
+
+const ICONS: { [route: string]: string } = {
+    '/jobs': 'fa-clipboard-list',
+    '/calendar': 'fa-calendar-days',
+    '/search': 'fa-magnifying-glass',
+    '/login': 'fa-right-to-bracket',
+    '/logout': 'fa-right-from-bracket',
+    '/users': 'fa-user-gear',
+    '/customers': 'fa-users',
+    '/providers': 'fa-truck'
+};
 
 export class Menu {
 

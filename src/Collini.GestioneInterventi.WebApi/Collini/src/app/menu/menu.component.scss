@@ -1,0 +1,91 @@
+// ombra interna e non bordo: l'altezza della barra resta quella di prima
+.navbar .nav-link.current {
+    color: var(--collini-graphite);
+    box-shadow: inset 0 -3px 0 var(--collini-orange);
+}
+
+// Sotto le finestre modali e il caricamento, sopra griglie e calendario.
+.bottom-bar {
+    position: fixed;
+    z-index: 1030;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--collini-graphite);
+
+    a,
+    button {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        min-height: 60px;
+        padding: 6px 2px 4px;
+        border: 0;
+        border-top: 3px solid transparent;
+        background: none;
+        color: #c9c6c4;
+        font-size: .75rem;
+        text-decoration: none;
+
+        i {
+            font-size: 1.25rem;
+        }
+
+        &.current {
+            color: #fff;
+            border-top-color: var(--collini-orange);
+        }
+    }
+}
+
+.more-backdrop {
+    position: fixed;
+    z-index: 1029;
+    inset: 0;
+    background: rgba(28, 26, 25, .45);
+}
+
+.more-sheet {
+    position: fixed;
+    z-index: 1030;
+    right: 0;
+    bottom: calc(60px + env(safe-area-inset-bottom));
+    left: 0;
+    max-height: 70vh;
+    overflow-y: auto;
+    padding: 8px 0;
+    border-radius: 12px 12px 0 0;
+    background: #fff;
+
+    a {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-height: 52px;
+        padding: 0 20px;
+        border-left: 4px solid transparent;
+        color: var(--collini-graphite);
+        text-decoration: none;
+
+        i {
+            width: 22px;
+            text-align: center;
+        }
+
+        &.current {
+            border-left-color: var(--collini-orange);
+            color: var(--collini-orange-ink);
+            font-weight: 600;
+        }
+    }
+}
+
+.more-user {
+    padding: 8px 20px 12px;
+    border-bottom: 1px solid var(--collini-line);
+}

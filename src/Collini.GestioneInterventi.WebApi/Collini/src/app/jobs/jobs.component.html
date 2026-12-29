@@ -1,14 +1,14 @@
 <div class="d-flex align-items-center mb-3">
-    <div class="col">
+    <div class="col job-tabs-col">
         <!-- <h3 class="commesse-title">Commesse</h3> -->
-        <ul class="nav nav-tabs">
+        <ul class="nav nav-tabs job-tabs" #tabs>
             <li class="nav-item">
                 <a class="nav-link job-menu-link" aria-current="page"
                         routerLink="acceptance"
                         routerLinkActive="active">
                     <div class="job-menu-title">Richieste</div>
-                    <div class="blue-number bage-number">{{jobCounters.acceptance.active}}</div>
-                    <div class="red-number bage-number">{{jobCounters.acceptance.expired}}</div>
+                    <div class="blue-number bage-number" title="in corso">{{jobCounters.acceptance.active}}</div>
+                    <div class="red-number bage-number" title="scadute">{{jobCounters.acceptance.expired}}</div>
                 </a>
             </li>
             <li class="nav-item">
@@ -16,8 +16,8 @@
                         routerLink="active"
                         routerLinkActive="active">
                     <div class="job-menu-title">In Lavorazione</div>
-                    <div class="blue-number bage-number">{{jobCounters.actives.active}}</div>
-                    <div class="red-number bage-number">{{jobCounters.actives.expired}}</div>
+                    <div class="blue-number bage-number" title="in corso">{{jobCounters.actives.active}}</div>
+                    <div class="red-number bage-number" title="scadute">{{jobCounters.actives.expired}}</div>
                 </a>
             </li>
             <li class="nav-item">
@@ -25,8 +25,8 @@
                         routerLink="desk"
                         routerLinkActive="active">
                     <div class="job-menu-title">Banco</div>
-                    <div class="blue-number bage-number">{{jobCounters.desks.active}}</div>
-                    <div class="red-number bage-number">{{jobCounters.desks.expired}}</div>
+                    <div class="blue-number bage-number" title="in corso">{{jobCounters.desks.active}}</div>
+                    <div class="red-number bage-number" title="scadute">{{jobCounters.desks.expired}}</div>
                 </a>
             </li>
             <li class="nav-item">
@@ -34,8 +34,8 @@
                         routerLink="quotations"
                         routerLinkActive="active">
                     <div class="job-menu-title">Preventivi</div>
-                    <div class="blue-number bage-number">{{jobCounters.preventives.active}}</div>
-                    <div class="red-number bage-number">{{jobCounters.preventives.expired}}</div>
+                    <div class="blue-number bage-number" title="in corso">{{jobCounters.preventives.active}}</div>
+                    <div class="red-number bage-number" title="scadute">{{jobCounters.preventives.expired}}</div>
                 </a>
             </li>
             <li class="nav-item">
@@ -43,8 +43,8 @@
                         routerLink="orders"
                         routerLinkActive="active">
                     <div class="job-menu-title">Ordini fornitori</div>
-                    <div class="blue-number bage-number">{{jobCounters.supplierOrders.active}}</div>
-                    <div class="red-number bage-number">{{jobCounters.supplierOrders.expired}}</div>
+                    <div class="blue-number bage-number" title="in corso">{{jobCounters.supplierOrders.active}}</div>
+                    <div class="red-number bage-number" title="scadute">{{jobCounters.supplierOrders.expired}}</div>
                 </a>
             </li>
             <li class="nav-item">
@@ -52,8 +52,8 @@
                 routerLink="activities"
                 routerLinkActive="active">
                     <div class="job-menu-title">Calendario</div>
-                    <div class="blue-number bage-number">{{jobCounters.interventions.active}}</div>
-                    <div class="red-number bage-number">{{jobCounters.interventions.expired}}</div>
+                    <div class="blue-number bage-number" title="in corso">{{jobCounters.interventions.active}}</div>
+                    <div class="red-number bage-number" title="scadute">{{jobCounters.interventions.expired}}</div>
                 </a>
             </li>
             <li class="nav-item">
@@ -61,8 +61,8 @@
                         routerLink="completed"
                         routerLinkActive="active">
                     <div class="job-menu-title">Conti da fare</div>
-                    <div class="blue-number bage-number">{{jobCounters.completed.active}}</div>
-                    <div class="red-number bage-number">{{jobCounters.completed.expired}}</div>
+                    <div class="blue-number bage-number" title="in corso">{{jobCounters.completed.active}}</div>
+                    <div class="red-number bage-number" title="scadute">{{jobCounters.completed.expired}}</div>
                 </a>
             </li>
             <li class="nav-item">
@@ -70,8 +70,8 @@
                         routerLink="billing"
                         routerLinkActive="active">
                     <div class="job-menu-title">Conti pronti</div>
-                    <div class="blue-number bage-number">{{jobCounters.billing.active}}</div>
-                    <div class="red-number bage-number">{{jobCounters.billing.expired}}</div>
+                    <div class="blue-number bage-number" title="in corso">{{jobCounters.billing.active}}</div>
+                    <div class="red-number bage-number" title="scadute">{{jobCounters.billing.expired}}</div>
                 </a>
             </li>
             <li class="nav-item">
@@ -86,7 +86,7 @@
                         routerLink="suspended"
                         routerLinkActive="active">
                     <div class="job-menu-title">Sospesi</div>
-                    <div class="blue-number bage-number">{{jobCounters.suspended.active}}</div>
+                    <div class="blue-number bage-number" title="in corso">{{jobCounters.suspended.active}}</div>
                 </a>
             </li>
         </ul>
