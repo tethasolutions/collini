@@ -8,6 +8,8 @@ export class ActivityCalendarModel {
     status: ActivityStatusEnum;
     operatorId: number;
     customerName: string;
+    customerTelephone: string;
+    customerAddress: string;
     jobCode: string;
 
     constructor() {

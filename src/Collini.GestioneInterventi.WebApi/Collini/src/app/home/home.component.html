@@ -1,115 +1,29 @@
-<div class="row">
-    <div class="col-md-3 home-logo">
-        <img src="assets/logo_collini.png" alt="Collini" />
-    </div>
-    <div class="col-md-9">
-        <div class="row">
-            <div class="col-6 col-md-4">
-                <a class="btn btn-light dashboardBtn"
-                        routerLink="/calendar"
-                        routerLinkActive="active">
-                    <div class="title">Calendario Interventi</div>
-                    <span><i class="fa fa-3x fa-calendar-days"></i></span>
-                </a>
-            </div>
-            <div class="col-6 col-md-4">
-                <a class="btn btn-light dashboardBtn"
-                        routerLink="/search"
-                        routerLinkActive="active">
-                    <div class="title">Ricerca</div>
-                    <span><i class="fa fa-3x fa-search"></i></span>
-                </a>
-            </div>
-        </div>
-        <hr/>
-        <div class="row">
-            <div class="col-6 col-md-4">
-                <a class="btn btn-light dashboardBtn"
-                        routerLink="/jobs/acceptance"
-                        routerLinkActive="active">
-                    <div class="title">Richieste</div>
-                    <div class="blue-number bage-number">{{jobCounters.acceptance.active}}</div>
-                    <div class="red-number bage-number">{{jobCounters.acceptance.expired}}</div>
-                </a>
-            </div>
-            <div class="col-6 col-md-4">
-                <a class="btn btn-light dashboardBtn"
-                        routerLink="/jobs/active"
-                        routerLinkActive="active">
-                    <div class="title">In Lavorazione</div>
-                    <div class="blue-number bage-number">{{jobCounters.actives.active}}</div>
-                    <div class="red-number bage-number">{{jobCounters.actives.expired}}</div>
-                </a>
-            </div>
-            <div class="col-6 col-md-4">
-                <a class="btn btn-light dashboardBtn"
-                        routerLink="/jobs/desk"
-                        routerLinkActive="active">
-                    <div class="title">Banco</div>
-                    <div class="blue-number bage-number">{{jobCounters.desks.active}}</div>
-                    <div class="red-number bage-number">{{jobCounters.desks.expired}}</div>
-                </a>
-            </div>
-            <div class="col-6 col-md-4">
-                <a class="btn btn-light dashboardBtn"
-                        routerLink="/jobs/quotations"
-                        routerLinkActive="active">
-                    <div class="title">Preventivi</div>
-                    <div class="blue-number bage-number">{{jobCounters.preventives.active}}</div>
-                    <div class="red-number bage-number">{{jobCounters.preventives.expired}}</div>
-                </a>
-            </div>
-            <div class="col-6 col-md-4">
-                <a class="btn btn-light dashboardBtn"
-                        routerLink="/jobs/orders"
-                        routerLinkActive="active">
-                    <div class="title">Ordini fornitori</div>
-                    <div class="blue-number bage-number">{{jobCounters.supplierOrders.active}}</div>
-                    <div class="red-number bage-number">{{jobCounters.supplierOrders.expired}}</div>
-                </a>
-            </div>
-            <div class="col-6 col-md-4">
-                <a class="btn btn-light dashboardBtn"
-                    routerLink="/jobs/activities"
-                    routerLinkActive="active">
-                    <div class="title">Calendario</div>
-                    <div class="blue-number bage-number">{{jobCounters.interventions.active}}</div>
-                    <div class="red-number bage-number">{{jobCounters.interventions.expired}}</div>
-                </a>
-            </div>
-            <div class="col-6 col-md-4">
-                <a class="btn btn-light dashboardBtn"
-                    routerLink="/jobs/completed"
-                    routerLinkActive="active">
-                    <div class="title">Conti da fare</div>
-                    <div class="blue-number bage-number">{{jobCounters.completed.active}}</div>
-                    <div class="red-number bage-number">{{jobCounters.completed.expired}}</div>
-                </a>
-            </div>
-            <div class="col-6 col-md-4">
-                <a class="btn btn-light dashboardBtn"
-                        routerLink="/jobs/billing"
-                        routerLinkActive="active">
-                    <div class="title">Conti pronti</div>
-                    <div class="blue-number bage-number">{{jobCounters.billing.active}}</div>
-                    <div class="red-number bage-number">{{jobCounters.billing.expired}}</div>
-                </a>
-            </div>
-            <div class="col-6 col-md-4">
-                <a class="btn btn-light dashboardBtn"
-                        routerLink="/jobs/paid"
-                        routerLinkActive="active">
-                    <div class="title">Pagati</div>
-                </a>
-            </div>
-            <div class="col-6 col-md-4">
-                <a class="btn btn-light dashboardBtn"
-                        routerLink="/jobs/suspended"
-                        routerLinkActive="active">
-                    <div class="title">Sospesi</div>
-                    <div class="blue-number bage-number">{{jobCounters.suspended.active}}</div>
-                </a>
-            </div>
-        </div>
-    </div>
+<div class="home-top">
+    <img class="home-logo" src="assets/logo_collini.png" alt="Collini" />
+
+    <form class="home-search" role="search" (ngSubmit)="searchCustomer()">
+        <input type="search" class="form-control" name="cliente" [(ngModel)]="customer" placeholder="Cerca cliente"
+            aria-label="Cerca cliente" enterkeyhint="search" />
+        <button type="submit" class="btn btn-outline-dark" title="Cerca" aria-label="Cerca">
+            <i class="fa fa-search"></i>
+        </button>
+    </form>
+
+    <button type="button" class="btn btn-primary home-new" (click)="createJob()">
+        <i class="fas fa-plus"></i> Nuova richiesta
+    </button>
 </div>
+
+<app-today-activities (changed)="getJobCounters()"></app-today-activities>
+
+<nav class="home-tiles" aria-label="Gestione richieste">
+    <a class="home-tile" *ngFor="let tile of tiles" [routerLink]="tile.url">
+        <span class="title">{{tile.title}}</span>
+        <ng-container *ngIf="tile.counter && jobCounters[tile.counter] as count">
+            <span class="counter expired" *ngIf="count.expired && tile.expired">{{count.expired}} {{tile.expired}}</span>
+            <span class="counter active" *ngIf="count.active">{{count.active}} in corso</span>
+        </ng-container>
+    </a>
+</nav>
+
+<app-job-modal #jobModal></app-job-modal>

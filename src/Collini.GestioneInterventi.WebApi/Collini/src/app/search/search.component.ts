@@ -63,6 +63,13 @@ export class SearchComponent extends BaseComponent implements OnInit {
 
   ngOnInit() {
       console.log(this._router.url);
+      // "Cerca cliente" della Home: diventa il filtro della colonna Cliente, che si può togliere
+      const cliente: string = history.state?.cliente;
+      if (cliente) {
+          this.stateGridSearch.filter.filters = [
+              { logic: 'and', filters: [{ field: 'customerName', operator: 'contains', value: cliente }] }
+          ];
+      }
       this._readJobs();
   }
 

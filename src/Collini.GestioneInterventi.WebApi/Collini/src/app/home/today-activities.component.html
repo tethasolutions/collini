@@ -1,0 +1,21 @@
+<section class="today" *ngIf="activities.length" aria-labelledby="today-title">
+    <h5 id="today-title">I tuoi interventi di oggi ({{activities.length}})</h5>
+
+    <div class="today-list">
+        <article class="today-card" *ngFor="let activity of activities">
+            <button type="button" class="today-open" (click)="open(activity)">
+                <span class="time">{{activity.start | date: 'HH:mm'}} - {{activity.end | date: 'HH:mm'}}</span>
+                <span class="code">{{activity.commessa}}</span>
+                <span class="customer">{{customerName(activity)}}</span>
+                <span class="description" *ngIf="activity.description?.trim()">{{activity.description}}</span>
+                <!-- da PC bastano le scritte; da telefono sotto ci sono i pulsanti -->
+                <span class="contacts d-none d-md-block" *ngIf="activity.indirizzo">{{activity.indirizzo}}</span>
+                <span class="contacts d-none d-md-block" *ngIf="activity.telefono">{{activity.telefono}}</span>
+            </button>
+            <app-contact-actions class="d-md-none" [telephone]="activity.telefono" [address]="activity.indirizzo">
+            </app-contact-actions>
+        </article>
+    </div>
+</section>
+
+<app-activity-modal #activityModal></app-activity-modal>

@@ -88,7 +88,9 @@ export class ActivitiesService {
                             operatorId: dataItem.operatorId,
                             cliente: dataItem.customerName,
                             commessa: dataItem.jobCode,
-                            status: dataItem.status
+                            status: dataItem.status,
+                            telefono: dataItem.customerTelephone,
+                            indirizzo: dataItem.customerAddress
                         }
                     ));
 

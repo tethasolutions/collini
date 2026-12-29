@@ -126,3 +126,8 @@ Vecchio e nuovo vanno fotografati nello stesso momento: contatori e scadenze dip
 ### Pulsanti delle finestre su telefono
 - Una riga sola. Intervento: ANNULLA, Nuova segnalazione, "⋯" (Elimina, Duplica, SALVA e PREV, SALVA e PAGATO), SALVA.
 - Un pulsante nuovo nella finestra intervento da mettere sotto "⋯" va marcato `azione-altro`.
+
+### Nuova Home (fatta)
+- Cerca cliente (apre Ricerca filtrata), Nuova richiesta, "I tuoi interventi di oggi" (solo assegnati e da fare; assente se vuoto), riquadri compatti con contatori a parole.
+- Tolti i riquadri "Calendario Interventi" e "Ricerca" (restano nel menu).
+- Prova: `scripts/home-ui.js` (interventi simulati).

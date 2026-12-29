@@ -1,0 +1,70 @@
+.today {
+    margin-bottom: 24px;
+}
+
+.today-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 10px;
+}
+
+.today-card {
+    display: flex;
+    flex-direction: column;
+    padding: 12px 14px;
+    border: 1px solid var(--collini-line);
+    border-left: 6px solid var(--collini-orange);
+    border-radius: 8px;
+    background: #fff;
+}
+
+.today-open {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    justify-content: space-between;
+    gap: 2px 8px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--collini-graphite);
+    text-align: left;
+
+    > span {
+        flex-basis: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    > .time,
+    > .code {
+        flex-basis: auto;
+    }
+
+    .time {
+        font-weight: bold;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .code {
+        color: #5c5855;
+        font-size: .85rem;
+    }
+
+    .customer {
+        font-size: 1.05rem;
+        font-weight: 600;
+    }
+
+    .description {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+    }
+
+    .contacts {
+        color: #5c5855;
+        font-size: .9rem;
+    }
+}

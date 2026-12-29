@@ -1,66 +1,98 @@
-// riquadri della stessa riga alti uguali
-[class*="col-md-4"] {
+.home-top {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
 }
 
-.dashboardBtn {
-    flex: 1 0 auto;
-    // contiene i contatori affiancati (float)
-    display: flow-root;
-    width: 100%;
-    margin: 12px 0;
-    padding: 25px;
-    text-align: left;
+.home-logo {
+    width: 160px;
+    margin-right: auto;
+}
+
+.home-search {
+    display: flex;
+    flex: 0 1 420px;
+    gap: 8px;
+
+    .btn {
+        min-width: 48px;
+    }
+}
+
+.home-search .form-control,
+.home-search .btn,
+.home-new {
+    min-height: 46px;
+}
+
+.home-tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.home-tile {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 4px 10px;
+    min-height: 72px;
+    padding: 12px 14px;
+    border: 1px solid transparent;
+    border-radius: 8px;
     background: var(--collini-surface);
+    color: var(--collini-graphite);
+    text-decoration: none;
 
     &:hover {
         border-color: var(--collini-orange);
     }
+
+    .title {
+        flex-basis: 100%;
+        font-weight: bold;
+    }
 }
 
-.dashboardBtn .title {
-    font-weight: bold;
-    font-size: 1.2em;
-    padding-bottom: 20px;
-}
-
-.home-logo img {
-    max-width: 100%;
-    height: auto;
-}
-
-.bage-number {
-    float: left;
-    padding: 2px 8px;
-    border-radius: 15px;
-    margin: 0 1px;
-    color: white;
-    font-weight: bold;
+.counter {
+    font-size: .9rem;
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
 }
 
-.blue-number {
-    background-color: #0d6efd;
+.expired {
+    color: #b02a37;
 }
 
-.red-number {
-    background-color: #dc3545;
+.active {
+    color: #0a58ca;
+}
+
+@media (min-width: 768px) {
+    .home-tiles {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 992px) {
+    .home-tiles {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
 }
 
 @media (max-width: 767.98px) {
-    .home-logo img {
-        width: 140px;
+    .home-logo {
+        display: none;
     }
 
-    .dashboardBtn {
-        margin: 6px 0;
-        padding: 14px;
-        white-space: normal;
+    .home-top {
+        margin: 10px 0 16px;
     }
 
-    .dashboardBtn .title {
-        font-size: 1rem;
-        padding-bottom: 10px;
+    .home-search,
+    .home-new {
+        flex: 1 1 100%;
     }
 }

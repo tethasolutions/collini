@@ -7,6 +7,7 @@ import { LoaderComponent } from './shared/loader.component';
 import { ValidationMessageComponent } from './shared/validation-message.component';
 import { UsersComponent } from './security/users.component';
 import { HomeComponent } from './home/home.component';
+import { TodayActivitiesComponent } from './home/today-activities.component';
 import { LoginComponent } from './security/login.component';
 import { LogoutComponent } from './security/logout.component';
 import { UserModalComponent } from './security/user-modal.component';
@@ -95,6 +96,7 @@ registerLocaleData(localeIt, 'it', localeExtraIt);
         LoaderComponent,
         ValidationMessageComponent,
         HomeComponent,
+        TodayActivitiesComponent,
         UsersComponent,
         LoginComponent,
         LogoutComponent,
