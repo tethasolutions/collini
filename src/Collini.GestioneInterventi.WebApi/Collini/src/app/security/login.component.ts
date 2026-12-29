@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { BaseComponent } from '../shared/base.component';
 import { Credentials } from '../services/security/models';
 import { SecurityService } from '../services/security/security.service';
+import { UserService } from '../services/security/user.service';
 import { Router } from '@angular/router';
 import { finalize, tap } from 'rxjs';
 
@@ -19,7 +20,8 @@ export class LoginComponent extends BaseComponent {
 
     constructor(
         private readonly _security: SecurityService,
-        private readonly _router: Router
+        private readonly _router: Router,
+        readonly userService: UserService
     ) {
         super();
     }

@@ -131,3 +131,8 @@ Vecchio e nuovo vanno fotografati nello stesso momento: contatori e scadenze dip
 - Cerca cliente (apre Ricerca filtrata), Nuova richiesta, "I tuoi interventi di oggi" (solo assegnati e da fare; assente se vuoto), riquadri compatti con contatori a parole.
 - Tolti i riquadri "Calendario Interventi" e "Ricerca" (restano nel menu).
 - Prova: `scripts/home-ui.js` (interventi simulati).
+
+### Sessione: scade dopo 8 ore di inattività
+- **Prima di pubblicare o avviare il nuovo backend** applicare la migrazione `UltimaAttivitaUtente` (`sessione-8-ore.sql` o `dotnet ef database update`), altrimenti il login va in errore.
+- Contata per utente su tutti i dispositivi. Al primo avvio tutti rifanno il login.
+- Ore modificabili con `Collini:SessionIdleHours` in appsettings (predefinito 8, non serve aggiungerlo).

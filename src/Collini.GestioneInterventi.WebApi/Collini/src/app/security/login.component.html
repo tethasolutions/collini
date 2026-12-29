@@ -11,6 +11,10 @@
             <img class="login-logo" src="assets/logo_collini.png" width="210" height="130" alt="Collini" />
             <h1>Area riservata</h1>
 
+            <div class="alert alert-warning" role="status" *ngIf="userService.sessionExpired">
+                Sessione scaduta, accedi di nuovo
+            </div>
+
             <label for="userName">Nome utente</label>
             <input class="form-control" type="text" [(ngModel)]="credentials.userName" name="userName" required
                 id="userName" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" />

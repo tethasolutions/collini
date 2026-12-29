@@ -35,7 +35,11 @@ export class ResponseInterceptor implements HttpInterceptor {
     private _manageHttpError(error: HttpErrorResponse) {
         switch (error.status) {
             case 401:
-                this._userService.hasUser && this._userService.removeUser();
+                // l'avviso lo mostra la pagina di login: all'avvio dell'app le notifiche non esistono ancora
+                if (this._userService.hasUser()) {
+                    this._userService.removeUser();
+                    this._userService.sessionExpired = true;
+                }
                 this._router.navigateByUrl('/login');
                 return true;
             case 500:

@@ -13,6 +13,7 @@ public interface ISecurityContext : IDisposable
     Task ChangeUserName(string userName);
     bool VerifyPassword(string password);
     Task GenerateUniqueAccessToken();
+    Task StartSession(TimeSpan maxIdle);
     Task HashPasswordWithUniqueSalt(string password);
     Task EnsureUserNameIsUnique(string userName);
     void ChangeName(string? name, string? surname);
@@ -81,6 +82,20 @@ public class SecurityContext : ISecurityContext
                 .AnyAsync(e => e.AccessToken == user.AccessToken);
 
         } while (exists);
+    }
+
+    public async Task StartSession(TimeSpan maxIdle)
+    {
+        var now = DateTimeOffset.UtcNow;
+
+        // sessione scaduta: il vecchio codice non deve più valere.
+        // Se è ancora valida resta lo stesso, così gli altri dispositivi restano collegati.
+        if (user.IsSessionExpired(maxIdle, now))
+        {
+            await GenerateUniqueAccessToken();
+        }
+
+        user.LastActivityAt = now;
     }
 
     public bool VerifyPassword(string password)

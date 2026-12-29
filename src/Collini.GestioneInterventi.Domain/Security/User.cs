@@ -14,11 +14,18 @@ public class User : BaseEntity
     public string? ColorHex { get; set; }
     public string? Name { get; set; }
     public string? Surname { get; set; }
+    /// <summary>Ultima richiesta autenticata; vuoto = sessione scaduta.</summary>
+    public DateTimeOffset? LastActivityAt { get; set; }
     
     public ICollection<Activity> Activities { get; set; }
 
     public User()
     {
         Activities = new List<Activity>();
+    }
+
+    public bool IsSessionExpired(TimeSpan maxIdle, DateTimeOffset now)
+    {
+        return LastActivityAt == null || now - LastActivityAt >= maxIdle;
     }
 }

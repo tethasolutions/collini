@@ -3,6 +3,7 @@ using AutoMapper;
 using Collini.GestioneInterventi.Application.Security.DTOs;
 using Collini.GestioneInterventi.Dal;
 using Collini.GestioneInterventi.Domain.Security;
+using Collini.GestioneInterventi.Framework.Configuration;
 using Collini.GestioneInterventi.Framework.Exceptions;
 using Collini.GestioneInterventi.Framework.Extensions;
 using Collini.GestioneInterventi.Framework.Session;
@@ -30,13 +31,15 @@ public class SecurityService : ISecurityService
     private readonly IMapper mapper;
     private readonly IColliniSession session;
     private readonly ISecurityContextFactory securityContextFactory;
+    private readonly IColliniConfiguration configuration;
         
     public SecurityService(
         IRepository<User> userRepository,
         IColliniDbContext dbContext,
         IMapper mapper,
         IColliniSession session,
-        ISecurityContextFactory securityContextFactory
+        ISecurityContextFactory securityContextFactory,
+        IColliniConfiguration configuration
     )
     {
         this.userRepository = userRepository;
@@ -44,6 +47,7 @@ public class SecurityService : ISecurityService
         this.mapper = mapper;
         this.session = session;
         this.securityContextFactory = securityContextFactory;
+        this.configuration = configuration;
     }
 
     public IQueryable<UserReadModel> Query()
@@ -58,7 +62,15 @@ public class SecurityService : ISecurityService
         const string errorMessage = "Nome utente o password non validi.";
         var passwordVerified = false;
         var user = await ExecuteOnUser(e => e.UserName == userName,
-            context => Task.FromResult(passwordVerified = context.VerifyPassword(password)),
+            async context =>
+            {
+                passwordVerified = context.VerifyPassword(password);
+
+                if (passwordVerified)
+                {
+                    await context.StartSession(TimeSpan.FromHours(configuration.SessionIdleHours));
+                }
+            },
             errorMessage
         );
 

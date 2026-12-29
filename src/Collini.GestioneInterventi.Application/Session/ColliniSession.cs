@@ -1,6 +1,7 @@
 ﻿using Collini.GestioneInterventi.Dal;
 using Collini.GestioneInterventi.Domain;
 using Collini.GestioneInterventi.Domain.Security;
+using Collini.GestioneInterventi.Framework.Configuration;
 using Collini.GestioneInterventi.Framework.Session;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -59,6 +60,22 @@ public class ColliniSession : IColliniSession
         if (user == null)
         {
             return null;
+        }
+
+        var configuration = serviceProvider.GetRequiredService<IColliniConfiguration>();
+        var now = DateTimeOffset.UtcNow;
+
+        if (user.IsSessionExpired(TimeSpan.FromHours(configuration.SessionIdleHours), now))
+        {
+            return null;
+        }
+
+        // al massimo una scrittura al minuto per utente
+        if (now - user.LastActivityAt >= TimeSpan.FromMinutes(1))
+        {
+            await Query<User>()
+                .Where(e => e.Id == user.Id)
+                .ExecuteUpdateAsync(e => e.SetProperty(u => u.LastActivityAt, now));
         }
 
         var rivendellUser = new ColliniUser(user.Id, user.Role, user.Enabled, user.AccessToken, user.Salt,

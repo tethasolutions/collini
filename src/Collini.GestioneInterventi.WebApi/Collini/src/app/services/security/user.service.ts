@@ -11,6 +11,8 @@ export class UserService {
     private _currentUser: User = null;
 
     readonly userChanged = this._userChanged.asObservable();
+    /** l'ultima uscita è dovuta al server che non accetta più il codice di accesso */
+    sessionExpired = false;
 
     constructor(
         private readonly _storage: StorageService
@@ -33,6 +35,7 @@ export class UserService {
 
     setUser(user: User) {
         this._removeUser();
+        this.sessionExpired = false;
 
         user = User.build(user);
 

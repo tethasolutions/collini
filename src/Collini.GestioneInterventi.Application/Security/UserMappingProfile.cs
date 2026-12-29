@@ -16,6 +16,7 @@ public class UserMappingProfile : Profile
             .Ignore(x => x.AccessToken)
             .Ignore(x => x.PasswordHash)
             .Ignore(x => x.Salt)
+            .Ignore(x => x.LastActivityAt)
             .Ignore(x => x.Activities);
 
         CreateMap<User, UserReadModel>();
