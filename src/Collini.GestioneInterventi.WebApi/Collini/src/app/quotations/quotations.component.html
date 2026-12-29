@@ -9,32 +9,38 @@
         </button>
     </div> -->
 </div>
-<kendo-grid [data]="dataQuotations" [pageSize]="stateGridQuotations.take" 
+<kendo-grid class="grid-cards" [data]="dataQuotations" [pageSize]="stateGridQuotations.take" 
             [skip]="stateGridQuotations.skip" [sort]="stateGridQuotations.sort" 
             [filter]="stateGridQuotations.filter"
             [group]="stateGridQuotations.group" filterable="menu" 
             [sortable]="true" [pageable]="true" scrollable="none"
             (dataStateChange)="dataStateChange($event)">
-    <kendo-grid-column field="expired" [sortable]="false" [filterable]="false" title=" " width="25px">
+    <kendo-grid-column field="expired" class="col-barra" headerClass="col-barra" [sortable]="false" [filterable]="false" title=" " width="25px">
         <ng-template kendoGridCellTemplate let-dataItem>
             <div *ngIf="!dataItem.expired && dataItem.status != 1" class="job-active">&nbsp;</div>
             <div *ngIf="dataItem.expired && dataItem.status != 1" class="job-expired">&nbsp;</div>
             <div *ngIf="dataItem.status == 1" class="job-success">&nbsp;</div>
         </ng-template>
     </kendo-grid-column>
-    <kendo-grid-column field="jobCode" title="Richiesta"></kendo-grid-column>
-    <kendo-grid-column field="jobDate" title="Data richiesta" filter="date" format="{0:d}"></kendo-grid-column>
-    <kendo-grid-column field="createdOn" title="Data prev." filter="date" format="{0:d}"></kendo-grid-column>
-    <kendo-grid-column field="customerName" title="Cliente"></kendo-grid-column>
-    <kendo-grid-column field="customerContacts" title="Contatti"></kendo-grid-column>
-    <kendo-grid-column field="activityStart" title="Intervento" filter="date">
+    <kendo-grid-column field="jobCode" class="col-progr" headerClass="col-progr" title="Richiesta"></kendo-grid-column>
+    <kendo-grid-column field="jobDate" class="col-data" headerClass="col-data" title="Data richiesta" filter="date" format="{0:d}"></kendo-grid-column>
+    <kendo-grid-column field="createdOn" class="col-data-prev" headerClass="col-data-prev" title="Data prev." filter="date" format="{0:d}"></kendo-grid-column>
+    <kendo-grid-column field="customerName" class="col-cliente" headerClass="col-cliente" title="Cliente"></kendo-grid-column>
+    <kendo-grid-column field="customerContacts" class="col-telefono" headerClass="col-telefono" title="Contatti">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                <span class="d-none d-md-inline">{{dataItem.customerContacts}}</span>
+                <app-contact-actions class="d-md-none" [telephone]="dataItem.customerContacts" (dblclick)="$event.stopPropagation()"></app-contact-actions>
+            </ng-template>
+        </kendo-grid-column>
+    <kendo-grid-column field="activityStart" class="col-intervento" headerClass="col-intervento" title="Intervento" filter="date">
         <ng-template kendoGridCellTemplate let-dataItem>
+            <span class="senza-dati" *ngIf="!dataItem.activityStart"></span>
             {{dataItem.activityStart | date : "dd/MM/yyyy"}}<br/>
             {{dataItem.activityStart | date : "HH:mm"}} - {{dataItem.activityEnd | date : "HH:mm"}}<br/>
             {{dataItem.activityOperator}}
         </ng-template>
     </kendo-grid-column>
-    <kendo-grid-column field="status" title="Stato" [width]="1" filter="numeric">
+    <kendo-grid-column field="status" class="col-stato" headerClass="col-stato" title="Stato" [width]="1" filter="numeric">
         <ng-template kendoGridFilterMenuTemplate let-column="column" let-filter="filter"
             let-filterService="filterService">
             <app-multiselect-grid-column-filter [column]="column" [filter]="filter" [filterService]="filterService"
@@ -45,7 +51,7 @@
             {{dataItem.status | quotationStatus}}
         </ng-template>
     </kendo-grid-column>
-    <kendo-grid-column field="number" [sortable]="false" [filterable]="false" title=" " width="150px">
+    <kendo-grid-column field="number" class="col-azioni" headerClass="col-azioni" [sortable]="false" [filterable]="false" title=" " width="150px">
         <ng-template kendoGridCellTemplate let-dataItem>
             <div class="d-flex flex-wrap gap-1 justify-content-center">
                 <button class="btn btn-primary btn-sm grid-action-button" title="Note" (click)="viewLastNote(dataItem)">

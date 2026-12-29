@@ -30,6 +30,7 @@ import { NoteModalComponent } from '../note-modal/note-modal.component';
 
 import { enumNames } from '../shared/enum-names';
 import { JobStatusPipe } from '../pipes/job-status.pipe';
+import { ViewportService } from '../services/common/viewport.service';
 
 @Component({
     selector: 'app-jobs-active',
@@ -76,7 +77,8 @@ export class JobsActiveComponent extends BaseComponent implements OnInit {
         private readonly _router: Router,
         private readonly _quotationsService: QuotationsService,
         private readonly _ordersService: OrdersService,
-        private readonly _activitiesService: ActivitiesService
+        private readonly _activitiesService: ActivitiesService,
+        readonly viewport: ViewportService
     ) {
         super();
     }

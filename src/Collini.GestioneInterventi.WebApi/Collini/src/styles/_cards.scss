@@ -1,0 +1,182 @@
+// Sotto i 768px le righe delle griglie .grid-cards diventano schede.
+// È la stessa griglia Kendo ridisegnata: filtri, ordinamenti, pagine e pulsanti restano.
+// Ogni colonna porta una classe col-*, usata qui per ordine ed etichette.
+@media (max-width: 767.98px) {
+    // il menu dei filtri si apre sotto l'intestazione, ma sempre dentro lo schermo
+    .k-animation-container:has(.k-filter-menu) {
+        left: 8px !important;
+    }
+
+    .grid-cards.k-grid {
+        width: 100%;
+        border: 0;
+        background: transparent;
+
+        .k-grid-table,
+        .k-table-thead,
+        .k-table-tbody {
+            display: block;
+            width: 100% !important;
+        }
+
+        colgroup {
+            display: none;
+        }
+
+        // intestazioni: una striscia di "ordina e filtra" che scorre di lato
+        .k-table-thead tr {
+            display: flex;
+            overflow-x: auto;
+            border: 1px solid var(--collini-line);
+            border-radius: 8px;
+        }
+
+        .k-table-thead th {
+            display: block;
+            flex: none;
+            min-width: 112px;
+            height: 44px;
+            padding-block: 8px;
+            vertical-align: middle;
+            border-width: 0 1px 0 0;
+        }
+
+        .k-table-thead th.col-barra,
+        .k-table-thead th.col-azioni {
+            display: none;
+        }
+
+        .k-table-tbody tr.k-table-row:not(.k-grid-norecords) {
+            position: relative;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            margin-top: 10px;
+            padding: 8px 10px 8px 18px;
+            overflow: hidden;
+            border: 1px solid var(--collini-line);
+            border-radius: 10px;
+            background: #fff;
+
+            > td.k-table-td {
+                order: 10;
+                flex: 1 1 100%;
+                min-width: 0;
+                padding: 3px 0;
+                border: 0;
+                white-space: normal;
+                overflow-wrap: anywhere;
+            }
+
+            // barra di stato (o colore operatore) sul bordo sinistro
+            > td.col-barra {
+                position: absolute !important;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                width: 8px;
+                padding: 0 !important;
+
+                div {
+                    height: 100%;
+                }
+            }
+
+            > td.col-cliente {
+                order: 1;
+                font-size: 1.05rem;
+                font-weight: 600;
+            }
+
+            > td.col-progr,
+            > td.col-numero {
+                order: 2;
+                flex: 1 1 50%;
+            }
+
+            > td.col-data,
+            > td.col-data-prev,
+            > td.col-data-ordine,
+            > td.col-inizio {
+                order: 2;
+                flex: 1 1 50%;
+            }
+
+            > td.col-indirizzo { order: 3; }
+            > td.col-telefono { order: 4; }
+            > td.col-fornitore { order: 5; }
+            > td.col-categoria { order: 6; color: #5c5855; }
+            > td.col-descrizione { order: 7; }
+
+            > td.col-azioni {
+                order: 20;
+                padding-top: 8px;
+
+                > div {
+                    width: auto !important;
+                    justify-content: flex-start !important;
+                    gap: 8px !important;
+                }
+
+                .btn {
+                    min-width: 46px;
+                    min-height: 46px;
+                    margin: 0;
+                }
+            }
+
+            // etichette dove il solo valore non basta
+            > td[class*="col-"]::before {
+                color: #5c5855;
+                font-size: .8rem;
+                font-weight: 400;
+            }
+
+            > td.col-progr::before { content: "Richiesta "; }
+            > td.col-numero::before { content: "Ordine n. "; }
+            > td.col-data::before { content: "Del "; }
+            > td.col-data-prev::before { content: "Preventivo del "; }
+            > td.col-data-ordine::before { content: "Ordine del "; }
+            > td.col-inizio::before { content: "Inizio "; }
+            > td.col-fornitore::before { content: "Fornitore "; }
+            > td.col-operatore::before { content: "Operatore "; }
+            > td.col-stato::before { content: "Stato "; }
+            > td.col-intervento::before { content: "Intervento"; display: block; }
+            > td.col-ultimo-prev::before { content: "Ultimo preventivo"; display: block; }
+            > td.col-ultimo-ordine::before { content: "Ultimo ordine"; display: block; }
+            > td.col-ultimo-interv::before { content: "Ultimo intervento"; display: block; }
+
+            > td.col-ultimo-prev,
+            > td.col-ultimo-ordine,
+            > td.col-ultimo-interv {
+                flex: 1 1 33%;
+                font-size: .85rem;
+            }
+
+            > td:has(> .senza-dati) {
+                display: none;
+            }
+
+            .contact {
+                margin: 0;
+            }
+
+            > td.col-intervento p {
+                margin: 0;
+            }
+
+            // descrizioni lunghe: 4 righe, il testo intero è in "Modifica"
+            .testo-breve {
+                display: -webkit-box;
+                max-height: 6em;
+                overflow: hidden;
+                -webkit-box-orient: vertical;
+                -webkit-line-clamp: 4;
+
+                p {
+                    margin: 0;
+                }
+            }
+        }
+    }
+}

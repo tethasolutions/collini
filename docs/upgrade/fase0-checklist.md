@@ -115,3 +115,10 @@ Vecchio e nuovo vanno fotografati nello stesso momento: contatori e scadenze dip
 - Intervento su telefono: "Chiama" e "Mappe" (`shared/contact-actions`). Backend: `customerTelephone` e `customerAddress` in ActivityViewModel.
 - Pubblicare insieme backend e frontend: senza il backend nuovo i pulsanti non compaiono.
 - Prova: `scripts/fase3-ui.js`.
+
+### Fase 4: elenchi a schede (fatta)
+- Sotto 768px Richieste, Interventi, Preventivi, Ordini e Ricerca sono schede: stessa griglia Kendo, stile in `styles/_cards.scss`.
+- Ogni colonna ha una classe `col-*`: una colonna nuova deve averla (`class` e `headerClass`).
+- Telefono e indirizzo con "Chiama" e "Mappe" (non in Interventi: stanno nel nome cliente).
+- Clienti, Fornitori, Utenti restano griglie che scorrono.
+- Prova: `scripts/fase4-ui.js`.

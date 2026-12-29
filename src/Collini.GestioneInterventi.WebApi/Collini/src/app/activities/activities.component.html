@@ -3,29 +3,33 @@
         <h3>Interventi</h3>
     </div>
 </div>
-<kendo-grid [data]="dataActivities" [pageSize]="stateGridActivities.take" 
+<kendo-grid class="grid-cards" [data]="dataActivities" [pageSize]="stateGridActivities.take" 
             [skip]="stateGridActivities.skip" [sort]="stateGridActivities.sort" 
             [filter]="stateGridActivities.filter"
             [group]="stateGridActivities.group" filterable="menu" 
             [sortable]="true" [pageable]="true" scrollable="none"
             (dataStateChange)="dataStateChange($event)">
-    <kendo-grid-column field="expired" [sortable]="false" [filterable]="false" title=" " width="25px">
+    <kendo-grid-column field="expired" class="col-barra" headerClass="col-barra" [sortable]="false" [filterable]="false" title=" " width="25px">
         <ng-template kendoGridCellTemplate let-dataItem>
             <div *ngIf="!dataItem.expired && dataItem.status != 1" class="job-active">&nbsp;</div>
             <div *ngIf="dataItem.expired && dataItem.status != 1" class="job-expired">&nbsp;</div>
             <div *ngIf="dataItem.status == 1" class="job-success">&nbsp;</div>
         </ng-template>
     </kendo-grid-column>
-    <kendo-grid-column field="start" title="Inizio" filter="date">
+    <kendo-grid-column field="start" class="col-inizio" headerClass="col-inizio" title="Inizio" filter="date">
         <ng-template kendoGridCellTemplate let-dataItem>
             {{dataItem.start | date: 'dd/MM/yyyy HH:mm'}}
         </ng-template>
     </kendo-grid-column>
-    <kendo-grid-column field="jobCode" title="Richiesta"></kendo-grid-column>
-    <kendo-grid-column field="customerName" title="Cliente"></kendo-grid-column>
-    <kendo-grid-column field="operator" title="Operatore"></kendo-grid-column>
-    <kendo-grid-column field="description" title="Descrizione"></kendo-grid-column>
-    <kendo-grid-column field="status" title="Stato">
+    <kendo-grid-column field="jobCode" class="col-progr" headerClass="col-progr" title="Richiesta"></kendo-grid-column>
+    <kendo-grid-column field="customerName" class="col-cliente" headerClass="col-cliente" title="Cliente"></kendo-grid-column>
+    <kendo-grid-column field="operator" class="col-operatore" headerClass="col-operatore" title="Operatore"></kendo-grid-column>
+    <kendo-grid-column field="description" class="col-descrizione" headerClass="col-descrizione" title="Descrizione">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                <div class="testo-breve">{{dataItem.description}}</div>
+            </ng-template>
+        </kendo-grid-column>
+    <kendo-grid-column field="status" class="col-stato" headerClass="col-stato" title="Stato">
         <ng-template kendoGridFilterMenuTemplate let-column="column" let-filter="filter"
             let-filterService="filterService">
             <app-multiselect-grid-column-filter [column]="column" [filter]="filter" [filterService]="filterService"
@@ -36,7 +40,7 @@
             {{dataItem.status | activityStatus}}
         </ng-template>
     </kendo-grid-column>
-    <kendo-grid-column field="number" [sortable]="false" [filterable]="false" title=" ">
+    <kendo-grid-column field="number" class="col-azioni" headerClass="col-azioni" [sortable]="false" [filterable]="false" title=" ">
         <ng-template kendoGridCellTemplate let-dataItem>
             <div class="d-flex flex-wrap gap-1 justify-content-center">
                 <button class="btn btn-primary btn-sm grid-action-button" title="Note" (click)="viewLastNote(dataItem)">

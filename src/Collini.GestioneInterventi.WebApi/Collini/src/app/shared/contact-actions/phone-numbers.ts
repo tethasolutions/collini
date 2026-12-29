@@ -12,7 +12,7 @@ export interface PhoneNumber {
 export function extractPhoneNumbers(text: string): PhoneNumber[] {
     const result: PhoneNumber[] = [];
     // tratti di sole cifre e separatori
-    const chunks = (text || '').match(/\+?\d(?:[ .\-\/]*\d)*/g) || [];
+    const chunks = (text || '').replace(/\S+@\S+/g, ' ').match(/\+?\d(?:[ .\-\/]*\d)*/g) || [];
 
     for (const chunk of chunks) {
         // alternati: gruppo di cifre, separatore, gruppo di cifre...
