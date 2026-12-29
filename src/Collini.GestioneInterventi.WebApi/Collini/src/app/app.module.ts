@@ -52,6 +52,7 @@ import { JobsActiveComponent } from './jobs-active/jobs-active.component';
 import { JobModalComponent } from './job-modal/job-modal.component';
 import { CalendarComponent } from './calendar/calendar.component';
 import { ActivityModalComponent } from './activity-modal/activity-modal.component';
+import { ContactActionsComponent } from './shared/contact-actions/contact-actions.component';
 import { ActivitiesService } from './services/activities.service';
 import { NotesService } from './services/notes.service';
 import { NotesModalComponent } from './notes-modal/notes-modal.component';
@@ -113,6 +114,7 @@ registerLocaleData(localeIt, 'it', localeExtraIt);
         OrderModalComponent,
         CalendarComponent,
         ActivityModalComponent,
+        ContactActionsComponent,
         ActivitiesComponent,
         CopyActivityModalComponent,
         NotesModalComponent,

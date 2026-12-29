@@ -14,6 +14,8 @@ export class ActivityModel {
     jobId: number;
     notes: NoteModel[];
     customerName: string;
+    customerTelephone: string;
+    customerAddress: string;
     jobCode: string;
     jobDescription: string;
     hasNotes: boolean;

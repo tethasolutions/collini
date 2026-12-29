@@ -20,6 +20,8 @@ namespace Collini.GestioneInterventi.Application.Activities.DTOs
         public string? JobCode { get; set; }
         public string? JobDescription { get; set; }
         public string? CustomerName { get; set; }
+        public string? CustomerTelephone { get; set; }
+        public string? CustomerAddress { get; set; }
         public bool HasNotes { get; set; }
     }
 }

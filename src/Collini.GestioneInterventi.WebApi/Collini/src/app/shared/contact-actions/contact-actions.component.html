@@ -1,0 +1,14 @@
+<div class="contact" *ngIf="address?.trim()">
+    <span>{{address}}</span>
+    <a class="btn btn-outline-dark" [href]="mapsUrl" target="_blank" rel="noopener">
+        <i class="fas fa-location-dot"></i> Mappe
+    </a>
+</div>
+<div class="contact" *ngIf="telephone?.trim()">
+    <span>{{telephone}}</span>
+    <span class="calls">
+        <a class="btn btn-success" *ngFor="let number of numbers" [href]="'tel:' + number.value">
+            <i class="fas fa-phone"></i> {{numbers.length > 1 ? number.label : 'Chiama'}}
+        </a>
+    </span>
+</div>

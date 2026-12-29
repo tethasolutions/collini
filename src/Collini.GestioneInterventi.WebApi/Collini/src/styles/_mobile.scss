@@ -5,8 +5,97 @@
         padding-bottom: calc(64px + env(safe-area-inset-bottom));
     }
 
+    // maschere a schermo intero, con i pulsanti sempre raggiungibili in basso
+    .k-window-wrapper {
+        overflow: hidden;
+
+        kendo-window.k-window {
+            top: 0 !important;
+            left: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            margin: 0;
+            border: 0;
+            border-radius: 0;
+        }
+
+        .k-window-titlebar .k-window-titlebar-actions button {
+            min-width: 44px;
+            min-height: 44px;
+        }
+
+        .k-window-content {
+            padding-bottom: 0;
+        }
+
+        .k-window-content .text-right.mt-5 {
+            position: sticky;
+            bottom: 0;
+            z-index: 2;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px !important;
+            padding: 10px 0 calc(10px + env(safe-area-inset-bottom));
+            border-top: 1px solid var(--collini-line);
+            background: #fff;
+
+            .btn {
+                flex: 1 1 auto;
+                font-size: .85rem;
+                min-height: 44px;
+                margin: 0 !important;
+            }
+
+            // il salvataggio a tutta larghezza
+            .btn[type=submit] {
+                flex-basis: 100%;
+                min-height: 52px;
+                font-weight: 600;
+            }
+        }
+    }
+
     .calendar-interventi {
         margin-top: 8px;
         height: calc(100dvh - 76px - env(safe-area-inset-bottom)) !important;
+
+        // il periodo mostrato deve stare sulla riga delle frecce
+        .k-nav-current {
+            padding-inline: 4px;
+            font-size: .85rem;
+        }
+
+        // colonna delle ore stretta; con la disposizione fissa i giorni in più
+        // scorrono nel loro riquadro invece di allargare la tabella
+        table.k-scheduler-layout {
+            table-layout: fixed;
+            width: 100%;
+
+            > tbody > tr > td:first-child {
+                width: 62px;
+            }
+        }
+
+        .k-scheduler-times,
+        .k-scheduler-times .k-scheduler-table {
+            width: 62px;
+        }
+
+        // due righe piccole: se l'intestazione si alza, il piede viene tagliato
+        .k-scheduler-times .k-scheduler-times-all-day {
+            white-space: normal;
+            font-size: .65rem;
+            line-height: 1;
+        }
+
+        // settimana: giorni leggibili, il resto si raggiunge scorrendo di lato
+        .k-scheduler-weekview {
+            .k-scheduler-header-wrap .k-scheduler-table,
+            .k-scheduler-header-all-day,
+            .k-scheduler-content .k-scheduler-table {
+                min-width: 630px;
+            }
+        }
     }
 }

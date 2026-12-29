@@ -36,6 +36,10 @@ namespace Collini.GestioneInterventi.Application.Activities
                     ((y.Job.Customer.Telephone != null) ? " - Tel: " + y.Job.Customer.Telephone : "") +
                     ((y.Job.CustomerAddress != null) ? " - " + y.Job.CustomerAddress.StreetAddress + " " + y.Job.CustomerAddress.City : ""))
                     : (y.Job.Customer.CompanyName + " " + y.Job.Customer.Surname + " " + y.Job.Customer.Name))
+                .MapMember(x => x.CustomerTelephone, y => y.Job.Customer.Telephone)
+                .MapMember(x => x.CustomerAddress, y => (y.Job.CustomerAddress != null)
+                    ? y.Job.CustomerAddress.StreetAddress + " " + y.Job.CustomerAddress.City
+                    : null)
                 .MapMember(x => x.HasNotes, y => y.Job.Notes.Count > 0 ? y.Job.Notes.FirstOrDefault().Attachments.Count > 0 : false);
 
             CreateMap<User, CalendarResourceViewModel>()

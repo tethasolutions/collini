@@ -8,6 +8,7 @@ import { ActivityModalComponent } from '../activity-modal/activity-modal.compone
 import { catchError, filter, map, switchMap, tap } from 'rxjs/operators';
 import { MessageBoxService } from '../services/common/message-box.service';
 import { ActivitiesService } from '../services/activities.service';
+import { ViewportService } from '../services/common/viewport.service';
 import { CalendarModel } from '../shared/models/calendar.model';
 import { ActivityStatusEnum } from '../shared/enums/activity-status.enum';
 
@@ -23,6 +24,8 @@ export class CalendarComponent extends BaseComponent implements OnInit {
 
     calendar = new CalendarModel();
     toolbarWidth: number;
+    // vista iniziale: 0 = Giorno, 1 = Settimana
+    readonly initialView: number;
 
     readonly status = ActivityStatusEnum;
 
@@ -50,9 +53,11 @@ export class CalendarComponent extends BaseComponent implements OnInit {
 
     constructor(
         private readonly _messageBox: MessageBoxService,
-        private readonly _activitiesService: ActivitiesService
+        private readonly _activitiesService: ActivitiesService,
+        viewport: ViewportService
     ) {
         super();
+        this.initialView = viewport.isPhone ? 0 : 1;
     }
 
     test(event: any) {

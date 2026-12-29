@@ -19,6 +19,8 @@
                     </button>
                 </div>
             </div>
+            <app-contact-actions class="d-md-none" *ngIf="options.jobId != null" [telephone]="options.customerTelephone"
+                [address]="options.customerAddress"></app-contact-actions>
             <div class="row" *ngIf="options.jobId != null">
                 <div class="col-md-12" [innerHTML]="options.jobDescription">
                 </div>

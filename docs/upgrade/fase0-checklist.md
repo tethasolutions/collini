@@ -102,3 +102,16 @@ Vecchio e nuovo vanno fotografati nello stesso momento: contatori e scadenze dip
 - Colori in `styles/_tokens.scss`, soglia telefono in `ViewportService` (767.98px).
 - Login ridisegnato, mostra password, pulsante bloccato durante l'accesso, `autocomplete` per i gestori password; menu nascosto nel login.
 - Prova: `scripts/login-ui.js` (risposte simulate).
+
+### Fase 2: menu, schede, Home (fatta)
+- Sotto 768px barra in basso (Richieste, Calendario, Ricerca, Altro); sopra, barra in alto con voce attiva sottolineata. Tolto il pulsante a hamburger.
+- Schede richieste su una riga scorrevole, quella attiva portata in vista.
+- Home a 2 colonne su telefono; Pagati senza contatori; "Calendario".
+- Prova: `scripts/navmobile.js`. Richieste su telefono: griglia ancora a 1400px che scorre nel riquadro (fase 4).
+
+### Fase 3: lavoro dell'operatore (fatta)
+- Calendario sotto 768px: apre in Giorno; Settimana con giorni larghi 90px che scorrono di lato.
+- Finestre a schermo intero su telefono, pulsanti fissi in basso.
+- Intervento su telefono: "Chiama" e "Mappe" (`shared/contact-actions`). Backend: `customerTelephone` e `customerAddress` in ActivityViewModel.
+- Pubblicare insieme backend e frontend: senza il backend nuovo i pulsanti non compaiono.
+- Prova: `scripts/fase3-ui.js`.
