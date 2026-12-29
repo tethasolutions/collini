@@ -81,3 +81,10 @@ Vecchio e nuovo vanno fotografati nello stesso momento: contatori e scadenze dip
 - Aggiunte 67 traduzioni.
 - `styles.scss`: ripristinata la misura degli interruttori (il tema 11 la dimezza).
 - Differenze visive residue: menu a tendina disabilitati/filtri con sfondo bianco e bordo invece che grigio pieno.
+
+### 19 → 20 (fatto)
+- Angular 20.3, Kendo 20.1.2, tema Bootstrap 12.2.3; TypeScript 5.8 e zone.js invariati.
+- Migrazione: `moduleResolution: bundler` in `tsconfig.json`, default degli schematics in `angular.json`.
+- Aggiunte 16 traduzioni.
+- Licenza: rimosso `kendo-ui-license.txt` (scaduto il 18/10/2025, aveva la precedenza). Ora vale `%AppData%\Telerik\telerik-license.txt`; ogni PC che compila deve averlo, poi `npm run kendo-license`. Da non committare.
+- Filtri, menu telefono, build produzione e sviluppo ok, 0 errori console; schermate invariate a parte data e ora.

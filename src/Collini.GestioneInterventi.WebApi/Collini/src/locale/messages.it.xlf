@@ -5238,6 +5238,87 @@
         <note priority="1" from="meaning">kendo.colorpicker.adaptiveCloseButtonTitle</note>
       </trans-unit>
 
+      <trans-unit id="5590695852945551148" datatype="html">
+        <source>Toggle options</source>
+        <target>Mostra o nascondi opzioni</target>
+        <note priority="1" from="meaning">kendo.splitbutton.toggleButtonLabel</note>
+      </trans-unit>
+      <trans-unit id="4536983508045755893" datatype="html">
+        <source>You removed this message.</source>
+        <target>Hai rimosso questo messaggio.</target>
+        <note priority="1" from="meaning">kendo.chat.deletedMessageSenderText</note>
+      </trans-unit>
+      <trans-unit id="126640703941476130" datatype="html">
+        <source>This message was removed by its sender.</source>
+        <target>Questo messaggio è stato rimosso dal mittente.</target>
+        <note priority="1" from="meaning">kendo.chat.deletedMessageReceiverText</note>
+      </trans-unit>
+      <trans-unit id="7612806143223508894" datatype="html">
+        <source>Speech to Text</source>
+        <target>Dettatura</target>
+        <note priority="1" from="meaning">kendo.chat.speechToTextButtonTitle</note>
+      </trans-unit>
+      <trans-unit id="8827294244418520880" datatype="html">
+        <source>Select files</source>
+        <target>Seleziona file</target>
+        <note priority="1" from="meaning">kendo.chat.fileSelectButtonTitle</note>
+      </trans-unit>
+      <trans-unit id="406556908892844416" datatype="html">
+        <source>Remove reply</source>
+        <target>Rimuovi risposta</target>
+        <note priority="1" from="meaning">kendo.chat.removeReplyTitle</note>
+      </trans-unit>
+      <trans-unit id="7215857334862552908" datatype="html">
+        <source>Remove file</source>
+        <target>Rimuovi file</target>
+        <note priority="1" from="meaning">kendo.chat.removeFileTitle</note>
+      </trans-unit>
+      <trans-unit id="9068610059251555896" datatype="html">
+        <source>Expand message</source>
+        <target>Espandi messaggio</target>
+        <note priority="1" from="meaning">kendo.chat.expandTitle</note>
+      </trans-unit>
+      <trans-unit id="6807214201451463072" datatype="html">
+        <source>Collapse message</source>
+        <target>Comprimi messaggio</target>
+        <note priority="1" from="meaning">kendo.chat.collapseTitle</note>
+      </trans-unit>
+      <trans-unit id="7195888667720363784" datatype="html">
+        <source>File actions</source>
+        <target>Azioni sui file</target>
+        <note priority="1" from="meaning">kendo.chat.fileActionsTitle</note>
+      </trans-unit>
+      <trans-unit id="3661612882064430484" datatype="html">
+        <source>Download all</source>
+        <target>Scarica tutto</target>
+        <note priority="1" from="meaning">kendo.chat.downloadAllFilesText</note>
+      </trans-unit>
+      <trans-unit id="433604984805179226" datatype="html">
+        <source>Search...</source>
+        <target>Cerca...</target>
+        <note priority="1" from="meaning">kendo.grid.multiCheckboxFilterSearchPlaceholder</note>
+      </trans-unit>
+      <trans-unit id="3651788616608467740" datatype="html">
+        <source>Select all</source>
+        <target>Seleziona tutto</target>
+        <note priority="1" from="meaning">kendo.grid.multiCheckboxFilterSelectAllLabel</note>
+      </trans-unit>
+      <trans-unit id="7032497455048586206" datatype="html">
+        <source><x id="INTERPOLATION"/></source>
+        <target><x id="INTERPOLATION"/></target>
+        <note priority="1" from="meaning">kendo.grid.columnChooserSelectedColumnsCount</note>
+      </trans-unit>
+      <trans-unit id="8277002641581419655" datatype="html">
+        <source><x id="INTERPOLATION"/></source>
+        <target><x id="INTERPOLATION"/></target>
+        <note priority="1" from="meaning">kendo.grid.multiCheckboxFilterSelectedItemsCount</note>
+      </trans-unit>
+      <trans-unit id="4188738831406625715" datatype="html">
+        <source>Select color</source>
+        <target>Seleziona colore</target>
+        <note priority="1" from="meaning">kendo.colorpicker.toggleButtonLabel</note>
+      </trans-unit>
+
     </body>
   </file>
 </xliff>
