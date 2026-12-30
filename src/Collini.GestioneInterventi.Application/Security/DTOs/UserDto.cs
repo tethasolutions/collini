@@ -13,6 +13,7 @@ namespace Collini.GestioneInterventi.Application.Security.DTOs
         public string? ColorHex { get; set; }
         public string? Name { get; set; }
         public string? Surname { get; set; }
+        public bool MustChangePassword { get; set; }
 
         public UserDto()
         {

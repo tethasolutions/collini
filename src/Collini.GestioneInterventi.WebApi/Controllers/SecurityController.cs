@@ -1,5 +1,6 @@
 ﻿using Collini.GestioneInterventi.Application.Security;
 using Collini.GestioneInterventi.Application.Security.DTOs;
+using Collini.GestioneInterventi.Domain.Security;
 using Collini.GestioneInterventi.WebApi.Auth;
 using Collini.GestioneInterventi.WebApi.Models.Security;
 using Kendo.Mvc.Extensions;
@@ -27,12 +28,14 @@ public class SecurityController : ColliniApiController
     }
 
     [HttpPost("logout")]
+    [AllowPasswordChange]
     public IActionResult Logout()
     {
         return Ok();
     }
 
     [HttpGet("users")]
+    [RequireRole(Role.Administrator)]
     public async Task<DataSourceResult> GetUsers([DataSourceRequest] DataSourceRequest request)
     {
         var result = await service.Query()
@@ -43,15 +46,27 @@ public class SecurityController : ColliniApiController
     }
 
     [HttpPost("users")]
+    [RequireRole(Role.Administrator)]
     public async Task<IActionResult> CreateUser(UpdateUserRequest request)
     {
         var user = new UserDto(request.UserName, request.Enabled, request.Role, request.EmailAddress, null, request.ColorHex, request.Name, request.Surname);
         var result = await service.Register(user, request.Password);
+        result.AccessToken = null;
 
         return CreatedAtAction(nameof(GetUser), new { result.Id }, result);
     }
 
+    [HttpPost("users/require-password-change")]
+    [RequireRole(Role.Administrator)]
+    public async Task<IActionResult> RequirePasswordChangeForAll()
+    {
+        await service.RequirePasswordChangeForAll();
+
+        return NoContent();
+    }
+
     [HttpPut("users/{id}")]
+    [RequireRole(Role.Administrator)]
     public async Task<IActionResult> UpdateUser(long id, UpdateUserRequest request)
     {
         await service.ExecuteOnUser(id,
@@ -74,20 +89,31 @@ public class SecurityController : ColliniApiController
     }
 
     [HttpGet("users/{id}")]
+    [RequireRole(Role.Administrator)]
     public async Task<UserDto> GetUser(long id)
     {
         var user = await service.GetUser(id);
+        // il codice di accesso di un altro utente non esce mai
+        user.AccessToken = null;
 
         return user;
     }
 
+    [HttpPut("users/current")]
+    public async Task<UserDto> UpdateProfile(UpdateProfileModel model)
+    {
+        return await service.UpdateProfile(model.Name, model.Surname, model.EmailAddress, model.ColorHex);
+    }
+
     [HttpGet("users/current")]
+    [AllowPasswordChange]
     public async Task<UserDto> GetCurrentUser()
     {
         return await service.GetCurrentUser();
     }
 
     [HttpPost("users/current/changepassword")]
+    [AllowPasswordChange]
     public async Task<ActionResult<UserDto>> ChangeCurrentUserPassword(ChangeUserPasswordModel model)
     {
         var user = await service.ChangeCurrentUserPassword(model.CurrentPassword, model.NewPassword);

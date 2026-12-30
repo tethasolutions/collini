@@ -11,5 +11,6 @@ namespace Collini.GestioneInterventi.Framework.Session
         string Salt { get; }
         string PasswordHash { get; }
         string UserName { get; }
+        bool MustChangePassword { get; }
     }
 }

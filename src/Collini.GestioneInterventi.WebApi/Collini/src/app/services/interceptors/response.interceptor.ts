@@ -42,6 +42,10 @@ export class ResponseInterceptor implements HttpInterceptor {
                 }
                 this._router.navigateByUrl('/login');
                 return true;
+            case 403:
+                this._userService.requirePasswordChange();
+                this._router.navigateByUrl('/profile');
+                return true;
             case 500:
             case 400:
                 this._messageBox.error(error.error);

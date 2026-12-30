@@ -3,14 +3,14 @@
     <div class="container">
         <div class="collapse navbar-collapse">
             <ul class="navbar-nav me-auto">
-                <li class="nav-item">
+                <li class="nav-item" *ngIf="!mustChangePassword">
                 <a class="nav-link" routerLink="home" routerLinkActive="current">
                     <img src="assets/icons/favicon-32x32.png" width="24px" alt="" /> Home
                 </a>
                 </li>
                 <ng-container *ngFor="let entry of menu.entries">
                     <li class="nav-item" [class.dropdown]="entry.isDropDown" [class.active]="entry.active"
-                        [class.show]="entry.isOpen" *ngIf="entry.enabled">
+                        [class.show]="entry.isOpen" *ngIf="entry.enabled && !mustChangePassword">
                         <a class="nav-link" [class.dropdown-toggle]="entry.isDropDown" [class.current]="entry.active"
                             [routerLink]="entry.urlCommands" (click)="entry.isDropDown && toggle(entry)">
                             {{entry.name}}
@@ -30,9 +30,18 @@
 
                 </ng-container>
             </ul>
-            <span class="navbar-text d-none d-lg-inline" *ngIf="user">
-                Benvenuto, <b>{{user.userName}}</b>!
-            </span>
+            <div class="user-menu dropdown" *ngIf="user">
+                <button type="button" class="avatar" (click)="toggleUserMenu($event)"
+                    [attr.aria-expanded]="isUserMenuOpen" aria-haspopup="true" [title]="user.userName"
+                    [attr.aria-label]="'Menu di ' + user.userName">
+                    {{initials}}
+                </button>
+                <div class="dropdown-menu dropdown-menu-end" [class.show]="isUserMenuOpen">
+                    <div class="dropdown-header">{{user.userName}}</div>
+                    <a class="dropdown-item" routerLink="/profile">Profilo</a>
+                    <a class="dropdown-item" routerLink="/logout">Esci</a>
+                </div>
+            </div>
         </div>
     </div>
 </nav>
@@ -42,8 +51,15 @@
     <div class="more-backdrop d-md-none" *ngIf="isMoreOpen" (click)="closeMore()"></div>
 
     <div class="more-sheet d-md-none" id="menu-altro" *ngIf="isMoreOpen">
-        <div class="more-user" *ngIf="user">Benvenuto, <b>{{user.userName}}</b></div>
-        <a routerLink="home" routerLinkActive="current"><i class="fas fa-house"></i> Home</a>
+        <ng-container *ngIf="user">
+            <div class="more-user">
+                <span class="avatar" aria-hidden="true">{{initials}}</span>
+                <b>{{user.userName}}</b>
+            </div>
+            <a routerLink="/profile" routerLinkActive="current"><i class="fas fa-user"></i> Profilo</a>
+            <a routerLink="/logout"><i class="fas fa-right-from-bracket"></i> Esci</a>
+        </ng-container>
+        <a routerLink="home" routerLinkActive="current" *ngIf="!mustChangePassword"><i class="fas fa-house"></i> Home</a>
         <a *ngFor="let entry of moreEntries" [routerLink]="entry.urlCommands" [class.current]="entry.active">
             <i class="fas" [ngClass]="icon(entry)"></i> {{entry.name}}
         </a>

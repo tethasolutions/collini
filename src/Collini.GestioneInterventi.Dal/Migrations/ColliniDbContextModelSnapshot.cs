@@ -801,9 +801,19 @@ namespace Collini.GestioneInterventi.Dal.Migrations
                     b.Property<bool>("Enabled")
                         .HasColumnType("bit");
 
+                    b.Property<int>("FailedLoginCount")
+                        .HasColumnType("int");
+
                     b.Property<DateTimeOffset?>("LastActivityAt")
                         .HasPrecision(3)
                         .HasColumnType("datetimeoffset(3)");
+
+                    b.Property<DateTimeOffset?>("LockedUntil")
+                        .HasPrecision(3)
+                        .HasColumnType("datetimeoffset(3)");
+
+                    b.Property<bool>("MustChangePassword")
+                        .HasColumnType("bit");
 
                     b.Property<string>("Name")
                         .HasMaxLength(128)
@@ -842,6 +852,8 @@ namespace Collini.GestioneInterventi.Dal.Migrations
                             AccessToken = "a0f0a2ffd0f37c955fda023ed287c12fab375bfc0c3e58f96114c9eeb20066b0",
                             EmailAddress = "info@collini.it",
                             Enabled = true,
+                            FailedLoginCount = 0,
+                            MustChangePassword = false,
                             PasswordHash = "d96eb91d532452667aff24191055ebba05d8a30853367821502a55ca4b1532db",
                             Role = 0,
                             Salt = "f3064d73de0ca6b806ad24df65a59e1eb692393fc3f0b0297e37df522610b58b",

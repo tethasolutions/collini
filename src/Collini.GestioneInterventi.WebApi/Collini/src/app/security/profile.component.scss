@@ -1,0 +1,72 @@
+.profile {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1.5rem;
+}
+
+.profile-panel {
+    flex: 1 1 320px;
+    max-width: 480px;
+    padding: 1.25rem;
+    border: 1px solid var(--collini-line);
+    border-radius: 8px;
+    background: #fff;
+}
+
+h4 {
+    font-size: 1.15rem;
+}
+
+label:not(.form-check-label) {
+    display: block;
+    margin: .85rem 0 .3rem;
+    font-weight: 500;
+}
+
+// 16px: sotto questa misura iPhone ingrandisce la pagina quando si tocca un campo.
+.form-control {
+    min-height: 44px;
+    font-size: 16px;
+}
+
+.form-control[readonly] {
+    background: var(--collini-surface);
+}
+
+.password-rules {
+    margin: .5rem 0 0;
+    padding: 0;
+    list-style: none;
+    color: #5c5855;
+    font-size: .875rem;
+
+    i {
+        width: 1.25rem;
+        color: #b5b1ae;
+    }
+
+    .ok {
+        color: #146c43;
+
+        i {
+            color: #146c43;
+        }
+    }
+}
+
+.profile-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1.25rem;
+
+    .btn {
+        min-height: 44px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .profile-actions .btn {
+        width: 100%;
+    }
+}

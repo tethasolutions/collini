@@ -22,9 +22,17 @@ export class AuthGuard {
 
         const url = state.url;
 
+        // finché la password non è cambiata si può stare solo sul profilo
+        if (this._security.mustChangePassword() && url !== '/profile') {
+            this._router.navigate(['/profile']);
+            return false;
+        }
+
         switch (true) {
             case url === '/':
             case url === '/home':
+                return this._security.isAuthenticated();
+            case url === '/profile':
                 return this._security.isAuthenticated();
             case url === '/customers':
                 return this._security.isAuthenticated();

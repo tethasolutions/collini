@@ -53,6 +53,15 @@ export class UserService {
         this._userChanged.next(null);
     }
 
+    /** il server ha rifiutato una richiesta perché la password va cambiata */
+    requirePasswordChange() {
+        const user = this.getUser();
+
+        if (user && !user.mustChangePassword) {
+            this.setUser({ ...user, mustChangePassword: true } as User);
+        }
+    }
+
     hasUser() {
         return !!this._storage.get(this._userKey, false);
     }

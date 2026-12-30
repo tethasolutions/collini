@@ -136,3 +136,10 @@ Vecchio e nuovo vanno fotografati nello stesso momento: contatori e scadenze dip
 - **Prima di pubblicare o avviare il nuovo backend** applicare la migrazione `UltimaAttivitaUtente` (`sessione-8-ore.sql` o `dotnet ef database update`), altrimenti il login va in errore.
 - Contata per utente su tutti i dispositivi. Al primo avvio tutti rifanno il login.
 - Ore modificabili con `Collini:SessionIdleHours` in appsettings (predefinito 8, non serve aggiungerlo).
+
+### Cambio password obbligatorio e profilo
+- **Prima del nuovo backend** applicare la migrazione `CambioPasswordObbligatorio` (`cambio-password.sql`, dopo `sessione-8-ore.sql`). Pubblicare backend e frontend insieme.
+- La migrazione obbliga tutti, Administrator compreso, a cambiare password e rifare il login.
+- Requisiti: 8-64 caratteri, maiuscola, minuscola, numero, diversa dal nome utente. Tenere allineati `PasswordPolicy.cs` e `password-policy.ts`.
+- 5 password errate: blocco 15 minuti (colonne `FailedLoginCount`, `LockedUntil`).
+- La build di sviluppo del frontend chiama `http://localhost:60093` (`environments/environment.ts`).

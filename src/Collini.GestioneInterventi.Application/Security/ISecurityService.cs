@@ -17,6 +17,8 @@ public interface ISecurityService
     Task<UserDto> Login(string userName, string password);
     Task<UserDto> Register(UserDto user, string password);
     Task<UserDto> ChangeCurrentUserPassword(string currentPassword, string newPassword);
+    Task<UserDto> UpdateProfile(string? name, string? surname, string? emailAddress, string? colorHex);
+    Task RequirePasswordChangeForAll();
     Task<UserDto> GetUser(long id);
     Task<UserDto> GetCurrentUser();
     Task DeleteUser(long userId);
@@ -26,6 +28,9 @@ public interface ISecurityService
 
 public class SecurityService : ISecurityService
 {
+    private const int MaxFailedLogins = 5;
+    private static readonly TimeSpan LockoutDuration = TimeSpan.FromMinutes(15);
+
     private readonly IRepository<User> userRepository;
     private readonly IColliniDbContext dbContext;
     private readonly IMapper mapper;
@@ -60,26 +65,60 @@ public class SecurityService : ISecurityService
     public async Task<UserDto> Login(string userName, string password)
     {
         const string errorMessage = "Nome utente o password non validi.";
-        var passwordVerified = false;
-        var user = await ExecuteOnUser(e => e.UserName == userName,
-            async context =>
-            {
-                passwordVerified = context.VerifyPassword(password);
 
-                if (passwordVerified)
-                {
-                    await context.StartSession(TimeSpan.FromHours(configuration.SessionIdleHours));
-                }
-            },
-            errorMessage
-        );
+        // senza tracciamento: il login scrive solo le colonne qui sotto, senza riportare valori letti prima
+        var user = await userRepository.Query()
+            .AsNoTracking()
+            .FirstOrDefaultAsync(e => e.UserName == userName);
 
-        if (!passwordVerified)
+        if (user == null)
         {
             throw new ColliniException(errorMessage);
         }
 
+        await CountLoginAttempt(user.Id);
+
+        using (var context = securityContextFactory.CreateSecurityContext(user))
+        {
+            if (!context.VerifyPassword(password))
+            {
+                throw new ColliniException(errorMessage);
+            }
+
+            await context.StartSession(TimeSpan.FromHours(configuration.SessionIdleHours));
+        }
+
+        await userRepository.Query()
+            .Where(e => e.Id == user.Id)
+            .ExecuteUpdateAsync(e => e
+                .SetProperty(u => u.AccessToken, user.AccessToken)
+                .SetProperty(u => u.LastActivityAt, user.LastActivityAt)
+                .SetProperty(u => u.FailedLoginCount, 0)
+                .SetProperty(u => u.LockedUntil, (DateTimeOffset?)null));
+
         return user.MapTo<UserDto>(mapper);
+    }
+
+    /// <summary>
+    /// Il tentativo si conta prima di controllare la password, con un solo comando sul database:
+    /// così nemmeno richieste in parallelo superano il limite. Il login riuscito azzera il conto.
+    /// </summary>
+    private async Task CountLoginAttempt(long userId)
+    {
+        var now = DateTimeOffset.UtcNow;
+        DateTimeOffset? lockedUntil = now + LockoutDuration;
+
+        var counted = await userRepository.Query()
+            .Where(e => e.Id == userId && (e.LockedUntil == null || e.LockedUntil <= now))
+            .ExecuteUpdateAsync(e => e
+                .SetProperty(u => u.LockedUntil, u => u.FailedLoginCount + 1 >= MaxFailedLogins ? lockedUntil : null)
+                .SetProperty(u => u.FailedLoginCount, u => u.FailedLoginCount + 1 >= MaxFailedLogins ? 0 : u.FailedLoginCount + 1));
+
+        if (counted == 0)
+        {
+            throw new ColliniException(
+                $"Troppi tentativi errati. Riprova tra {LockoutDuration.TotalMinutes:0} minuti.");
+        }
     }
 
     public async Task<UserDto> Register(UserDto userDto, string password)
@@ -98,12 +137,41 @@ public class SecurityService : ISecurityService
 
     public async Task<UserDto> ChangeCurrentUserPassword(string currentPassword, string newPassword)
     {
-        var dto = await ExecuteOnUser(
-            session.CurrentUser.UserId,
-            context => context.ChangePassword(newPassword)
-        );
+        var user = await GetUser(e => e.Id == session.CurrentUser.UserId);
 
-        return dto;
+        await ExecuteOnUser(user, async context =>
+        {
+            if (!context.VerifyPassword(currentPassword))
+            {
+                throw new ColliniException("La password attuale non è corretta.");
+            }
+
+            await context.ChangePassword(newPassword);
+            user.MustChangePassword = false;
+        });
+
+        return user.MapTo<UserDto>(mapper);
+    }
+
+    public Task<UserDto> UpdateProfile(string? name, string? surname, string? emailAddress, string? colorHex)
+    {
+        return ExecuteOnUser(session.CurrentUser.UserId, context =>
+        {
+            context.ChangeName(name, surname);
+            context.ChangeEmailAddress(emailAddress);
+            context.ChangeColor(colorHex);
+
+            return Task.CompletedTask;
+        });
+    }
+
+    public async Task RequirePasswordChangeForAll()
+    {
+        // scollega anche tutti: serve un nuovo login, con un codice di accesso nuovo
+        await userRepository.Query()
+            .ExecuteUpdateAsync(e => e
+                .SetProperty(u => u.MustChangePassword, true)
+                .SetProperty(u => u.LastActivityAt, (DateTimeOffset?)null));
     }
 
     public async Task<UserDto> GetUser(long userId)

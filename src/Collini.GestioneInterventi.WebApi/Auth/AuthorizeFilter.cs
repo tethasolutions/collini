@@ -41,6 +41,12 @@ public class AuthorizeFilter : IAuthorizationFilter
             return;
         }
 
+        if (!action.AllowPasswordChange && session.IsAuthenticated() && session.CurrentUser!.MustChangePassword)
+        {
+            context.Result = new StatusCodeResult(StatusCodes.Status403Forbidden);
+            return;
+        }
+
         if (requireUser && !requireRoles)
         {
             var isAuthenticated = session.IsAuthenticated();
@@ -69,6 +75,7 @@ public class AuthorizeFilter : IAuthorizationFilter
     {
         public bool AllowAnonymous { get; }
         public bool RequireUser { get; }
+        public bool AllowPasswordChange { get; }
         public bool RequireRoles => RequireRoleAttributes.Any();
         public ICollection<RequireRoleAttribute> RequireRoleAttributes { get; }
 
@@ -76,6 +83,7 @@ public class AuthorizeFilter : IAuthorizationFilter
         {
             AllowAnonymous = info.GetCustomAttribute<AllowAnonymousAttribute>() != null;
             RequireUser = info.GetCustomAttribute<RequireUserAttribute>() != null;
+            AllowPasswordChange = info.GetCustomAttribute<AllowPasswordChangeAttribute>() != null;
             RequireRoleAttributes = info.GetCustomAttributes<RequireRoleAttribute>().ToList();
         }
     }

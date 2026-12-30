@@ -38,14 +38,30 @@ export class User {
         readonly name: string,
         readonly surname: string,
         readonly colorHex: string,
-        readonly accessToken: string
-        
+        readonly accessToken: string,
+        readonly mustChangePassword?: boolean
     ) {
     }
 
     static build(obj: User) {
         return new User(obj.id, obj.userName, obj.enabled, obj.role, obj.emailAddress,obj.name,obj.surname,obj.colorHex,
-            obj.accessToken);
+            obj.accessToken, obj.mustChangePassword);
+    }
+
+}
+
+export class UpdateProfileModel {
+
+    constructor(
+        public name: string,
+        public surname: string,
+        public emailAddress: string,
+        public colorHex: string
+    ) {
+    }
+
+    static fromUser(user: User) {
+        return new UpdateProfileModel(user.name, user.surname, user.emailAddress, user.colorHex);
     }
 
 }

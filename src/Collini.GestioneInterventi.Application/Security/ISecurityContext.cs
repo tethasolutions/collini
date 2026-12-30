@@ -68,6 +68,10 @@ public class SecurityContext : ISecurityContext
 
         await HashPasswordWithUniqueSalt(password);
         await GenerateUniqueAccessToken();
+
+        // una password nuova sblocca l'utente
+        user.FailedLoginCount = 0;
+        user.LockedUntil = null;
     }
 
     public async Task GenerateUniqueAccessToken()
@@ -119,6 +123,9 @@ public class SecurityContext : ISecurityContext
 
     public async Task HashPasswordWithUniqueSalt(string password)
     {
+        // unico punto da cui passano creazione e cambio password
+        PasswordPolicy.Validate(password, user.UserName);
+
         bool exists;
 
         do

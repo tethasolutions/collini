@@ -44,10 +44,6 @@ export class MenuComponent extends BaseComponent implements OnInit {
                     e => e.isAuthenticated()
                 )
             ]),
-            new MenuEntry(['/logout'], 'Logout',
-                () => false,
-                e => e.isAuthenticated()
-            ),
             new MenuEntry(['/login'], 'Login',
                 e => e.startsWith('/login'),
                 e => !e.isAuthenticated()
@@ -57,6 +53,7 @@ export class MenuComponent extends BaseComponent implements OnInit {
 
     user: User;
     isMoreOpen = false;
+    isUserMenuOpen = false;
     isLoginPage = false;
 
     constructor(
@@ -73,13 +70,34 @@ export class MenuComponent extends BaseComponent implements OnInit {
         this._subscribeSecurityEvents();
     }
 
+    get mustChangePassword() {
+        return !!this.user?.mustChangePassword;
+    }
+
+    /** Iniziali di nome e cognome; se mancano, le prime due lettere del nome utente. */
+    get initials() {
+        const fromName = [this.user.name, this.user.surname]
+            .map(e => (e || '').trim().charAt(0))
+            .join('');
+
+        return (fromName || this.user.userName.slice(0, 2)).toUpperCase();
+    }
+
     /** Voci sempre visibili nella barra in basso su telefono. */
     get barEntries(): MenuEntry[] {
+        if (this.mustChangePassword) {
+            return [];
+        }
+
         return this.menu.entries.filter(e => e.enabled && BAR_ROUTES.includes(e.urlCommands[0]));
     }
 
     /** Tutto il resto, comprese le voci dei menu a tendina: finisce in "Altro". */
     get moreEntries(): MenuEntry[] {
+        if (this.mustChangePassword) {
+            return [];
+        }
+
         return this.menu.entries
             .filter(e => e.enabled && !BAR_ROUTES.includes(e.urlCommands[0]))
             .reduce((all, e) => all.concat(e instanceof DropDownMenuEntry ? e.entries.filter(s => s.enabled) : [e]), [] as MenuEntry[]);
@@ -96,6 +114,18 @@ export class MenuComponent extends BaseComponent implements OnInit {
     @HostListener('document:keydown.escape')
     closeMore() {
         this.isMoreOpen = false;
+        this.isUserMenuOpen = false;
+    }
+
+    @HostListener('document:click')
+    closeUserMenu() {
+        this.isUserMenuOpen = false;
+    }
+
+    toggleUserMenu(event: Event) {
+        // senza, il click arriverebbe al documento e richiuderebbe subito il menu
+        event.stopPropagation();
+        this.isUserMenuOpen = !this.isUserMenuOpen;
     }
 
     toggle(dropDown: DropDownMenuEntry) {
@@ -151,7 +181,6 @@ const ICONS: { [route: string]: string } = {
     '/calendar': 'fa-calendar-days',
     '/search': 'fa-magnifying-glass',
     '/login': 'fa-right-to-bracket',
-    '/logout': 'fa-right-from-bracket',
     '/users': 'fa-user-gear',
     '/customers': 'fa-users',
     '/providers': 'fa-truck'

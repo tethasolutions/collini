@@ -79,7 +79,7 @@ public class ColliniSession : IColliniSession
         }
 
         var rivendellUser = new ColliniUser(user.Id, user.Role, user.Enabled, user.AccessToken, user.Salt,
-            user.PasswordHash, user.UserName);
+            user.PasswordHash, user.UserName, user.MustChangePassword);
 
         return rivendellUser;
     }

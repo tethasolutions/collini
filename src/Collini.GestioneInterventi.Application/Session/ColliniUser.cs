@@ -12,9 +12,10 @@ public class ColliniUser : IColliniUser
     public string Salt { get; }
     public string PasswordHash { get; }
     public string UserName { get; }
+    public bool MustChangePassword { get; }
 
     public ColliniUser(long userId, Role role, bool enabled, string accessToken,
-        string salt, string passwordHash, string userName)
+        string salt, string passwordHash, string userName, bool mustChangePassword)
     {
         UserId = userId;
         Role = role;
@@ -23,5 +24,6 @@ public class ColliniUser : IColliniUser
         Salt = salt;
         PasswordHash = passwordHash;
         UserName = userName;
+        MustChangePassword = mustChangePassword;
     }
 }

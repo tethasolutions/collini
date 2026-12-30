@@ -16,6 +16,9 @@ public class User : BaseEntity
     public string? Surname { get; set; }
     /// <summary>Ultima richiesta autenticata; vuoto = sessione scaduta.</summary>
     public DateTimeOffset? LastActivityAt { get; set; }
+    public bool MustChangePassword { get; set; }
+    public int FailedLoginCount { get; set; }
+    public DateTimeOffset? LockedUntil { get; set; }
     
     public ICollection<Activity> Activities { get; set; }
 

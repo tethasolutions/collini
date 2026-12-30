@@ -10,6 +10,7 @@ import { HomeComponent } from './home/home.component';
 import { TodayActivitiesComponent } from './home/today-activities.component';
 import { LoginComponent } from './security/login.component';
 import { LogoutComponent } from './security/logout.component';
+import { ProfileComponent } from './security/profile.component';
 import { UserModalComponent } from './security/user-modal.component';
 import { registerLocaleData } from '@angular/common';
 import localeIt from '@angular/common/locales/it';
@@ -100,6 +101,7 @@ registerLocaleData(localeIt, 'it', localeExtraIt);
         UsersComponent,
         LoginComponent,
         LogoutComponent,
+        ProfileComponent,
         UserModalComponent,
         MenuComponent,
         CustomersComponent,

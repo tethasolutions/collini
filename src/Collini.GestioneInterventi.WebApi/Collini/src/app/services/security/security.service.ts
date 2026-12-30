@@ -3,7 +3,7 @@ import { UserService } from './user.service';
 import { HttpClient } from '@angular/common/http';
 import { map } from 'rxjs/operators';
 import { ApiUrls } from '../common/api-urls';
-import { User, Role, Credentials, ChangePasswordModel, UpdateUserRequest } from './models';
+import { User, Role, Credentials, ChangePasswordModel, UpdateUserRequest, UpdateProfileModel } from './models';
 import { GridDataResult } from '@progress/kendo-angular-grid';
 import { State, toDataSourceRequestString, translateDataSourceResultGroups } from '@progress/kendo-data-query';
 
@@ -34,6 +34,10 @@ export class SecurityService {
         return !!user && user.enabled;
     }
 
+    mustChangePassword() {
+        return !!this._userService.getUser()?.mustChangePassword;
+    }
+
     isAuthorized(...roles: Role[]) {
         if (!this.isAuthenticated()) {
             return false;
@@ -57,6 +61,20 @@ export class SecurityService {
         return this._http.post<User>(`${this._baseUrl}/users/current/changepassword`, model)
             .pipe(
                 map(user => this._userService.setUser(user))
+            );
+    }
+
+    updateProfile(model: UpdateProfileModel) {
+        return this._http.put<User>(`${this._baseUrl}/users/current`, model)
+            .pipe(
+                map(user => this._userService.setUser(user))
+            );
+    }
+
+    requirePasswordChangeForAll() {
+        return this._http.post<void>(`${this._baseUrl}/users/require-password-change`, null)
+            .pipe(
+                map(() => { })
             );
     }
 

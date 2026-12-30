@@ -22,8 +22,9 @@
                 <div class="col-md-6">
                     <label>Password</label>
                     <div class="form-group">
-                        <input class="form-control" name="field_2" [(ngModel)]="options.password" maxlength="16"
+                        <input class="form-control" name="field_2" [(ngModel)]="options.password" maxlength="64"
                             novalidate autocomplete="off" />
+                        <small class="form-text text-muted">Almeno 8 caratteri, con maiuscola, minuscola e numero. In modifica, vuota = invariata.</small>
                         <div class="validation-message" [control]="form.controls['field_2']"></div>
                     </div>
                 </div>               
