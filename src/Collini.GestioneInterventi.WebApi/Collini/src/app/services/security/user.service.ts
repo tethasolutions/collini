@@ -41,6 +41,7 @@ export class UserService {
 
         this._storage.save(user, this._userKey, false);
         this._currentUser = user;
+        this._saveAttachmentsCookie(user.accessToken);
 
         this._userChanged.next(this._currentUser);
 
@@ -69,5 +70,14 @@ export class UserService {
     private _removeUser() {
         this._storage.delete(this._userKey, false);
         this._currentUser = null;
+        this._saveAttachmentsCookie(null);
+    }
+
+    // i link agli allegati si aprono senza intestazioni: il server riconosce l'utente da questo cookie
+    private _saveAttachmentsCookie(token: string) {
+        const secure = location.protocol === 'https:' ? '; Secure' : '';
+        const value = token ? encodeURIComponent(token) : '; Max-Age=0';
+
+        document.cookie = `collini_token=${value}; Path=/; SameSite=Strict${secure}`;
     }
 }

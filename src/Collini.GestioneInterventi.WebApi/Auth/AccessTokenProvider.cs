@@ -7,11 +7,13 @@ public class AccessTokenProvider : IAccessTokenProvider
     private const string AuthorizationHeaderKey = "Authorization";
     private const string AuthorizationQueryStringKey = "access_token";
     private const string AuthorizationType = "Bearer";
+    private const string AuthorizationCookieKey = "collini_token";
 
     private readonly IHttpContextAccessor httpContextAccessor;
 
     private string? accessToken;
-    public string? AccessToken => accessToken ??= GetAccessTokenFromHeader() ?? GetAccessTokenFromQueryString();
+    public string? AccessToken => accessToken ??=
+        GetAccessTokenFromHeader() ?? GetAccessTokenFromQueryString() ?? GetAccessTokenFromCookie();
 
     public AccessTokenProvider(IHttpContextAccessor httpContextAccessor)
     {
@@ -42,6 +44,25 @@ public class AccessTokenProvider : IAccessTokenProvider
         }
 
         return value[(AuthorizationType.Length + 1)..];
+    }
+
+    /// <summary>
+    /// Un link aperto dal browser non manda intestazioni: per i soli allegati vale anche il cookie.
+    /// Per tutto il resto no, altrimenti un altro sito potrebbe far eseguire operazioni all'utente.
+    /// </summary>
+    private string? GetAccessTokenFromCookie()
+    {
+        var request = httpContextAccessor.HttpContext?.Request;
+
+        if (request == null || !HttpMethods.IsGet(request.Method))
+        {
+            return null;
+        }
+
+        var isAttachment = request.Path.StartsWithSegments("/attachments") ||
+                           request.Path.Value?.Contains("-attachment/download-file/", StringComparison.OrdinalIgnoreCase) == true;
+
+        return isAttachment ? request.Cookies[AuthorizationCookieKey] : null;
     }
 
     private string? GetAccessTokenFromQueryString()

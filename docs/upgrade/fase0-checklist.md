@@ -143,3 +143,7 @@ Vecchio e nuovo vanno fotografati nello stesso momento: contatori e scadenze dip
 - Requisiti: 8-64 caratteri, maiuscola, minuscola, numero, diversa dal nome utente. Tenere allineati `PasswordPolicy.cs` e `password-policy.ts`.
 - 5 password errate: blocco 15 minuti (colonne `FailedLoginCount`, `LockedUntil`).
 - La build di sviluppo del frontend chiama `http://localhost:60093` (`environments/environment.ts`).
+
+### Allegati solo con login
+- `/attachments/<file>` e `download-file` richiedono la sessione (cookie `collini_token`, valido solo per gli allegati). I file restano in `wwwroot\attachments`.
+- Non aggiungere altri modi di servire `wwwroot` (IIS statico, proxy): aggirerebbero il controllo.

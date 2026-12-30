@@ -7,6 +7,7 @@ using Collini.GestioneInterventi.Application.Session;
 using Collini.GestioneInterventi.Dal;
 using Collini.GestioneInterventi.Framework;
 using Collini.GestioneInterventi.Framework.Configuration;
+using Collini.GestioneInterventi.WebApi.Attachments;
 using Collini.GestioneInterventi.WebApi.Auth;
 using Collini.GestioneInterventi.WebApi.Configuration;
 using Collini.GestioneInterventi.WebApi.ModelBinders;
@@ -115,7 +116,11 @@ public static class WebApiConfiguration
 
         app
             .UseDefaultFiles()
-            .UseStaticFiles()
+            .UseStaticFiles(new StaticFileOptions
+            {
+                FileProvider = new PublicFileProvider(env.WebRootFileProvider,
+                    app.ApplicationServices.GetRequiredService<IColliniConfiguration>().AttachmentsPath!)
+            })
             .UseRouting()
             .UseCors("Collini")
             .UseExceptionHandler(appError => appError.Run(HandleError))

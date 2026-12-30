@@ -1,4 +1,5 @@
-﻿using Collini.GestioneInterventi.Application.Activities.DTOs;
+﻿using Collini.GestioneInterventi.WebApi.Attachments;
+using Collini.GestioneInterventi.Application.Activities.DTOs;
 using Collini.GestioneInterventi.Application.Customers.DTOs;
 using Collini.GestioneInterventi.Application.Jobs.DTOs;
 using Collini.GestioneInterventi.Application.Security;
@@ -138,7 +139,6 @@ public class NotesController : ColliniApiController
         return Ok(attachmentDto);
     }
 
-    [AllowAnonymous]
     [HttpGet("note-attachment/download-file/{fileName}/{orginalFileName}")]
     public async Task<FileResult> DownloadAttachment(string fileName,string originalFileName)
     {
@@ -148,9 +148,7 @@ public class NotesController : ColliniApiController
         string downloadFileName = noteAttachment == null ? originalFileName : noteAttachment.FileName;
 
 
-        var folder = configuration.AttachmentsPath;
-        Directory.CreateDirectory(folder);
-        var path = Path.Combine(folder, fileName);
+        var path = AttachmentFiles.Resolve(configuration, fileName);
 
         Stream stream = System.IO.File.OpenRead(path);
         return File(stream, mimeTypeProvider.Provide(fileName), downloadFileName);

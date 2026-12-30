@@ -1,4 +1,5 @@
-﻿using Collini.GestioneInterventi.Application.Customers.DTOs;
+﻿using Collini.GestioneInterventi.WebApi.Attachments;
+using Collini.GestioneInterventi.Application.Customers.DTOs;
 using Collini.GestioneInterventi.Application.Orders.Services;
 using Collini.GestioneInterventi.Application.Quotations.DTOs;
 using Collini.GestioneInterventi.Application.Quotations.Services;
@@ -114,7 +115,6 @@ public class QuotationsController : ColliniApiController
         return quotationsAttachment;
     }
 
-    [AllowAnonymous]
     [HttpGet("quotation-attachment/download-file/{fileName}/{orginalFileName}")]
     public async Task<FileResult> DownloadAttachment(string fileName,string originalFileName)
     {
@@ -124,9 +124,7 @@ public class QuotationsController : ColliniApiController
         string downloadFileName = quotationAttachment == null ? originalFileName : quotationAttachment.FileName;
 
 
-        var folder = configuration.AttachmentsPath;
-        Directory.CreateDirectory(folder);
-        var path = Path.Combine(folder, fileName);
+        var path = AttachmentFiles.Resolve(configuration, fileName);
 
         Stream stream = System.IO.File.OpenRead(path);
         return File(stream, mimeTypeProvider.Provide(fileName),downloadFileName);
